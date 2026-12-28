@@ -1,6 +1,5 @@
 import styles from './missing.module.css';
 
-import Link from 'next/link';
 import { getTranslations } from '@/lib/i18n-server';
 
 const stars = [
@@ -52,11 +51,12 @@ export async function NotFoundHeroSection() {
           {t('This address is off our map. Find your way back to the studio.')}
         </p>
         <div className={styles.links}>
-          <Link href={href('/')}>
+          {/* Leave the global 404 document with a full navigation. */}
+          <a href={href('/')}>
             {t('Back to the studio')}
             <span aria-hidden="true">→</span>
-          </Link>
-          <Link href={href('/work')}>{t('Explore our work')}</Link>
+          </a>
+          <a href={href('/work')}>{t('Explore our work')}</a>
         </div>
       </div>
     </section>
