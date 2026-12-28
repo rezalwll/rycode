@@ -1,36 +1,62 @@
-import { Reveal } from "@/components/Motion";
-import { referenceStyles } from "@/styles/reference-styles";
-export function NotFoundHeroSection() {
+import styles from './missing.module.css';
+
+import Link from 'next/link';
+import { getTranslations } from '@/lib/i18n-server';
+
+const stars = [
+  [85, 16],
+  [13, 112],
+  [128, 112],
+  [98, 66],
+  [98, 160],
+  [175, 43],
+  [225, 12],
+  [274, 46],
+  [284, 117],
+  [234, 165],
+  [182, 132],
+  [352, 111],
+  [419, 14],
+  [441, 76],
+  [441, 159],
+  [476, 111],
+];
+
+export async function NotFoundHeroSection() {
+  const { t, href } = await getTranslations();
   return (
-    <section className="framer-14oxyep" data-framer-name="Hero Section">
-      <div className="framer-qn6hea" data-framer-name="Container">
-        <div className="framer-ij7t5o" data-framer-name="Content">
-          <div className="ssr-variant">
-            <Reveal
-              className="framer-1ii77cf"
-              data-framer-appear-id="1ii77cf"
-              style={referenceStyles.s4e92405491}
-              as="div"
-              from="translateY(150px) scale(0.5)"
-            >
-              <div
-                data-framer-background-image-wrapper="true"
-                style={referenceStyles.s8a54025f8d}
-              >
-                <img
-                  decoding="async"
-                  width="4208"
-                  height="1604"
-                  sizes="(min-width: 1200px) max(min(max(100vw - 60px, 1px), 1052px), 1px), (min-width: 768px) and (max-width: 1199.98px) max(min(max(100vw - 60px, 1px), 1052px), 1px), (max-width: 767.98px) max(min(100vw - 40px, 1052px), 1px)"
-                  srcSet="/assets/8960ab2eed7d6779.png 512w, /assets/83ab7dc8890dc336.png 1024w, /assets/cf9ce8b8afde8c46.png 2048w, /assets/4f112ff5bb09d9b3.png 4096w, /assets/2fedaa4900b8820f.png 4208w"
-                  src="/assets/2fedaa4900b8820f.png"
-                  alt=""
-                  className="w-full! h-full!"
-                  style={referenceStyles.s1100a320a2}
-                />
-              </div>
-            </Reveal>
-          </div>
+    <section className={styles.scene} data-missing="">
+      <div className={styles.sky}>
+        <svg
+          viewBox="0 0 490 182"
+          role="img"
+          aria-label="404"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path
+            d="M85 16 13 112H128M98 66V160M175 43 225 12 274 46 284 117 234 165 182 132 175 43ZM419 14 352 111H476M441 76V159"
+            stroke="currentColor"
+            strokeWidth="2.5"
+          />
+          {stars.map(([x, y]) => (
+            <g key={x} transform={`translate(${x} ${y})`}>
+              <circle r="8" fill="#70caff" opacity=".24" />
+              <path d="M0-10 2-2 10 0 2 2 0 10-2 2-10 0-2-2Z" fill="white" />
+            </g>
+          ))}
+        </svg>
+        <h1>{t('Page not found')}</h1>
+        <p>
+          {t('This address is off our map. Find your way back to the studio.')}
+        </p>
+        <div className={styles.links}>
+          <Link href={href('/')}>
+            {t('Back to the studio')}
+            <span aria-hidden="true">→</span>
+          </Link>
+          <Link href={href('/work')}>{t('Explore our work')}</Link>
         </div>
       </div>
     </section>
