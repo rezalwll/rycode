@@ -34,7 +34,7 @@ export function ClassicProjectDetail({
   const video = content.project?.video;
   const poster = content.project?.videoPoster || content.image || undefined;
   const gallery = Array.from(new Set(content.project?.gallery ?? [])).filter(
-    (image) => image !== content.image && (!video || image !== poster),
+    (image) => image !== content.image,
   );
   const facts = [
     {
@@ -44,10 +44,29 @@ export function ClassicProjectDetail({
       }),
     },
     { label: fa ? "کارفرما" : "Client", value: content.project?.client },
-    { label: fa ? "حوزه پروژه" : "Industry", value: content.category },
+    { label: fa ? "حوزهٔ پروژه" : "Industry", value: content.project?.industry },
   ].filter((fact) => fact.value);
   const href = (path: string) => localizedHref(path, locale);
   const projectUrl = absoluteUrl(href(contentPath(content)));
+  const projectStory = (
+    <article
+      className={`${styles.classicContentSection} ${styles.classicBody}`}
+      dir={fa ? "rtl" : "ltr"}
+    >
+      <h2>{fa ? "درباره پروژه" : "About the project"}</h2>
+      <RichContent document={content.body} locale={locale} headingOffset={1} />
+      <ProgressLink
+        href={href(
+          "/contact?service=" +
+            encodeURIComponent(content.serviceId || content.slug),
+        )}
+        data-fill-button
+        className={styles.classicContact}
+      >
+        {fa ? "درباره پروژه‌ات حرف بزنیم" : "Discuss your project"}
+      </ProgressLink>
+    </article>
+  );
   return (
     <main
       data-framer-root=""
@@ -117,8 +136,8 @@ export function ClassicProjectDetail({
                     </ProjectReveal>
                   )}
                 </div>
-                <ProjectReveal className="framer-rjhajs" delay={200}>
-                  {facts.length > 0 && (
+                {facts.length > 0 && (
+                  <ProjectReveal className="framer-rjhajs" delay={200}>
                     <dl className={styles.classicFacts}>
                       {facts.map(({ label, value }) => (
                         <div key={label}>
@@ -127,84 +146,56 @@ export function ClassicProjectDetail({
                         </div>
                       ))}
                     </dl>
-                  )}
-                  <div className={styles.classicActions}>
-                    {gallery.length > 0 && (
-                      <a
-                        className={styles.classicContact}
-                        href="#project-views"
-                      >
-                        {fa ? "دیدن تصاویر پروژه" : "View project images"}
-                      </a>
-                    )}
-                    <ProgressLink
-                      href={href("/work")}
-                      className="framer-obWCA framer-9qjuV framer-Bq5uF framer-18sfddm framer-v-2zyqfl framer-1fsrsxu"
-                      data-border="true"
-                      style={referenceStyles.sefb31b9496}
-                    >
-                      <span
-                        className="framer-14jkp0r"
-                        style={referenceStyles.sdb4e5c5446}
-                      >
-                        <span
-                          className="framer-text framer-styles-preset-12928c1"
-                          style={referenceStyles.s2a1463207d}
-                        >
-                          {fa ? "مشاهدهٔ همهٔ پروژه‌ها" : "View all projects"}
-                        </span>
-                      </span>
-                      <span className="framer-1glyh7l" aria-hidden="true">
-                        <span
-                          className="framer-1oado6a"
-                          style={referenceStyles.se4c6f5b37c}
-                        />
-                      </span>
-                    </ProgressLink>
-                  </div>
-                </ProjectReveal>
+                  </ProjectReveal>
+                )}
               </div>
-              {(video || content.image) && (
+              {content.image && (
                 <figure className={styles.classicHeroMedia}>
-                  {video ? (
-                    <>
-                      <ProjectVideo
-                        src={video}
-                        poster={poster}
-                        playText={fa ? "پخش ویدیو" : "Play video"}
-                        label={
-                          fa
-                            ? `ویدیوی معرفی ${title}`
-                            : `${title} project video`
-                        }
-                      />
-                      <figcaption>
-                        {fa ? "ویدیوی معرفی پروژه" : "Project video"}
-                      </figcaption>
-                    </>
-                  ) : (
-                    content.image && (
-                      <img
-                        className={styles.classicImage}
-                        src={content.image}
-                        alt={content.imageAlt}
-                        fetchPriority="high"
-                        decoding="async"
-                      />
-                    )
-                  )}
+                  <img
+                    className={styles.classicImage}
+                    src={content.image}
+                    alt={content.imageAlt}
+                    fetchPriority="high"
+                    decoding="async"
+                  />
                 </figure>
               )}
             </div>
-            {gallery.length > 0 && (
+            {video && (
+              <section
+                className={`${styles.classicContentSection} ${styles.projectFilm}`}
+                aria-labelledby="project-film-title"
+              >
+                <h2 id="project-film-title">
+                  {fa ? "ویدیوی معرفی پروژه" : "Project video"}
+                </h2>
+                <ProjectVideo
+                  src={video}
+                  poster={poster}
+                  playText={fa ? "پخش ویدیو" : "Play video"}
+                  label={fa ? `ویدیوی معرفی ${title}` : `${title} project video`}
+                />
+              </section>
+            )}
+            {gallery.length > 0 ? (
               <section
                 id="project-views"
-                className={styles.classicContentSection}
+                className={`${styles.classicContentSection} ${styles.classicViews}`}
                 aria-labelledby="project-views-title"
               >
-                <h2 id="project-views-title">
-                  {fa ? "نماهای پروژه" : "Project images"}
-                </h2>
+                <div
+                  className={styles.classicViewsIntro}
+                  dir={fa ? "rtl" : "ltr"}
+                >
+                  <h2 id="project-views-title">
+                    {fa ? "نماهای پروژه" : "Project images"}
+                  </h2>
+                  <p>
+                    {fa
+                      ? "برای دیدن جزئیات، هر نما را در اندازهٔ اصلی باز کنید."
+                      : "Open any image at full size to see the details."}
+                  </p>
+                </div>
                 <div className={styles.classicGallery}>
                   {gallery.map((image, index) => (
                     <a
@@ -228,28 +219,11 @@ export function ClassicProjectDetail({
                     </a>
                   ))}
                 </div>
+                {projectStory}
               </section>
+            ) : (
+              projectStory
             )}
-            <article
-              className={`${styles.classicContentSection} ${styles.classicBody}`}
-            >
-              <h2>{fa ? "درباره پروژه" : "About the project"}</h2>
-              <RichContent
-                document={content.body}
-                locale={locale}
-                headingOffset={1}
-              />
-              <ProgressLink
-                href={href(
-                  "/contact?service=" +
-                    encodeURIComponent(content.serviceId || content.slug),
-                )}
-                data-fill-button
-                className={styles.classicContact}
-              >
-                {fa ? "درباره پروژه‌ات حرف بزنیم" : "Discuss your project"}
-              </ProgressLink>
-            </article>
           </div>
         </div>
       </section>

@@ -148,6 +148,7 @@ model Content {
   websiteFeatured Boolean @default(false)
   projectYear Int?
   projectClient String @default("")
+  projectIndustry String @default("")
   projectGallery String[] @default([])
   projectVideo String?
   projectVideoPoster String?

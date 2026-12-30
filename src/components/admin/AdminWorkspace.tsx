@@ -5,7 +5,14 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Inbox, Plus, Search, X } from "lucide-react";
 import type { RichNode } from "@/lib/content-rules";
-import { contentImagePath, normalizeDigits, normalizeSlug, projectClientLimit, textDocument } from "@/lib/content-rules";
+import {
+  contentImagePath,
+  normalizeDigits,
+  normalizeSlug,
+  projectClientLimit,
+  projectIndustryLimit,
+  textDocument,
+} from "@/lib/content-rules";
 import { RichEditor } from "./RichEditor";
 import { MediaLibrary } from "./MediaLibrary";
 import { PortfolioDisplayFields } from "./PortfolioDisplayFields";
@@ -42,6 +49,7 @@ type ContentRow = {
   featuredImage?: string;
   projectYear?: number | null;
   projectClient?: string;
+  projectIndustry?: string;
   projectGallery?: string[];
   projectVideo?: string | null;
   projectVideoPoster?: string | null;
@@ -274,6 +282,7 @@ function ContentEditor({
               ...(isProject && {
                 projectYear: f.get("projectYear") ? Number(normalizeDigits(String(f.get("projectYear")))) : null,
                 projectClient: f.get("projectClient"),
+                projectIndustry: f.get("projectIndustry"),
                 projectGallery,
                 projectVideo: String(f.get("projectVideo") || "").trim(),
                 projectVideoPoster: String(f.get("projectVideoPoster") || "").trim(),
@@ -370,7 +379,7 @@ function ContentEditor({
             value={record.author || "RYCODE"}
             required
           />
-          <Input label={isProject ? "حوزه پروژه (دسته‌بندی)" : "دسته‌بندی"} name="category" value={record.category} />
+          <Input label="دسته‌بندی" name="category" value={record.category} />
           {isProject && (
             <>
               <label>
@@ -380,6 +389,16 @@ function ContentEditor({
               <label>
                 نام کارفرما
                 <input name="projectClient" maxLength={projectClientLimit} defaultValue={record.projectClient ?? ""} />
+              </label>
+              <label>
+                حوزهٔ پروژه
+                <input
+                  name="projectIndustry"
+                  dir="auto"
+                  maxLength={projectIndustryLimit}
+                  defaultValue={record.projectIndustry ?? ""}
+                  placeholder="مثلاً زیبایی"
+                />
               </label>
             </>
           )}

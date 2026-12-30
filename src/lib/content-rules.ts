@@ -132,6 +132,7 @@ export const projectVideoPath = z.string().trim().max(500).refine((value) => {
 
 export const projectGalleryLimit = 12;
 export const projectClientLimit = 160;
+export const projectIndustryLimit = 100;
 export const portfolioExampleKeys = [
   "portfolio.homeExamples",
   "portfolio.websiteExamples",
@@ -174,6 +175,7 @@ export const contentSchema = z
     homeCardImage: contentImagePath.or(z.literal("")).optional(),
     projectYear: z.number().int().min(1000).max(9999).nullable().optional(),
     projectClient: z.string().trim().max(projectClientLimit).optional(),
+    projectIndustry: z.string().trim().max(projectIndustryLimit).optional(),
     projectGallery: z
       .array(contentImagePath)
       .max(projectGalleryLimit)

@@ -66,6 +66,7 @@ try {
           status: "PUBLISHED",
           publishedAt: new Date(),
           category: project.category,
+          projectIndustry: "industry" in project ? project.industry : undefined,
           featuredImage: project.cover,
           ...(project.homeCover && {
             featured: true,

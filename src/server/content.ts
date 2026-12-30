@@ -36,6 +36,7 @@ export type PublicContent = {
   project?: {
     year: number | null;
     client: string;
+    industry?: string;
     gallery: string[];
     video?: string | null;
     videoPoster?: string | null;
@@ -96,6 +97,7 @@ export function publicDto(
       project: {
         year: record.projectYear,
         client: record.projectClient,
+        industry: record.projectIndustry,
         gallery: record.projectGallery,
         video: record.projectVideo,
         videoPoster: record.projectVideoPoster,

@@ -476,6 +476,7 @@ export async function POST(request: Request, context: Context) {
             ...(input.featured && existing?.homeCardPosition == null && { homeCardPosition: existing?.position ?? input.position }),
             projectYear: input.projectYear,
             projectClient: input.projectClient,
+            projectIndustry: input.projectIndustry,
             projectGallery: input.projectGallery,
             ...(input.projectVideo !== undefined && { projectVideo: input.projectVideo || null }),
             ...(input.projectVideoPoster !== undefined && { projectVideoPoster: input.projectVideoPoster || null }),
