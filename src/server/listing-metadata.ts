@@ -10,7 +10,7 @@ export async function listingMetadata(
   const { locale } = await getTranslations();
   const filters = listingParams(raw);
   const metadata = metadataForPath(path, locale);
-  const query = filters.page > 1 ? `?page=${filters.page}` : "";
+  const query = path === "/blog" && filters.page > 1 ? `?page=${filters.page}` : "";
   const canonical = (language: "fa" | "en") =>
     absoluteUrl(localizedHref(path, language) + query);
   return {

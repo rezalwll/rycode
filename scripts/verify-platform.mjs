@@ -740,7 +740,7 @@ try {
     1,
     "pagination retains the journal grid",
   );
-  // Exercise both pages of a real project listing; noIndex controls indexing, not visibility.
+  // All published cards share one list, including noIndex projects.
   for (let index = 0; index < 13; index++) {
     await publicContentFixture({
       ...draft,
@@ -755,20 +755,22 @@ try {
     });
   }
   const projects = load(await (await fetch(base + "/work")).text());
-  assert.ok(
-    projects("a[href='/work?page=2']").length > 0,
-    "projects paginate within work",
-  );
+  const projectCards = projects(`[data-project-cards] a.framer-1s211g6[href^="/work/${slug}-project-"]`);
+  assert.equal(projectCards.length, 13);
+  assert.equal(projectCards.find("h3").length, 13);
+  assert.equal(projectCards.find(".framer-hrddsa").length, 13);
+  assert.equal(projects("a[href='/work?page=2']").length, 0);
+  assert.equal(projects("main a[href='/work/finance-saas-website']").length, 0);
   const secondProjects = load(
     await (await fetch(base + "/work?page=2")).text(),
   );
   assert.ok(
     secondProjects("a[href='/work/" + slug + "-project-12']").length > 0,
-    "second page includes noIndex published project",
+    "old page links still show published projects",
   );
   assert.equal(
     secondProjects("link[rel='canonical']").attr("href"),
-    base + "/work?page=2",
+    base + "/work",
   );
   const projectSitemap = await (await fetch(base + "/sitemap.xml")).text();
   assert.ok(

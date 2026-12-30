@@ -8,7 +8,7 @@ import { WorkBlock0 } from "@/components/pages/WorkBlock0";
 import { WorkHeroSection } from "@/components/pages/WorkHeroSection";
 import { WorkWorkSection } from "@/components/pages/WorkWorkSection";
 import { WorkFAQSection } from "@/components/pages/WorkFAQSection";
-import { listingParams, type ListingSearchParams } from "@/lib/listing-params";
+import type { ListingSearchParams } from "@/lib/listing-params";
 import { siteSettings } from "@/server/content";
 import { listingMetadata } from "@/server/listing-metadata";
 export async function generateMetadata({
@@ -25,7 +25,6 @@ export default async function Page({
 }) {
   const { t } = await getTranslations();
   const [query, settings] = await Promise.all([searchParams, siteSettings()]);
-  const filters = listingParams(query);
   const examples = settings["portfolio.workExamples"];
   return (
     <main
@@ -39,9 +38,8 @@ export default async function Page({
       <PublishedListing
         kind="PROJECT"
         searchParams={query}
-        emptyProjects={examples === undefined ? <WorkWorkSection /> : null}
+        emptyProjects={examples !== false ? <WorkWorkSection /> : null}
       />
-      {examples === true && filters.page === 1 && !filters.q && !filters.category && <WorkWorkSection />}
       <ManagedFaq scope="work">
         <WorkFAQSection />
       </ManagedFaq>

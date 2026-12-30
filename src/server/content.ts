@@ -204,7 +204,7 @@ export const listPublishedContent = cache(
       search?: string;
       category?: string;
       latestFirst?: boolean;
-      projectPlacement?: "home" | "website";
+      projectPlacement?: "home" | "website" | "work";
     } = {},
   ) => {
     if (!databaseConfigured())
@@ -263,8 +263,7 @@ export const listPublishedContent = cache(
           { publishedAt: "desc" },
           { createdAt: "desc" },
         ],
-        take: 12,
-        skip: (page - 1) * 12,
+        ...(placement === "work" ? {} : { take: 12, skip: (page - 1) * 12 }),
       }),
       database().content.count({ where }),
     ]);

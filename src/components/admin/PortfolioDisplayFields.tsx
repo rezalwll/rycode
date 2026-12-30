@@ -53,7 +53,7 @@ export function PortfolioDisplayFields({
           onChange={(event) => setCurrent(event.target.checked)}
         />
         {isListing
-          ? "نمایش کارت‌های پیش‌فرض در فهرست پروژه‌ها"
+          ? "نمایش کارت‌های پیش‌فرض در صورت خالی بودن فهرست پروژه‌ها"
           : "نمایش کارت‌های پیش‌فرض در صورت خالی بودن بخش"}
       </label>
       <div className={styles.actions}>

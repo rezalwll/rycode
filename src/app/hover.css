@@ -121,8 +121,20 @@ a:is(:hover, :focus-visible)
     backdrop-filter 0.4s linear,
     background-color 0.4s linear;
 }
-a:is(:hover, :focus-visible) .framer-7wCKM.framer-v-1f3fcye .framer-10vim37 {
-  backdrop-filter: blur(17px) !important;
+
+@media (min-width: 1200px) {
+  a:is(:hover, :focus-visible) .framer-7wCKM.framer-v-1f3fcye .framer-10vim37 {
+    backdrop-filter: blur(17px) !important;
+  }
+  a:is(:hover, :focus-visible) .framer-7wCKM.framer-v-1f3fcye .framer-1oq7wyn {
+    opacity: 0 !important;
+  }
+  a:is(:hover, :focus-visible) .framer-7wCKM.framer-v-1f3fcye .framer-hrddsa {
+    opacity: 1 !important;
+  }
+  a:is(:hover, :focus-visible) .framer-7wCKM.framer-v-1f3fcye .framer-6aujbd {
+    background-color: rgb(0 0 0 / 30%) !important;
+  }
 }
 
 /* Article previews use their own captured variants. They are nested in Links,
@@ -146,15 +158,7 @@ button:focus-visible {
   outline: 2px solid var(--brand-blue);
   outline-offset: 4px;
 }
-a:is(:hover, :focus-visible) .framer-7wCKM.framer-v-1f3fcye .framer-1oq7wyn {
-  opacity: 0 !important;
-}
-a:is(:hover, :focus-visible) .framer-7wCKM.framer-v-1f3fcye .framer-hrddsa {
-  opacity: 1 !important;
-}
-a:is(:hover, :focus-visible) .framer-7wCKM.framer-v-1f3fcye .framer-6aujbd {
-  background-color: rgb(0 0 0 / 30%) !important;
-}
+
 .framer-Irrnf.framer-v-1wjqi8p .framer-6vonoc {
   left: auto;
   right: auto;
