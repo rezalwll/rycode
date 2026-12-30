@@ -42,9 +42,6 @@ function VerifiedCard({
         <span className={styles.cardArrow} aria-hidden="true">
           {locale === "fa" ? "↖" : "↗"}
         </span>
-        <span className={styles.cardIndex}>
-          {String(index + 1).padStart(2, "0")}
-        </span>
       </div>
       <div className={styles.cardBody}>
         <div className={styles.cardMeta}>

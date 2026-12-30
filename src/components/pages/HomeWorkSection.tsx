@@ -84,9 +84,6 @@ export async function HomeWorkSection({
         summary: t(summary),
         imageAlt: "",
       }));
-  const numberFormat = new Intl.NumberFormat(locale, {
-    minimumIntegerDigits: 2,
-  });
   const section = (
     <section
       className={
@@ -358,7 +355,6 @@ export async function HomeWorkSection({
                     title={card.title}
                     summary={card.summary}
                     locale={locale}
-                    number={numberFormat.format(index + 1)}
                     stacked
                   />
                 </Link>

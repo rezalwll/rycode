@@ -10,9 +10,10 @@ function render(
   path: number[],
   technical: boolean,
   fa: boolean,
+  headingOffset: number,
 ): ReactNode {
   const children = node.content?.map((child, i) =>
-    render(child, i, [...path, i], technical, fa),
+    render(child, i, [...path, i], technical, fa, headingOffset),
   );
   if (node.type === "text") {
     let text: ReactNode = node.text || "";
@@ -62,7 +63,10 @@ function render(
   if (node.type === "hardBreak") return <br key={index} />;
   if (node.type === "horizontalRule") return <hr key={index} />;
   if (node.type === "heading") {
-    const level = Math.max(2, Math.min(4, Number(node.attrs?.level) || 2));
+    const level = Math.min(
+      6,
+      Math.max(2, Math.min(4, Number(node.attrs?.level) || 2)) + headingOffset,
+    );
     return createElement(
       "h" + level,
       { key: index, id: headingId(path) },
@@ -127,14 +131,16 @@ export function RichContent({
   document,
   technical = false,
   locale = "fa",
+  headingOffset = 0,
 }: {
   document: RichNode;
   technical?: boolean;
   locale?: "fa" | "en";
+  headingOffset?: 0 | 1;
 }) {
   return (
     <div className={styles.rich}>
-      {render(document, 0, [], technical, locale === "fa")}
+      {render(document, 0, [], technical, locale === "fa", headingOffset)}
     </div>
   );
 }

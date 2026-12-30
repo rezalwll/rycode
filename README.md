@@ -28,6 +28,10 @@ npm run dev
 
 Preview at http://127.0.0.1:3014/.
 
+To load the supplied portfolio pages into the database, run
+`npm run db:seed-portfolio` after applying migrations. The command keeps
+existing project records and their editorial changes.
+
 If the default port is occupied, run `npm run dev -- --port 3020`.
 
 Persian is the default language at `/`, `/work`, `/blog` and `/contact`.

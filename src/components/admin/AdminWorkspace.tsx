@@ -43,6 +43,8 @@ type ContentRow = {
   projectYear?: number | null;
   projectClient?: string;
   projectGallery?: string[];
+  projectVideo?: string | null;
+  projectVideoPoster?: string | null;
   author?: string;
   category?: string;
   tags?: string[];
@@ -273,6 +275,8 @@ function ContentEditor({
                 projectYear: f.get("projectYear") ? Number(normalizeDigits(String(f.get("projectYear")))) : null,
                 projectClient: f.get("projectClient"),
                 projectGallery,
+                projectVideo: String(f.get("projectVideo") || "").trim(),
+                projectVideoPoster: String(f.get("projectVideoPoster") || "").trim(),
               }),
               author: f.get("author"),
               category: f.get("category"),
@@ -469,7 +473,23 @@ function ContentEditor({
           <summary>انتخاب تصویر شاخص از کتابخانه</summary>
           <MediaLibrary onSelect={setImage} />
         </details>
-        {isProject && <ProjectGalleryFields images={projectGallery} onChange={setProjectGallery} />}
+        {isProject && (
+          <>
+            <fieldset className={styles.homeCardFields}>
+              <legend>ویدیوی معرفی پروژه</legend>
+              <label>
+                نشانی مستقیم ویدیو
+                <input name="projectVideo" dir="ltr" defaultValue={record.projectVideo || ""} placeholder="/brand/portfolio/project/showreel.mp4" />
+              </label>
+              <label>
+                نشانی پوستر ویدیو
+                <input name="projectVideoPoster" dir="ltr" defaultValue={record.projectVideoPoster || ""} placeholder="/media/…" />
+              </label>
+              <p className={styles.muted}>نشانی فایل MP4 یا WebM را وارد کنید. اگر پوستر خالی باشد، از تصویر شاخص پروژه استفاده می‌شود.</p>
+            </fieldset>
+            <ProjectGalleryFields images={projectGallery} onChange={setProjectGallery} />
+          </>
+        )}
         {(["fa", "en"] as const).map((locale) => {
           const text = record.translations.find((t) => t.locale === locale);
           return (
@@ -531,7 +551,6 @@ function ContentEditor({
                       image={cover.success ? cover.data : null}
                       title={(projectCopy[locale]?.title ?? text?.title)?.trim() || (locale === "fa" ? "عنوان پروژه" : "Project title")}
                       summary={(projectCopy[locale]?.summary ?? text?.summary ?? "").trim()}
-                      number={locale === "fa" ? "۰۱" : "01"}
                       locale={locale}
                       preview
                     />

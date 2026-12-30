@@ -1,7 +1,7 @@
 import { contentMetadata } from "@/server/page-metadata";
 import { lookupContent } from "@/server/content";
 import { notFound } from "next/navigation";
-import { ContentDetail } from "@/components/content/ContentDetail";
+import { ClassicProjectDetail } from "@/components/pages/ClassicProjectDetail";
 import { getTranslations } from "@/lib/i18n-server";
 import { referenceStyles } from "@/styles/reference-styles";
 import type { Metadata } from "next";
@@ -24,7 +24,7 @@ export default async function Page() {
   );
   if (managed.owned && !managed.content) notFound();
   if (managed.content && !managed.content.legacy)
-    return <ContentDetail content={managed.content} locale={locale} />;
+    return <ClassicProjectDetail content={managed.content} locale={locale} />;
   return (
     <main
       data-framer-root=""

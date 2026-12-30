@@ -166,17 +166,6 @@
   background: #ff1a05;
   color: #fff;
 }
-.cardIndex {
-  position: absolute;
-  inset-inline-start: 18px;
-  top: 18px;
-  color: #fff;
-  font:
-    500 12px/1 Arial,
-    sans-serif;
-  text-shadow: 0 1px 8px #0008;
-  direction: ltr;
-}
 .cardBody {
   padding: 26px 28px 30px;
 }

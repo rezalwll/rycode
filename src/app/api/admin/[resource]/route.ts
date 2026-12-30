@@ -477,6 +477,8 @@ export async function POST(request: Request, context: Context) {
             projectYear: input.projectYear,
             projectClient: input.projectClient,
             projectGallery: input.projectGallery,
+            ...(input.projectVideo !== undefined && { projectVideo: input.projectVideo || null }),
+            ...(input.projectVideoPoster !== undefined && { projectVideoPoster: input.projectVideoPoster || null }),
           }),
           sample: input.sample,
           position: input.position,

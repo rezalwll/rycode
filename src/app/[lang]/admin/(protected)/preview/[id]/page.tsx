@@ -4,6 +4,7 @@ import { requireStaffPage } from "@/server/auth";
 import { database } from "@/server/db";
 import { lookupContent } from "@/server/content";
 import { ContentDetail } from "@/components/content/ContentDetail";
+import { ClassicProjectDetail } from "@/components/pages/ClassicProjectDetail";
 export default async function Preview({
   params,
   searchParams,
@@ -27,5 +28,7 @@ export default async function Preview({
     true,
   );
   if (!content) notFound();
+  if (content.kind === "PROJECT")
+    return <ClassicProjectDetail content={content} locale={locale} preview />;
   return <ContentDetail content={content} locale={locale} preview />;
 }

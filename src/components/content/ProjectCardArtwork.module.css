@@ -109,23 +109,6 @@
   font-size: 0.9rem;
 }
 
-.artwork[data-work-card] {
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: clamp(12px, 3vw, 36px);
-  align-items: end;
-}
-
-.number {
-  color: #fff;
-  font-size: clamp(2.2rem, 7vw, 6rem);
-  font-weight: 740;
-  line-height: 1;
-}
-
-.artwork[data-work-card][data-card-preview] .number {
-  font-size: 2rem;
-}
-
 .artwork[data-stacked-project] {
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
@@ -142,23 +125,6 @@
     linear-gradient(180deg, #091c32b3, transparent 36%);
 }
 
-.artwork[data-stacked-project] .number {
-  position: absolute;
-  inset-block-start: 10px;
-  inset-inline-start: clamp(14px, 3vw, 32px);
-  display: grid;
-  place-items: center;
-  min-inline-size: 40px;
-  min-block-size: 30px;
-  padding: 3px 8px;
-  border: 1px solid rgb(196 228 255 / 54%);
-  border-radius: 8px;
-  background: #102844d9;
-  color: #e6f4ff;
-  font-size: clamp(1.05rem, 1.8vw, 1.45rem);
-  font-variant-numeric: tabular-nums;
-}
-
 .artwork[data-stacked-project] .caption {
   max-inline-size: 54ch;
   padding-inline-start: 13px;
@@ -168,4 +134,31 @@
 :global(#main.rycode-public) .artwork[data-stacked-project] .title {
   color: #fff !important;
   font-size: var(--public-section-title-size);
+}
+
+/* These covers already contain the title and description in their artwork. */
+.artwork:has(> .image[src^="/brand/portfolio/composed/"]) {
+  display: block;
+  min-block-size: 0;
+  padding: 0;
+}
+
+.artwork:has(> .image[src^="/brand/portfolio/composed/"])::before {
+  content: none;
+}
+
+.artwork > .image[src^="/brand/portfolio/composed/"] {
+  position: static;
+  display: block;
+  block-size: auto;
+}
+
+.artwork:has(> .image[src^="/brand/portfolio/composed/"]) .caption {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
 }

@@ -149,6 +149,8 @@ model Content {
   projectYear Int?
   projectClient String @default("")
   projectGallery String[] @default([])
+  projectVideo String?
+  projectVideoPoster String?
   author String @default("RYCODE")
   category String @default("")
   tags String[] @default([])

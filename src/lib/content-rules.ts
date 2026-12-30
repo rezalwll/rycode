@@ -118,6 +118,18 @@ export const contentImagePath = z
   .regex(/^\/(assets|media|brand)\/[a-zA-Z0-9_./-]+$/)
   .refine((value) => !value.includes(".."), "Invalid image path");
 
+export const projectVideoPath = z.string().trim().max(500).refine((value) => {
+  if (/^\/(?:assets|brand)\/[a-zA-Z0-9_./-]+\.(?:mp4|webm)$/i.test(value))
+    return !value.includes("..");
+  if (!value.startsWith("https://")) return false;
+  try {
+    const url = new URL(value);
+    return !url.username && !url.password && /\.(?:mp4|webm)$/i.test(url.pathname);
+  } catch {
+    return false;
+  }
+}, "Use a direct HTTPS video URL or a local MP4 or WebM asset");
+
 export const projectGalleryLimit = 12;
 export const projectClientLimit = 160;
 export const portfolioExampleKeys = [
@@ -166,6 +178,8 @@ export const contentSchema = z
       .array(contentImagePath)
       .max(projectGalleryLimit)
       .optional(),
+    projectVideo: projectVideoPath.or(z.literal("")).optional(),
+    projectVideoPoster: contentImagePath.or(z.literal("")).optional(),
     author: z.string().trim().min(1).max(120).default("RYCODE"),
     category: z.string().trim().max(100).default(""),
     tags: z.array(z.string().trim().min(1).max(70)).max(15).default([]),

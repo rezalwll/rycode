@@ -109,7 +109,7 @@ export async function PublishedListing({
       </h2>
       {items.length > 0 && (
         <div className={artworkStyles.grid} data-project-cards>
-          {items.map((item, index) => (
+          {items.map((item) => (
             <Link
               key={item.id}
               className={artworkStyles.link}
@@ -121,13 +121,6 @@ export async function PublishedListing({
                 title={item.title}
                 summary={item.summary}
                 locale={locale}
-                number={((page - 1) * 12 + index + 1).toLocaleString(
-                  fa ? "fa-IR" : "en-US",
-                  {
-                    minimumIntegerDigits: 2,
-                    useGrouping: false,
-                  },
-                )}
               />
             </Link>
           ))}

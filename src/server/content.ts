@@ -33,7 +33,13 @@ export type PublicContent = {
   imageAlt: string;
   homeCard?: ProjectCard;
   websiteCard?: ProjectCard;
-  project?: { year: number | null; client: string; gallery: string[] };
+  project?: {
+    year: number | null;
+    client: string;
+    gallery: string[];
+    video?: string | null;
+    videoPoster?: string | null;
+  };
   author: string;
   category: string;
   tags: string[];
@@ -91,6 +97,8 @@ export function publicDto(
         year: record.projectYear,
         client: record.projectClient,
         gallery: record.projectGallery,
+        video: record.projectVideo,
+        videoPoster: record.projectVideoPoster,
       },
       homeCard: {
         image: record.homeCardImage || record.featuredImage,

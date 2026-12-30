@@ -66,20 +66,6 @@ export async function WorkWorkSection() {
                       style={referenceStyles.sb9473ab68e}
                     >
                       <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("01")}
-                        </h2>
-                      </div>
-                      <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
                       >
@@ -247,20 +233,6 @@ export async function WorkWorkSection() {
                       style={referenceStyles.sb9473ab68e}
                     >
                       <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("01")}
-                        </h2>
-                      </div>
-                      <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
                       >
@@ -427,20 +399,6 @@ export async function WorkWorkSection() {
                       data-framer-name="Title Wrapper"
                       style={referenceStyles.sb9473ab68e}
                     >
-                      <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("01")}
-                        </h2>
-                      </div>
                       <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
@@ -614,20 +572,6 @@ export async function WorkWorkSection() {
                       style={referenceStyles.sb9473ab68e}
                     >
                       <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("02")}
-                        </h2>
-                      </div>
-                      <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
                       >
@@ -795,20 +739,6 @@ export async function WorkWorkSection() {
                       style={referenceStyles.sb9473ab68e}
                     >
                       <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("02")}
-                        </h2>
-                      </div>
-                      <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
                       >
@@ -975,20 +905,6 @@ export async function WorkWorkSection() {
                       data-framer-name="Title Wrapper"
                       style={referenceStyles.sb9473ab68e}
                     >
-                      <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("02")}
-                        </h2>
-                      </div>
                       <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
@@ -1162,20 +1078,6 @@ export async function WorkWorkSection() {
                       style={referenceStyles.sb9473ab68e}
                     >
                       <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("03")}
-                        </h2>
-                      </div>
-                      <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
                       >
@@ -1343,20 +1245,6 @@ export async function WorkWorkSection() {
                       style={referenceStyles.sb9473ab68e}
                     >
                       <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("03")}
-                        </h2>
-                      </div>
-                      <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
                       >
@@ -1523,20 +1411,6 @@ export async function WorkWorkSection() {
                       data-framer-name="Title Wrapper"
                       style={referenceStyles.sb9473ab68e}
                     >
-                      <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("03")}
-                        </h2>
-                      </div>
                       <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
@@ -1710,20 +1584,6 @@ export async function WorkWorkSection() {
                       style={referenceStyles.sb9473ab68e}
                     >
                       <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("04")}
-                        </h2>
-                      </div>
-                      <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
                       >
@@ -1891,20 +1751,6 @@ export async function WorkWorkSection() {
                       style={referenceStyles.sb9473ab68e}
                     >
                       <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("04")}
-                        </h2>
-                      </div>
-                      <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
                       >
@@ -2071,20 +1917,6 @@ export async function WorkWorkSection() {
                       data-framer-name="Title Wrapper"
                       style={referenceStyles.sb9473ab68e}
                     >
-                      <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("04")}
-                        </h2>
-                      </div>
                       <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
@@ -2258,20 +2090,6 @@ export async function WorkWorkSection() {
                       style={referenceStyles.sb9473ab68e}
                     >
                       <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("05")}
-                        </h2>
-                      </div>
-                      <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
                       >
@@ -2439,20 +2257,6 @@ export async function WorkWorkSection() {
                       style={referenceStyles.sb9473ab68e}
                     >
                       <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("05")}
-                        </h2>
-                      </div>
-                      <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
                       >
@@ -2619,20 +2423,6 @@ export async function WorkWorkSection() {
                       data-framer-name="Title Wrapper"
                       style={referenceStyles.sb9473ab68e}
                     >
-                      <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("05")}
-                        </h2>
-                      </div>
                       <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
@@ -2806,20 +2596,6 @@ export async function WorkWorkSection() {
                       style={referenceStyles.sb9473ab68e}
                     >
                       <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("06")}
-                        </h2>
-                      </div>
-                      <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
                       >
@@ -2987,20 +2763,6 @@ export async function WorkWorkSection() {
                       style={referenceStyles.sb9473ab68e}
                     >
                       <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("06")}
-                        </h2>
-                      </div>
-                      <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"
                       >
@@ -3167,20 +2929,6 @@ export async function WorkWorkSection() {
                       data-framer-name="Title Wrapper"
                       style={referenceStyles.sb9473ab68e}
                     >
-                      <div
-                        className="framer-18pgrnb"
-                        data-framer-component-type="RichTextContainer"
-                        style={referenceStyles.s17c99b3f1b}
-                      >
-                        <h2
-                          className="framer-text framer-styles-preset-eiwrr4"
-                          data-styles-preset="uizb2JBlh"
-                          dir="auto"
-                          style={referenceStyles.s0b5b49610b}
-                        >
-                          {t("06")}
-                        </h2>
-                      </div>
                       <div
                         className="framer-ahnkoi"
                         data-framer-name="Tittle & DEscription"

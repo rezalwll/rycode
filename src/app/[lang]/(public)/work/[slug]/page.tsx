@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { lookupContent } from "@/server/content";
 import { getTranslations } from "@/lib/i18n-server";
 import { pageMetadata } from "@/lib/seo";
-import { ContentDetail } from "@/components/content/ContentDetail";
+import { ClassicProjectDetail } from "@/components/pages/ClassicProjectDetail";
 export async function generateMetadata({
   params,
 }: {
@@ -32,5 +32,5 @@ export default async function Project({
   const { locale } = await getTranslations();
   const { content } = await lookupContent("PROJECT", slug, locale);
   if (!content) notFound();
-  return <ContentDetail content={content} locale={locale} />;
+  return <ClassicProjectDetail content={content} locale={locale} />;
 }
