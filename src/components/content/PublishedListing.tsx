@@ -17,9 +17,11 @@ import {
 export async function PublishedListing({
   kind,
   searchParams: rawParams = {},
+  emptyProjects = null,
 }: {
   kind: Extract<ContentKind, "ARTICLE" | "PROJECT">;
   searchParams?: ListingSearchParams;
+  emptyProjects?: React.ReactNode;
 }) {
   const { locale, href } = await getTranslations();
   const filters = listingParams(rawParams);
@@ -98,7 +100,7 @@ export async function PublishedListing({
     );
   const items = result.items;
   if (result.total === 0 && page === 1 && !filters.q && !filters.category)
-    return null;
+    return emptyProjects;
   return (
     <section
       className={styles.projectListing}

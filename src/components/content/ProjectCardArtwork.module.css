@@ -7,6 +7,9 @@
   gap: clamp(14px, 2.2vw, 26px);
   width: 100%;
 }
+@media (min-width: 760px) {
+  .grid {grid-template-columns: repeat(2, minmax(0, 1fr));}
+}
 
 .link {
   display: block;
@@ -137,23 +140,23 @@
 }
 
 /* These covers already contain the title and description in their artwork. */
-.artwork:has(> .image[src^="/brand/portfolio/composed/"]) {
+.artwork[data-composed] {
   display: block;
   min-block-size: 0;
   padding: 0;
 }
 
-.artwork:has(> .image[src^="/brand/portfolio/composed/"])::before {
+.artwork[data-composed]::before {
   content: none;
 }
 
-.artwork > .image[src^="/brand/portfolio/composed/"] {
+.artwork[data-composed] > .image {
   position: static;
   display: block;
   block-size: auto;
 }
 
-.artwork:has(> .image[src^="/brand/portfolio/composed/"]) .caption {
+.artwork[data-composed] .caption {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;

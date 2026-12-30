@@ -27,6 +27,11 @@ export function ProjectCardArtwork({
       data-stacked-project={stacked || undefined}
       dir={locale === "fa" ? "rtl" : "ltr"}
       data-card-preview={preview || undefined}
+      data-composed={
+        (image?.startsWith("/brand/portfolio/") &&
+          (image.endsWith("/cover.webp") || image.includes("/composed/"))) ||
+        undefined
+      }
     >
       {image && (
         <img

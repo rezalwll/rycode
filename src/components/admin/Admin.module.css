@@ -854,6 +854,15 @@
   border: 0;
 }
 
+.projectBasics, .projectMedia {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+.videoPreview { width: min(100%, 560px); aspect-ratio: 16 / 9; background: #101725; border-radius: 12px; }
 .projectGalleryFields {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 155px), 1fr));

@@ -1,25 +1,19 @@
-import { LineTrace } from "@/components/LineTrace";
+import {
+  ArrowDownLeft,
+  ArrowUpLeft,
+  AudioLines,
+  ChevronRight,
+} from "lucide-react";
 import { ProgressLink } from "@/components/ProgressLink";
-import { ProjectReveal } from "@/components/ProjectReveal";
-import { ProjectVideo } from "./ProjectVideo";
 import { RichContent } from "@/components/content/RichContent";
+import { articleHeadings } from "@/lib/article";
 import { localizedHref, type Locale } from "@/lib/i18n";
 import { absoluteUrl, jsonLd } from "@/lib/seo";
 import { contentPath, type PublicContent } from "@/server/content";
-import { referenceStyles } from "@/styles/reference-styles";
-import styles from "./Work.module.css";
+import { ProjectVideo } from "./ProjectVideo";
+import { ProjectGallery } from "./ProjectGallery";
+import styles from "./ProjectDetail.module.css";
 
-const frameStars = [
-  "framer-ntstlc",
-  "framer-5ky9c1 hidden-1xydt6v",
-  "framer-1cv6bak",
-];
-const frameLines = [
-  ["framer-128jpv2", "framer-1qzr8va", "x", 1094],
-  ["framer-120dbed", "framer-tyw5yv", "y", 2409],
-  ["framer-1qyk8s3 hidden-1xydt6v", "framer-1uo4s77", "y", 2409],
-  ["framer-kp5642", "framer-1b8kjhv", "y", 2409],
-] as const;
 export function ClassicProjectDetail({
   content,
   locale,
@@ -30,49 +24,30 @@ export function ClassicProjectDetail({
   preview?: boolean;
 }) {
   const fa = locale === "fa";
-  const title = content.title;
-  const video = content.project?.video;
-  const poster = content.project?.videoPoster || content.image || undefined;
-  const gallery = Array.from(new Set(content.project?.gallery ?? [])).filter(
-    (image) => image !== content.image,
+  const { title, project, summary, category, image, body } = content;
+  const href = (path: string) => localizedHref(path, locale);
+  const gallery = [...new Set(project?.gallery)].filter((src) => src !== image);
+  const mobile = [...new Set(project?.mobileGallery)];
+  const screens = [image, ...gallery, ...mobile]
+    .filter((src): src is string => !!src)
+    .slice(0, 3);
+  const headings = articleHeadings(body).filter(
+    (h) => h.level === 2 && h.title.trim(),
   );
   const facts = [
+    { label: fa ? "حوزهٔ پروژه" : "Industry", value: project?.industry },
+    { label: fa ? "خدمات" : "Services", value: category },
+    { label: fa ? "کارفرما" : "Client", value: project?.client },
     {
       label: fa ? "سال اجرا" : "Year",
-      value: content.project?.year?.toLocaleString(fa ? "fa-IR" : "en-US", {
+      value: project?.year?.toLocaleString(fa ? "fa-IR" : "en-US", {
         useGrouping: false,
       }),
     },
-    { label: fa ? "کارفرما" : "Client", value: content.project?.client },
-    { label: fa ? "حوزهٔ پروژه" : "Industry", value: content.project?.industry },
   ].filter((fact) => fact.value);
-  const href = (path: string) => localizedHref(path, locale);
-  const projectUrl = absoluteUrl(href(contentPath(content)));
-  const projectStory = (
-    <article
-      className={`${styles.classicContentSection} ${styles.classicBody}`}
-      dir={fa ? "rtl" : "ltr"}
-    >
-      <h2>{fa ? "درباره پروژه" : "About the project"}</h2>
-      <RichContent document={content.body} locale={locale} headingOffset={1} />
-      <ProgressLink
-        href={href(
-          "/contact?service=" +
-            encodeURIComponent(content.serviceId || content.slug),
-        )}
-        data-fill-button
-        className={styles.classicContact}
-      >
-        {fa ? "درباره پروژه‌ات حرف بزنیم" : "Discuss your project"}
-      </ProgressLink>
-    </article>
-  );
+
   return (
-    <main
-      data-framer-root=""
-      className="framer-KWZQu framer-A8dYT framer-i30eY framer-OQzud framer-1jK3j framer-ge77Z framer-CkNQH framer-9qjuV framer-np2452 contents!"
-      style={referenceStyles.s430a37b031}
-    >
+    <main className={styles.project} dir={fa ? "rtl" : "ltr"} lang={locale}>
       {!preview && (
         <script
           type="application/ld+json"
@@ -81,152 +56,119 @@ export function ClassicProjectDetail({
               "@context": "https://schema.org",
               "@type": "CreativeWork",
               name: title,
-              description: content.summary,
+              description: summary,
               inLanguage: locale,
-              url: projectUrl,
+              url: absoluteUrl(href(contentPath(content))),
               author: { "@type": "Organization", name: content.author },
-              ...(content.image && { image: absoluteUrl(content.image) }),
+              ...(image && { image: absoluteUrl(image) }),
             }),
           }}
         />
       )}
-      <section className="framer-1ucgqp2" data-framer-name="Details Section">
-        <div
-          className={`framer-14hxjb7 ${styles.detailFrame}`}
-          data-project-frame
-        >
-          {frameStars.map((className) => (
-            <div key={className} className={className} aria-hidden="true" />
-          ))}
-          {frameLines.map(([track, segment, axis, distance]) => (
-            <div
-              key={track}
-              className={track}
-              data-border="true"
-              aria-hidden="true"
-            >
-              <LineTrace className={segment} axis={axis} distance={distance} />
-            </div>
-          ))}
-          <div className="framer-pfj9x8" data-framer-name="Content">
+      <section className={styles.hero}>
+        <div className={styles.split}>
+          <div className={styles.intro}>
             {preview && (
-              <p className={styles.classicPreview}>
-                {fa ? "پیش‌نمایش خصوصی پروژه" : "Private project preview"}
-              </p>
+              <p>{fa ? "پیش‌نمایش خصوصی پروژه" : "Private project preview"}</p>
             )}
-            <div
-              className={`framer-s20ky4 ${styles.classicIntro}`}
-              data-framer-name="Title & Image"
-            >
-              <div className="framer-1xkf4yz" data-framer-name="Title & Text">
-                <div className="framer-ywyqyr">
-                  <ProjectReveal className="framer-1hus8nl">
-                    <h1
-                      className="framer-text framer-styles-preset-eiwrr4"
-                      dir="auto"
-                    >
-                      {title}
-                    </h1>
-                  </ProjectReveal>
-                  {content.summary && (
-                    <ProjectReveal className="framer-1ps20o6" delay={100}>
-                      <p className={styles.classicLead} dir="auto">
-                        {content.summary}
-                      </p>
-                    </ProjectReveal>
-                  )}
-                </div>
-                {facts.length > 0 && (
-                  <ProjectReveal className="framer-rjhajs" delay={200}>
-                    <dl className={styles.classicFacts}>
-                      {facts.map(({ label, value }) => (
-                        <div key={label}>
-                          <dt>{label}</dt>
-                          <dd>{value}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </ProjectReveal>
-                )}
-              </div>
-              {content.image && (
-                <figure className={styles.classicHeroMedia}>
-                  <img
-                    className={styles.classicImage}
-                    src={content.image}
-                    alt={content.imageAlt}
-                    fetchPriority="high"
-                    decoding="async"
-                  />
-                </figure>
-              )}
-            </div>
-            {video && (
-              <section
-                className={`${styles.classicContentSection} ${styles.projectFilm}`}
-                aria-labelledby="project-film-title"
-              >
-                <h2 id="project-film-title">
-                  {fa ? "ویدیوی معرفی پروژه" : "Project video"}
-                </h2>
-                <ProjectVideo
-                  src={video}
-                  poster={poster}
-                  playText={fa ? "پخش ویدیو" : "Play video"}
-                  label={fa ? `ویدیوی معرفی ${title}` : `${title} project video`}
-                />
-              </section>
-            )}
-            {gallery.length > 0 ? (
-              <section
-                id="project-views"
-                className={`${styles.classicContentSection} ${styles.classicViews}`}
-                aria-labelledby="project-views-title"
-              >
-                <div
-                  className={styles.classicViewsIntro}
-                  dir={fa ? "rtl" : "ltr"}
-                >
-                  <h2 id="project-views-title">
-                    {fa ? "نماهای پروژه" : "Project images"}
-                  </h2>
-                  <p>
-                    {fa
-                      ? "برای دیدن جزئیات، هر نما را در اندازهٔ اصلی باز کنید."
-                      : "Open any image at full size to see the details."}
-                  </p>
-                </div>
-                <div className={styles.classicGallery}>
-                  {gallery.map((image, index) => (
-                    <a
-                      key={image}
-                      href={image}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={styles.classicGalleryLink}
-                    >
-                      <img
-                        className={styles.classicImage}
-                        src={image}
-                        alt={
-                          fa
-                            ? `باز کردن نمای ${index + 1} از ${title}`
-                            : `Open ${title} image ${index + 1}`
-                        }
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </a>
-                  ))}
-                </div>
-                {projectStory}
-              </section>
-            ) : (
-              projectStory
+            <ProgressLink href={href("/work")} className={styles.back}>
+              <ChevronRight size={17} aria-hidden="true" />
+              {fa ? "پروژه‌های رایکد" : "RYCODE projects"}
+            </ProgressLink>
+            <h1 dir="auto">{title}</h1>
+            {summary && <p dir="auto">{summary}</p>}
+            {facts.length > 0 && (
+              <dl className={styles.facts}>
+                {facts.map(({ label, value }) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd dir="auto">{value}</dd>
+                  </div>
+                ))}
+              </dl>
             )}
           </div>
+          {screens.length > 0 && (
+            <div className={styles.screens} dir="ltr">
+              {screens.map((src, index) => (
+                <div className={styles.screen} key={src + index}>
+                  <span aria-hidden="true" />
+                  <img
+                    src={src}
+                    alt={index === 0 ? content.imageAlt || title : ""}
+                    fetchPriority={index === 0 ? "high" : "auto"}
+                    decoding="async"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
+      {project?.video && (
+        <section className={styles.film} aria-labelledby="project-film-title">
+          <div className={styles.split}>
+            <div className={styles.filmTitle}>
+              <AudioLines aria-hidden="true" size={46} strokeWidth={2.2} />
+              <h2 id="project-film-title">
+                {fa ? "معرفی پروژه" : "Project video"}
+              </h2>
+              <p dir="auto">{title}</p>
+            </div>
+            <ProjectVideo
+              key={project.video}
+              src={project.video}
+              poster={project.videoPoster || image || undefined}
+              label={
+                fa ? `پخش ویدیوی معرفی ${title}` : `Play ${title} project video`
+              }
+            />
+          </div>
+        </section>
+      )}
+      {!!body.content?.length && (
+        <article className={styles.story} aria-labelledby="project-story-title">
+          <div className={styles.storyTitle}>
+            <h2 id="project-story-title">
+              {fa ? "دربارهٔ پروژه" : "About the project"}
+            </h2>
+            {headings.length > 1 && (
+              <nav aria-labelledby="project-story-title">
+                {headings.map((h) => (
+                  <a key={h.id} href={"#" + h.id}>
+                    {h.title}
+                    <ArrowDownLeft size={18} aria-hidden="true" />
+                  </a>
+                ))}
+              </nav>
+            )}
+          </div>
+          <div className={styles.body}>
+            <RichContent document={body} locale={locale} headingOffset={1} />
+          </div>
+        </article>
+      )}
+      {(gallery.length > 0 || mobile.length > 0) && (
+        <ProjectGallery
+          key={content.id}
+          desktop={gallery}
+          mobile={mobile}
+          title={title}
+          locale={locale}
+        />
+      )}
+      <div className={styles.end}>
+        <ProgressLink
+          href={href(
+            "/contact?service=" +
+              encodeURIComponent(content.serviceId || content.slug),
+          )}
+          className={styles.contact}
+        >
+          {fa ? "درباره پروژه‌ات حرف بزنیم" : "Discuss your project"}
+          <ArrowUpLeft aria-hidden="true" size={20} />
+        </ProgressLink>
+      </div>
     </main>
   );
 }

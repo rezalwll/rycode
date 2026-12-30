@@ -5,6 +5,7 @@ import sharp from "sharp";
 import { after } from "next/server";
 import { requireStaff } from "@/server/auth";
 import { database } from "@/server/db";
+import { projectVideoMaxMB } from "@/lib/content-rules";
 import { writeOperationalLog } from "@/server/operational-log";
 import {
   assertSameOrigin,
@@ -19,10 +20,16 @@ export async function POST(request: Request) {
   try {
     await assertSameOrigin(request);
     const actor = await requireStaff();
-    await consumeLimit("media:" + actor.id, 40, 3600);
-    const body = await boundedBody(request, 9 * 1024 * 1024, {
+    const video = new URL(request.url).searchParams.get("type") === "video";
+    await consumeLimit(
+      (video ? "video:" : "media:") + actor.id,
+      video ? 12 : 60,
+      3600,
+    );
+    const limit = video ? projectVideoMaxMB : 8;
+    const body = await boundedBody(request, (limit + 1) * 1024 * 1024, {
       missing: "Missing upload",
-      tooLarge: "حداکثر حجم تصویر ۸ مگابایت است",
+      tooLarge: `حداکثر حجم فایل ${limit} مگابایت است`,
     });
     const multipart = new Request(request.url, {
       method: "POST",
@@ -33,14 +40,29 @@ export async function POST(request: Request) {
       throw new HttpError(422, "اطلاعات بارگذاری معتبر نیست");
     });
     const file = form.get("file");
+    if (!(file instanceof File) || file.size > limit * 1024 * 1024)
+      throw new HttpError(422, `فایل معتبر تا ${limit} مگابایت انتخاب کنید`);
     if (
-      !(file instanceof File) ||
-      file.size > 8 * 1024 * 1024 ||
+      !video &&
       !["image/jpeg", "image/png", "image/webp"].includes(file.type)
     )
       throw new HttpError(422, "فرمت تصویر باید JPEG، PNG یا WebP باشد");
     const input = Buffer.from(await file.arrayBuffer());
     const result = await (async () => {
+      if (video) {
+        if (
+          file.type !== "video/mp4" ||
+          input.toString("ascii", 4, 8) !== "ftyp" ||
+          !input.includes("moov") ||
+          !input.includes("mdat") ||
+          !input.includes("vide")
+        )
+          throw new HttpError(422, "ویدیوی MP4 معتبر انتخاب کنید");
+        return {
+          data: input,
+          info: { size: input.length, width: 0, height: 0 },
+        };
+      }
       try {
         const image = sharp(input, {
           limitInputPixels: 40000000,
@@ -69,7 +91,7 @@ export async function POST(request: Request) {
       /* turbopackIgnore: true */ process.env.MEDIA_ROOT || "storage/media",
     );
     await mkdir(root, { recursive: true });
-    const filename = join(root, id + ".webp");
+    const filename = join(root, id + (video ? ".mp4" : ".webp"));
     const handle = await open(filename, "wx");
     target = filename;
     try {
@@ -82,7 +104,7 @@ export async function POST(request: Request) {
         data: {
           id,
           filename: file.name.slice(0, 180),
-          mimeType: "image/webp",
+          mimeType: video ? "video/mp4" : "image/webp",
           size: result.info.size,
           width: result.info.width,
           height: result.info.height,
@@ -100,10 +122,15 @@ export async function POST(request: Request) {
     if (target) await unlink(target).catch(() => {});
     const status = error instanceof HttpError ? error.status : 503;
     if (status === 413 || status === 422 || status === 429 || status >= 500) {
-      after(() => writeOperationalLog({
-        area: "media", code: String(status), path: "/api/media",
-        level: status >= 500 ? "error" : "warning", elapsedMs: Date.now() - started,
-      }));
+      after(() =>
+        writeOperationalLog({
+          area: "media",
+          code: String(status),
+          path: "/api/media",
+          level: status >= 500 ? "error" : "warning",
+          elapsedMs: Date.now() - started,
+        }),
+      );
     }
     return Response.json(
       {

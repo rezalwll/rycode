@@ -7,6 +7,7 @@ import { Inbox, Plus, Search, X } from "lucide-react";
 import type { RichNode } from "@/lib/content-rules";
 import {
   contentImagePath,
+  documentText,
   normalizeDigits,
   normalizeSlug,
   projectClientLimit,
@@ -51,6 +52,7 @@ type ContentRow = {
   projectClient?: string;
   projectIndustry?: string;
   projectGallery?: string[];
+  projectMobileGallery?: string[];
   projectVideo?: string | null;
   projectVideoPoster?: string | null;
   author?: string;
@@ -175,11 +177,16 @@ function ContentEditor({
 }) {
   const [record, setRecord] = useState(initial);
   const isProject = initial.kind === "PROJECT";
+  const persian = record.translations.find(t => t.locale === "fa");
   const resource = isProject ? "projects" : "content";
   const [projectSlug, setProjectSlug] = useState(initial.slug);
   const [slugEdited, setSlugEdited] = useState(Boolean(initial.slug));
   const [image, setImage] = useState(initial.featuredImage || "");
   const [projectGallery, setProjectGallery] = useState(initial.projectGallery ?? []);
+  const [mobileGallery, setMobileGallery] = useState(initial.projectMobileGallery ?? []);
+  const [video, setVideo] = useState(initial.projectVideo ?? "");
+  const [poster, setPoster] = useState(initial.projectVideoPoster ?? "");
+  const [uploading, setUploading] = useState(false);
   const [projectCopy, setProjectCopy] = useState<Partial<Record<Translation["locale"], Partial<Pick<Translation, "title" | "summary">>>>>({});
   const cover = contentImagePath.safeParse(image.trim());
   function updateProjectCopy(locale: Translation["locale"], field: "title" | "summary", value: string) {
@@ -253,7 +260,7 @@ function ContentEditor({
         key={revision}
         onSubmit={async (event) => {
           event.preventDefault();
-          if (busy) return;
+          if (busy || uploading) return;
           setBusy(true);
           setMessage("");
           const f = new FormData(event.currentTarget);
@@ -273,6 +280,15 @@ function ContentEditor({
                 imageAlt: String(f.get(locale + "ImageAlt") || ""),
               });
             }
+            if (isProject && ["PUBLISHED", "SCHEDULED"].includes(String(f.get("status")))) {
+              const fa = translations.find(t => t.locale === "fa");
+              if (!fa?.summary.trim() || documentText(fa.body).trim().length < 20)
+                throw new Error("معرفی کوتاه و توضیحات کامل فارسی با حداقل ۲۰ نویسه را وارد کنید.");
+              if (!cover.success)
+                throw new Error("تصویر شاخص پروژه را انتخاب کنید.");
+              if (!fa.approved)
+                throw new Error("گزینهٔ «این نسخه آماده انتشار است» را در بخش فارسی فعال کنید.");
+            }
             const saved = await api(resource, {
               ...(record.id ? { id: record.id } : {}),
               kind: initial.kind,
@@ -284,8 +300,9 @@ function ContentEditor({
                 projectClient: f.get("projectClient"),
                 projectIndustry: f.get("projectIndustry"),
                 projectGallery,
-                projectVideo: String(f.get("projectVideo") || "").trim(),
-                projectVideoPoster: String(f.get("projectVideoPoster") || "").trim(),
+                projectMobileGallery: mobileGallery,
+                projectVideo: video.trim(),
+                projectVideoPoster: poster.trim(),
               }),
               author: f.get("author"),
               category: f.get("category"),
@@ -324,6 +341,27 @@ function ContentEditor({
           }
         }}
       >
+        {isProject && (
+          <div className={styles.projectBasics}>
+            <Input label="عنوان پروژه" name="faTitle" required
+              value={persian?.title}
+              onChange={title => {
+                updateProjectCopy("fa", "title", title);
+                if (!slugEdited) setProjectSlug(normalizeSlug(title).slice(0, 150));
+              }}
+            />
+            <label>
+              معرفی کوتاه برای کارت و بالای صفحه
+              <textarea name="faSummary" maxLength={700}
+                defaultValue={persian?.summary ?? ""}
+                onChange={event => updateProjectCopy("fa", "summary", event.target.value)}
+              />
+            </label>
+            <strong>توضیحات کامل پروژه</strong>
+            <small>این متن زیر ویدیو نمایش داده می‌شود. از «تیتر ۲» برای ساخت فهرست بخش‌ها استفاده کنید.</small>
+            <RichEditor name="faBody" initial={persian?.body || textDocument("")} />
+          </div>
+        )}
         <div className={styles.grid}>
           {isProject ? (
             <label>
@@ -379,7 +417,7 @@ function ContentEditor({
             value={record.author || "RYCODE"}
             required
           />
-          <Input label="دسته‌بندی" name="category" value={record.category} />
+          <Input label={isProject ? "خدمات (دسته‌بندی)" : "دسته‌بندی"} name="category" value={record.category} />
           {isProject && (
             <>
               <label>
@@ -488,9 +526,10 @@ function ContentEditor({
             />
           </label>
         </div>
+        <fieldset className={styles.projectMedia} disabled={uploading || busy}>
         <details>
-          <summary>انتخاب تصویر شاخص از کتابخانه</summary>
-          <MediaLibrary onSelect={setImage} />
+          <summary>بارگذاری یا انتخاب تصویر شاخص</summary>
+          <MediaLibrary onBusy={setUploading} onSelect={setImage} />
         </details>
         {isProject && (
           <>
@@ -498,19 +537,31 @@ function ContentEditor({
               <legend>ویدیوی معرفی پروژه</legend>
               <label>
                 نشانی مستقیم ویدیو
-                <input name="projectVideo" dir="ltr" defaultValue={record.projectVideo || ""} placeholder="/brand/portfolio/project/showreel.mp4" />
+                <input name="projectVideo" dir="ltr" value={video} onChange={e => setVideo(e.target.value)} placeholder="/brand/portfolio/project/showreel.mp4" />
               </label>
+              <details>
+                <summary>بارگذاری یا انتخاب ویدیو</summary>
+                <MediaLibrary video onBusy={setUploading} onSelect={setVideo} />
+              </details>
               <label>
                 نشانی پوستر ویدیو
-                <input name="projectVideoPoster" dir="ltr" defaultValue={record.projectVideoPoster || ""} placeholder="/media/…" />
+                <input name="projectVideoPoster" dir="ltr" value={poster} onChange={e => setPoster(e.target.value)} placeholder="/media/…" />
               </label>
+              <details>
+                <summary>بارگذاری یا انتخاب پوستر</summary>
+                <MediaLibrary onBusy={setUploading} onSelect={setPoster} />
+              </details>
+              {video.trim() && <video className={styles.videoPreview} src={video} poster={poster || image || undefined} controls preload="none" />}
               <p className={styles.muted}>نشانی فایل MP4 یا WebM را وارد کنید. اگر پوستر خالی باشد، از تصویر شاخص پروژه استفاده می‌شود.</p>
             </fieldset>
-            <ProjectGalleryFields images={projectGallery} onChange={setProjectGallery} />
+            <ProjectGalleryFields label="نماهای دسکتاپ" images={projectGallery} onBusy={setUploading} onChange={setProjectGallery} />
+            <ProjectGalleryFields label="نماهای موبایل" images={mobileGallery} onBusy={setUploading} onChange={setMobileGallery} />
           </>
         )}
+        </fieldset>
         {(["fa", "en"] as const).map((locale) => {
           const text = record.translations.find((t) => t.locale === locale);
+          const projectBasics = isProject && locale === "fa";
           return (
             <section
               key={locale}
@@ -523,12 +574,10 @@ function ContentEditor({
                   : "English translation (optional)"}
               </h2>
               <div className={styles.grid}>
-                <Input
+                {!projectBasics && <Input
                   label={
                     locale === "fa"
-                      ? isProject
-                        ? "عنوان پروژه"
-                        : "عنوان"
+                      ? "عنوان"
                       : "Title"
                   }
                   name={locale + "Title"}
@@ -538,31 +587,24 @@ function ContentEditor({
                     isProject
                       ? (title) => {
                           updateProjectCopy(locale, "title", title);
-                          if (locale === "fa" && !slugEdited) {
-                            setProjectSlug(normalizeSlug(title).slice(0, 150));
-                          }
                         }
                       : undefined
                   }
-                />
+                />}
                 <Input
                   label={locale === "fa" ? "توضیح تصویر" : "Image description"}
                   name={locale + "ImageAlt"}
                   value={text?.imageAlt}
                 />
-                <label className={styles.wide}>
-                  {locale === "fa"
-                    ? isProject
-                      ? "خلاصه برای کارت پروژه"
-                      : "خلاصه"
-                    : "Summary"}
+                {!projectBasics && <label className={styles.wide}>
+                  {locale === "fa" ? "خلاصه" : "Summary"}
                   <textarea
                     name={locale + "Summary"}
                     defaultValue={text?.summary || ""}
                     onChange={isProject ? (event) => updateProjectCopy(locale, "summary", event.target.value) : undefined}
                     maxLength={700}
                   />
-                </label>
+                </label>}
                 {isProject && (
                   <div className={styles.wide}>
                     <p className={styles.muted}>{locale === "fa" ? "پیش‌نمایش کارت در فهرست پروژه‌ها" : "Portfolio listing card preview"}</p>
@@ -575,13 +617,13 @@ function ContentEditor({
                     />
                   </div>
                 )}
-                <div className={styles.wide}>
+                {!projectBasics && <div className={styles.wide}>
                   <RichEditor
                     key={locale + revision}
                     name={locale + "Body"}
                     initial={text?.body || textDocument("")}
                   />
-                </div>
+                </div>}
                 <Input
                   label="SEO Title"
                   name={locale + "SeoTitle"}
@@ -606,9 +648,9 @@ function ContentEditor({
             </section>
           );
         })}
-        <button className={styles.primary} disabled={busy}>
+        <button className={styles.primary} disabled={busy || uploading}>
           {busy && <BrandLoadingMark />}
-          {busy
+          {uploading ? "در حال بارگذاری رسانه…" : busy
             ? "در حال ذخیره…"
             : isProject
               ? "ذخیره پروژه"
@@ -620,7 +662,7 @@ function ContentEditor({
           </p>
         )}
       </form>
-      {record.revisions && record.revisions.length > 0 && (
+      {!uploading && record.revisions && record.revisions.length > 0 && (
         <details>
           <summary>نسخه‌های ذخیره‌شده</summary>
           {record.revisions.map((r) => (
@@ -636,6 +678,9 @@ function ContentEditor({
                   });
                   setImage(r.snapshot.featuredImage || "");
                   setProjectGallery(r.snapshot.projectGallery ?? []);
+                  setMobileGallery(r.snapshot.projectMobileGallery ?? []);
+                  setVideo(r.snapshot.projectVideo ?? "");
+                  setPoster(r.snapshot.projectVideoPoster ?? "");
                   setProjectCopy({});
                   if (isProject) {
                     setProjectSlug(r.snapshot.slug);
@@ -799,7 +844,7 @@ export function AdminWorkspace({
         )}
         {isProject && (
           <p className={styles.muted}>
-            کاور، ترتیب فهرست، مشخصات و گالری صفحه هر پروژه را اینجا مدیریت کنید
+            متن، کاور، ویدیو و نماهای دسکتاپ و موبایل را وارد کنید. برای پیش‌نمایش، ابتدا پروژه را به‌صورت پیش‌نویس ذخیره کنید.
           </p>
         )}
       </header>

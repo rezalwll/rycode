@@ -6,6 +6,7 @@ import {
   contentImagePath,
   documentText,
   projectVideoPath,
+  projectGalleryLimit,
   type RichNode,
 } from "../src/lib/content-rules";
 import projects from "./data/portfolio-projects.json";
@@ -40,60 +41,127 @@ function projectDocument(markdown: string): RichNode {
   };
 }
 
+const home = ["agnia", "chidar", "didman"];
+const website = ["rokhnama", "sabina", "roshdahang"];
+
 for (const project of projects) {
-  const assets = [project.cover, ...project.gallery];
-  if (project.homeCover) assets.push(project.homeCover);
-  if (project.poster) assets.push(project.poster);
+  const assets = [
+    project.cover,
+    ...project.gallery,
+    ...project.mobileGallery,
+    project.poster,
+  ];
+  if (
+    project.gallery.length > projectGalleryLimit ||
+    project.mobileGallery.length > projectGalleryLimit
+  )
+    throw new Error("Too many images for " + project.slug);
   await Promise.all(
     [
       ...assets.map((asset) => contentImagePath.parse(asset)),
-      ...(project.video ? [projectVideoPath.parse(project.video)] : []),
+      projectVideoPath.parse(project.video),
     ].map((asset) => access(join(process.cwd(), "public", asset.slice(1)))),
   );
 }
 
 const db = database();
 try {
-  await db.$transaction(async (tx) => {
-    for (const project of projects) {
-      const body = projectDocument(project.body);
-      await tx.content.upsert({
-        where: { kind_slug: { kind: "PROJECT", slug: project.slug } },
-        update: {},
-        create: {
-          kind: "PROJECT",
-          slug: project.slug,
-          status: "PUBLISHED",
-          publishedAt: new Date(),
-          category: project.category,
-          projectIndustry: "industry" in project ? project.industry : undefined,
-          featuredImage: project.cover,
-          ...(project.homeCover && {
-            featured: true,
-            homeCardImage: project.homeCover,
-            homeCardPosition: 0,
-          }),
-          projectGallery: project.gallery,
-          projectVideo: project.video,
-          projectVideoPoster: project.poster,
-          translations: {
-            create: {
-              locale: "fa",
-              approved: true,
-              title: project.title,
-              summary: project.summary,
-              imageAlt: `نمای دسکتاپ و موبایل ${project.title}`,
-              seoTitle: project.seoTitle,
-              body,
-              bodyText: documentText(body),
+  const created = await db.$transaction(
+    async (tx) => {
+      let count = 0;
+      for (const project of projects) {
+        const {
+          slug,
+          cover,
+          title,
+          summary,
+          gallery,
+          mobileGallery,
+          seoTitle,
+          seoDescription,
+          imageAlt,
+        } = project;
+        const sourceKey = "portfolio:" + slug;
+        const existing = await tx.content.findFirst({
+          where: { OR: [{ sourceKey }, { kind: "PROJECT", slug }] },
+          include: { _count: { select: { revisions: true } } },
+        });
+        if (existing) {
+          // Enrich only the original, unedited seed once. CMS overrides win on reruns.
+          if (
+            existing.sourceKey ||
+            existing._count.revisions ||
+            existing.featuredImage !== cover ||
+            existing.legacy
+          )
+            continue;
+          await tx.content.update({
+            where: { id: existing.id },
+            data: {
+              sourceKey,
+              projectIndustry: existing.projectIndustry || project.industry,
+              position: existing.position || project.position,
+              projectGallery: gallery,
+              projectMobileGallery: existing.projectMobileGallery.length
+                ? existing.projectMobileGallery
+                : mobileGallery,
+              translations: {
+                updateMany: {
+                  where: { locale: "fa", title },
+                  data: { seoTitle, seoDescription, imageAlt },
+                },
+              },
+            },
+          });
+          continue;
+        }
+        const body = projectDocument(project.body);
+        await tx.content.create({
+          data: {
+            kind: "PROJECT",
+            slug,
+            sourceKey,
+            status: "PUBLISHED",
+            publishedAt: new Date(),
+            position: project.position,
+            category: project.category,
+            projectIndustry: project.industry,
+            featuredImage: cover,
+            ...(home.includes(slug) && {
+              featured: true,
+              homeCardPosition: home.indexOf(slug),
+            }),
+            ...(website.includes(slug) && {
+              websiteFeatured: true,
+              websiteCardPosition: website.indexOf(slug),
+            }),
+            projectGallery: gallery,
+            projectMobileGallery: mobileGallery,
+            projectVideo: project.video,
+            projectVideoPoster: project.poster,
+            translations: {
+              create: {
+                locale: "fa",
+                approved: true,
+                title,
+                summary,
+                imageAlt,
+                seoTitle,
+                seoDescription,
+                body,
+                bodyText: documentText(body),
+              },
             },
           },
-        },
-      });
-    }
-  });
+        });
+        count++;
+      }
+      return count;
+    },
+    { timeout: 30000 },
+  );
   console.log(
-    `${projects.length} portfolio projects are available. Existing entries were preserved.`,
+    `Created ${created} projects from ${projects.length} portfolio entries.`,
   );
 } finally {
   await db.$disconnect();

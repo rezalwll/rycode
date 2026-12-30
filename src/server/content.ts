@@ -38,6 +38,7 @@ export type PublicContent = {
     client: string;
     industry?: string;
     gallery: string[];
+    mobileGallery: string[];
     video?: string | null;
     videoPoster?: string | null;
   };
@@ -99,6 +100,7 @@ export function publicDto(
         client: record.projectClient,
         industry: record.projectIndustry,
         gallery: record.projectGallery,
+        mobileGallery: record.projectMobileGallery,
         video: record.projectVideo,
         videoPoster: record.projectVideoPoster,
       },

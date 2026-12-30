@@ -150,6 +150,7 @@ model Content {
   projectClient String @default("")
   projectIndustry String @default("")
   projectGallery String[] @default([])
+  projectMobileGallery String[] @default([])
   projectVideo String?
   projectVideoPoster String?
   author String @default("RYCODE")

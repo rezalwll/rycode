@@ -26,6 +26,7 @@ export default async function Page({
   const { t } = await getTranslations();
   const [query, settings] = await Promise.all([searchParams, siteSettings()]);
   const filters = listingParams(query);
+  const examples = settings["portfolio.workExamples"];
   return (
     <main
       data-framer-root=""
@@ -35,11 +36,12 @@ export default async function Page({
       <h1 className="sr-only">{t("Projects")}</h1>
       <WorkBlock0 />
       <WorkHeroSection />
-      <PublishedListing kind="PROJECT" searchParams={query} />
-      {settings["portfolio.workExamples"] !== false &&
-        filters.page === 1 &&
-        !filters.q &&
-        !filters.category && <WorkWorkSection />}
+      <PublishedListing
+        kind="PROJECT"
+        searchParams={query}
+        emptyProjects={examples === undefined ? <WorkWorkSection /> : null}
+      />
+      {examples === true && filters.page === 1 && !filters.q && !filters.category && <WorkWorkSection />}
       <ManagedFaq scope="work">
         <WorkFAQSection />
       </ManagedFaq>

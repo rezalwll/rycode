@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { locales } from "@/lib/content-rules";
 import { database } from "@/server/db";
-import { siteSettings } from "@/server/content";
+import { listPublishedContent, siteSettings } from "@/server/content";
 import { PortfolioProjectsWorkspace } from "@/components/admin/PortfolioProjectsWorkspace";
 import { PortfolioDisplayFields } from "@/components/admin/PortfolioDisplayFields";
 import { requireStaffPage } from "@/server/auth";
@@ -205,7 +205,8 @@ export default async function AdminSection({
       newEntry={newEntry}
       workExamplesSetting={
         isProject && isAdmin
-          ? (await siteSettings())["portfolio.workExamples"] !== false
+            ? Boolean((await siteSettings())["portfolio.workExamples"] ??
+                !(await listPublishedContent("PROJECT", "fa", {})).total)
           : undefined
       }
     />

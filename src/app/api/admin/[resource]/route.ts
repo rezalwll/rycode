@@ -269,6 +269,7 @@ export async function GET(request: Request, context: Context) {
     if (resource === "media")
       return Response.json(
         await database().media.findMany({
+          where: { mimeType: url.searchParams.get("type") === "video" ? "video/mp4" : "image/webp" },
           take,
           skip,
           orderBy: { createdAt: "desc" },
@@ -478,6 +479,7 @@ export async function POST(request: Request, context: Context) {
             projectClient: input.projectClient,
             projectIndustry: input.projectIndustry,
             projectGallery: input.projectGallery,
+            projectMobileGallery: input.projectMobileGallery,
             ...(input.projectVideo !== undefined && { projectVideo: input.projectVideo || null }),
             ...(input.projectVideoPoster !== undefined && { projectVideoPoster: input.projectVideoPoster || null }),
           }),

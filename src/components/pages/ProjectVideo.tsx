@@ -2,18 +2,16 @@
 
 import { Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import styles from "./Work.module.css";
+import styles from "./ProjectDetail.module.css";
 
 export function ProjectVideo({
   src,
   poster,
   label,
-  playText,
 }: {
   src: string;
   poster?: string;
   label: string;
-  playText: string;
 }) {
   const player = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
@@ -40,8 +38,7 @@ export function ProjectVideo({
         >
           {poster && <img src={poster} alt="" decoding="async" />}
           <span>
-            <Play size={18} fill="currentColor" aria-hidden="true" />
-            {playText}
+            <Play size={30} fill="currentColor" aria-hidden="true" />
           </span>
         </button>
       )}
