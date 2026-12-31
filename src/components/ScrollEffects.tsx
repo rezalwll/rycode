@@ -1,49 +1,24 @@
 "use client";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect } from "react";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
-import { contentRoute } from "@/lib/content-route";
 
 /** Native React lifecycle for the reference's 1.5-second wheel easing and hero parallax. */
 export function ScrollEffects() {
   const pathname = usePathname();
-  const previousPathname = useRef(pathname);
-  const historyPathname = useRef<string | null>(null);
-
-  useLayoutEffect(() => {
-    const rememberHistoryNavigation = () => {
-      historyPathname.current =
-        location.pathname === previousPathname.current
-          ? null
-          : location.pathname;
-    };
-    window.addEventListener("popstate", rememberHistoryNavigation, true);
-    return () =>
-      window.removeEventListener("popstate", rememberHistoryNavigation, true);
-  }, []);
-
-  useLayoutEffect(() => {
-    if (previousPathname.current === pathname) return;
-    previousPathname.current = pathname;
-    const restoringHistory = historyPathname.current === pathname;
-    historyPathname.current = null;
-
-    const path = pathname.replace(/^\/(?:fa|en)(?=\/|$)/, "");
-    // Next can keep the old scroll position when the new route is visible.
-    if (
-      !restoringHistory &&
-      !location.hash &&
-      contentRoute(path)?.kind === "PROJECT"
-    ) {
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
-  }, [pathname]);
 
   useEffect(() => {
     const scroll = matchMedia("(prefers-reduced-motion: reduce)").matches
       ? null
       : new Lenis({ duration: 1.5, syncTouch: false });
+    const stopInertia = () => {
+      if (scroll?.isScrolling === "smooth") {
+        scroll.stop();
+        scroll.start();
+      }
+    };
     const handlePageLink = (event: MouseEvent) => {
+      stopInertia();
       if (
         event.defaultPrevented ||
         event.button !== 0 ||
@@ -75,7 +50,6 @@ export function ScrollEffects() {
         event.preventDefault();
         if (location.hash) history.pushState(null, "", url);
         if (scroll) {
-          // Cancel easing and resync with the actual position before jumping.
           scroll.stop();
           scroll.start();
           scroll.scrollTo(0, { immediate: true });
@@ -104,6 +78,10 @@ export function ScrollEffects() {
     const removeClickListener = () =>
       document.removeEventListener("click", handlePageLink, true);
     if (!scroll) return removeClickListener;
+
+    // Let keyboard scrolling and browser history take over from Lenis.
+    window.addEventListener("keydown", stopInertia, true);
+    window.addEventListener("popstate", stopInertia, true);
 
     let frame = 0;
     const hero = document.querySelector<HTMLElement>(".framer-15gz4dg");
@@ -151,6 +129,8 @@ export function ScrollEffects() {
       scroll.destroy();
       resize.disconnect();
       removeClickListener();
+      window.removeEventListener("keydown", stopInertia, true);
+      window.removeEventListener("popstate", stopInertia, true);
       if (hero) hero.style.transform = "none";
       if (videoFrame) videoFrame.style.transform = "none";
     };
