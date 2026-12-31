@@ -1298,7 +1298,7 @@ export function AdminWorkspace({
               </select>
             </label>
             <Input
-              label="سؤال"
+              label="سوال"
               name="question"
               value={String(selected?.question || "")}
               required
@@ -1333,7 +1333,7 @@ export function AdminWorkspace({
             )}
           </form>
           <Table
-            head={["سؤال", "بخش", "زبان", "وضعیت", "ویرایش"]}
+            head={["سوال", "بخش", "زبان", "وضعیت", "ویرایش"]}
             rows={rows.map((row) => [
               String(row.question),
               String(row.scope),

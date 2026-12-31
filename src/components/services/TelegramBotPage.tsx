@@ -176,7 +176,7 @@ export function TelegramBotPage() {
               <article>
                 <h3>ربات داخل گفت‌وگو</h3>
                 <p>
-                  برای منو، چند سؤال پشت هم، پیگیری وضعیت و ارسال فایل معمولاً
+                  برای منو، چند سوال پشت هم، پیگیری وضعیت و ارسال فایل معمولاً
                   خود محیط چت کافیه
                 </p>
               </article>
@@ -188,7 +188,7 @@ export function TelegramBotPage() {
                 </p>
               </article>
               <article>
-                <h3>پاسخ به سؤال مشتری</h3>
+                <h3>پاسخ به سوال مشتری</h3>
                 <p>
                   پاسخ‌های مشخص رو می‌شه با منو و قواعد ساده داد اگر پاسخ متنی
                   بر اساس منابع لازم باشه، هوش مصنوعی جداگانه بررسی می‌شه
@@ -244,7 +244,7 @@ export function TelegramBotPage() {
             aria-labelledby="telegram-faq-title"
           >
             <div>
-              <h2 id="telegram-faq-title">سؤال‌های متداول</h2>
+              <h2 id="telegram-faq-title">سوال‌های متداول</h2>
               <div className={styles.docs}>
                 <a href="https://core.telegram.org/bots/features">
                   امکانات رسمی ربات‌های تلگرام

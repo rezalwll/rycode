@@ -106,7 +106,7 @@ export function WordPressRepairPage() {
             aria-labelledby="wp-faq-title"
           >
             <div className={styles.faqIntro}>
-              <h2 id="wp-faq-title">هزینه و سؤال‌های متداول</h2>
+              <h2 id="wp-faq-title">هزینه و سوال‌های متداول</h2>
               <p>
                 شدت خطا، امکان بازتولید، دسترسی‌ها و حجم تغییر روی هزینه اثر
                 دارن بعد از بررسی اولیه، محدوده و برآورد مشخص می‌شه

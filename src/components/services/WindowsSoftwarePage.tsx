@@ -632,7 +632,7 @@ export async function WindowsSoftwarePage() {
 
         <section className={styles.faq} aria-labelledby="windows-faq-title">
           <h2 id="windows-faq-title">
-            {text("سؤال‌های متداول", "Frequently asked questions")}
+            {text("سوال‌های متداول", "Frequently asked questions")}
           </h2>
           <div>
             {faq[locale].map(([question, answer]) => (

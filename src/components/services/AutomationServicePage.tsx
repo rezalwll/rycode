@@ -243,7 +243,7 @@ export function AutomationServicePage() {
         aria-labelledby="automation-questions-title"
       >
         <header className={styles.sectionHeading}>
-          <h2 id="automation-questions-title">سؤال‌های متداول</h2>
+          <h2 id="automation-questions-title">سوال‌های متداول</h2>
           <p>
             هزینه به مراحل، اتصال‌ها، امکانات پنل و شرایط نگهداری بستگی داره
             هزینه سرویس‌هایی مثل پیامک یا میزبانی جدا مشخص می‌شه

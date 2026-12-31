@@ -64,7 +64,7 @@ export const policies: Record<PolicyKind, Record<Locale, PolicyCopy>> = {
           ],
         },
       ],
-      contactTitle: "درباره اطلاعاتتان سؤال دارید؟",
+      contactTitle: "درباره اطلاعاتتان سوال دارید؟",
       contactDescription:
         "برای پیگیری اطلاعات ارسالی یا درخواست دسترسی، اصلاح یا حذف، از راه‌های تماس با رایکد استفاده کنید",
     },
@@ -177,7 +177,7 @@ export const policies: Record<PolicyKind, Record<Locale, PolicyCopy>> = {
           ],
         },
       ],
-      contactTitle: "درباره همکاری سؤال دارید؟",
+      contactTitle: "درباره همکاری سوال دارید؟",
       contactDescription:
         "برای پرسش درباره ثبت درخواست، محدوده همکاری یا شرایط یک پروژه، از صفحه تماس با ما پیام بفرستید",
     },

@@ -86,7 +86,7 @@ export function CorporateWebsitePage() {
           <div className={styles.sectionIntro}>
             <h2 id="company-types-title">چه نوع سایت شرکتی می‌سازیم؟</h2>
             <p>
-              ساختار سایت رو با نوع فعالیت و سؤال‌هایی که مشتری‌هات موقع انتخاب
+              ساختار سایت رو با نوع فعالیت و سوال‌هایی که مشتری‌هات موقع انتخاب
               دارن هماهنگ می‌کنیم
             </p>
           </div>
@@ -245,7 +245,7 @@ export function CorporateWebsitePage() {
           aria-labelledby="corporate-faq-title"
         >
           <div className={styles.sectionIntro}>
-            <h2 id="corporate-faq-title">سؤال‌های پرتکرار</h2>
+            <h2 id="corporate-faq-title">سوال‌های پرتکرار</h2>
             <p>درباره هزینه، مدیریت محتوا و راه‌اندازی سایت</p>
           </div>
           <div className={styles.faqs}>

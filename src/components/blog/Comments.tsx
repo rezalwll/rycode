@@ -155,7 +155,7 @@ export function Comments({
               </h3>
               <p>
                 {fa
-                  ? "سؤال یا تجربه‌ات درباره این مقاله را با ما به اشتراک بگذار"
+                  ? "سوال یا تجربه‌ات درباره این مقاله را با ما به اشتراک بگذار"
                   : "Share a question or your experience with this article"}
               </p>
             </div>
@@ -262,7 +262,7 @@ export function Comments({
               rows={5}
               placeholder={
                 fa
-                  ? "سؤال، پیشنهاد یا تجربه‌ات را بنویس…"
+                  ? "سوال، پیشنهاد یا تجربه‌ات را بنویس…"
                   : "Write your question, suggestion or experience…"
               }
             />

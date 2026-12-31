@@ -25,7 +25,7 @@ export async function FaqSection({
       <div className={styles.layout}>
         <div className={styles.intro}>
           <h2 id="faq-title">
-            {fa ? "سؤال از شما، پاسخ از ما" : "Your questions, answered"}
+            {fa ? "سوال از شما، پاسخ از ما" : "Your questions, answered"}
           </h2>
           <p className={styles.description}>
             {fa
@@ -86,7 +86,7 @@ export async function FaqSection({
             className={styles.help}
             heading="h3"
             layout="split"
-            title={fa ? "هنوز سؤالی دارید؟" : "Still have a question?"}
+            title={fa ? "هنوز سوالی دارید؟" : "Still have a question?"}
             description={
               fa
                 ? "درباره پروژه‌تان با هم صحبت کنیم"
