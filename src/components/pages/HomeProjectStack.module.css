@@ -73,7 +73,8 @@
   .stack > li {
     position: sticky;
     inset-block-start: calc(
-      var(--stack-start) + var(--project-card-index) * var(--stack-step)
+      var(--stack-start) + var(--project-card-index) *
+        min(var(--stack-step), var(--stack-fit-step, var(--stack-step)))
     );
     scroll-margin-block-start: var(--stack-start);
   }
