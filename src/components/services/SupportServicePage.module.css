@@ -149,13 +149,6 @@
   align-items: center;
   gap: 6px 12px;
 }
-.page [data-fill-button] {
-  --cta-height: 46px;
-  --cta-badge-size: 38px;
-  --cta-arrow-size: 17px;
-  --cta-padding-block: 7px;
-  --cta-text-size: var(--public-secondary-action-size);
-}
 .scopeGrid,
 .process,
 .qualityGrid,

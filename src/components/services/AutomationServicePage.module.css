@@ -87,14 +87,6 @@
   margin-block-start: 21px;
 }
 
-.actions [data-fill-button] {
-  --cta-height: 48px;
-  --cta-badge-size: 40px;
-  --cta-padding-block: 9px;
-  --cta-space-end: 15px;
-  --cta-text-size: var(--public-secondary-action-size);
-}
-
 .preview {
   --preview-line: rgb(166 211 255 / 24%);
   display: grid;
@@ -588,10 +580,6 @@
 }
 
 .form button {
-  --cta-height: 44px;
-  --cta-badge-size: 36px;
-  --cta-padding-block: 7px;
-  --cta-text-size: var(--public-secondary-action-size);
   justify-self: start;
 }
 

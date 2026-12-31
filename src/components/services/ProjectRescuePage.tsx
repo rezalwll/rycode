@@ -47,7 +47,7 @@ function InquiryLink({
   return (
     <Link
       data-fill-button
-      className={urgent ? styles.urgentAction : styles.primary}
+      className={urgent ? styles.urgentAction : undefined}
       href={inquiryHref}
     >
       {children}

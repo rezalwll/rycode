@@ -37,10 +37,6 @@
 }
 
 .action {
-  --ui-ink: #132d45;
-  --cta-surface: #eef7ff;
-  --cta-border: #b6d6ee;
-  --cta-accent: #1c6da5;
   margin-block-start: 16px;
 }
 

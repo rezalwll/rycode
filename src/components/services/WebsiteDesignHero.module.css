@@ -36,7 +36,6 @@
 }
 
 .back {
-  --secondary-tile-size: 24px;
   --secondary-text-size: var(--public-meta-size);
 }
 

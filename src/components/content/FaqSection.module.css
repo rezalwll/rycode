@@ -101,13 +101,6 @@
   }
 }
 .homeInvite {
-  --cta-height: 42px;
-  --cta-badge-size: 34px;
-  --cta-arrow-size: 16px;
-  --cta-space-end: 14px;
-  --cta-padding-block: 6px;
-  --cta-text-size: var(--public-card-copy-size);
-  --secondary-tile-size: 24px;
   --secondary-text-size: var(--public-card-copy-size);
   margin-block-start: clamp(24px, 3vw, 38px);
 }
@@ -117,19 +110,7 @@
   align-items: center;
   gap: 4px 12px;
 }
-@media (pointer: coarse) {
-  .homeInvite {
-    --cta-height: 44px;
-    --cta-badge-size: 36px;
-  }
-}
 .help {
-  --cta-height: 44px;
-  --cta-badge-size: 36px;
-  --cta-arrow-size: 16px;
-  --cta-padding-block: 6px;
-  --cta-space-end: 14px;
-  --cta-text-size: var(--public-card-copy-size);
   margin-block-start: clamp(24px, 3vw, 38px);
 }
 @media (max-width: 639px) {

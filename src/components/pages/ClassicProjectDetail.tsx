@@ -1,4 +1,4 @@
-import { ArrowDownLeft, ArrowUpLeft, AudioLines } from "lucide-react";
+import { ArrowDownLeft, AudioLines } from "lucide-react";
 import { ProgressLink } from "@/components/ProgressLink";
 import { RichContent } from "@/components/content/RichContent";
 import { articleHeadings } from "@/lib/article";
@@ -111,10 +111,9 @@ export function ClassicProjectDetail({
             "/contact?service=" +
               encodeURIComponent(content.serviceId || content.slug),
           )}
-          className={styles.contact}
+          data-fill-button
         >
           {fa ? "درباره پروژه‌ات حرف بزنیم" : "Discuss your project"}
-          <ArrowUpLeft aria-hidden="true" size={20} />
         </ProgressLink>
       </div>
     </main>

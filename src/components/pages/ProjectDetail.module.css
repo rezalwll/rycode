@@ -21,7 +21,7 @@
 .project a {
   color: inherit;
 }
-.project:lang(en) :is(.back, .heroGalleryLink, .storyTitle, .contact) svg {
+.project:lang(en) :is(.back, .heroGalleryLink, .storyTitle) svg {
   transform: scaleX(-1);
 }
 .wrap,
@@ -464,8 +464,7 @@
   border-radius: 8px;
 }
 .bar button:hover,
-.bar button[aria-pressed="true"],
-.contact:hover {
+.bar button[aria-pressed="true"] {
   background: var(--blue);
   border-color: var(--blue);
   color: white;
@@ -690,19 +689,6 @@
   display: flex;
   justify-content: center;
   padding-block: 38px;
-}
-.end .contact {
-  border-radius: 50px;
-  padding: 14px 24px;
-  background: var(--blue);
-  color: white;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 700;
-}
-.end .contact:hover {
-  background: #064eaf;
 }
 @media (max-width: 800px) {
   .split,

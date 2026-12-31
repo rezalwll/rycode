@@ -1,169 +1,132 @@
 /* Shared public actions and legacy button markup. See THIRD_PARTY_NOTICES.md. */
-#main.rycode-public :is([data-fill-button], [data-secondary-action], a.framer-obWCA, .hero-cta, .features-about-link) {
+#main.rycode-public
+  :is(
+    [data-fill-button],
+    [data-secondary-action],
+    a.framer-obWCA,
+    .hero-cta,
+    .features-about-link
+  ) {
   translate: none !important;
   transform: none !important;
+  scale: none !important;
   filter: none !important;
 }
 
 #main.rycode-public a[data-secondary-action] {
-  --secondary-tile: color-mix(in srgb, var(--brand-blue) 21%, var(--ui-surface));
-  --secondary-arrow: var(--ui-ink);
-  --secondary-focus: var(--brand-blue);
-  position: relative;
-  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
+  gap: 7px;
   inline-size: fit-content;
   max-inline-size: 100%;
-  min-block-size: 44px;
-  padding-block: 8px;
-  padding-inline: calc(var(--secondary-tile-size, 28px) + 14px) 5px;
+  min-block-size: 40px;
+  padding: 6px 3px;
   background: transparent;
   color: var(--secondary-label-color, var(--ui-ink));
   font-size: var(--secondary-text-size, var(--public-secondary-action-size));
-  font-weight: 700;
-  line-height: 1.55;
+  font-weight: 600;
+  line-height: 1.5;
   text-align: start;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-#main.rycode-public a[data-secondary-action]::before,
 #main.rycode-public a[data-secondary-action]::after {
   content: "";
-  position: absolute;
-  inset-block-start: 50%;
-  translate: 0 -50%;
+  flex: 0 0 14px;
+  block-size: 14px;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6.5 6 5.5-6 5.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
   pointer-events: none;
 }
-#main.rycode-public a[data-secondary-action]::before {
-  inset-inline-start: 5px;
-  inline-size: var(--secondary-tile-size, 28px);
-  block-size: var(--secondary-tile-size, 28px);
-  border-radius: 7px;
-  background-color: var(--secondary-tile);
-  rotate: -9deg;
-  transition: background-color 280ms ease, rotate 280ms ease;
-}
-#main.rycode-public a[data-secondary-action]::after {
-  inset-inline-start: calc(5px + (var(--secondary-tile-size, 28px) - 16px) / 2);
-  inline-size: 16px;
-  block-size: 16px;
-  background-color: var(--secondary-arrow);
-  transition: background-color var(--interaction-duration) var(--interaction-ease);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6.5 6 5.5-6 5.5'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-#main.rycode-public a[data-secondary-action]:dir(rtl):not([data-secondary-action="back"])::after,
+#main.rycode-public
+  a[data-secondary-action]:dir(rtl):not([data-secondary-action="back"])::after,
 #main.rycode-public a[data-secondary-action="back"]:dir(ltr)::after {
   scale: -1 1;
 }
 #main.rycode-public a[data-secondary-action]:is(:hover, :focus-visible) {
-  --secondary-tile: var(--brand-blue);
-  --secondary-arrow: var(--brand-on-blue);
-}
-#main.rycode-public a[data-secondary-action]:is(:hover, :focus-visible)::before {
-  rotate: 0deg;
-}
-#main.rycode-public a[data-secondary-action]:focus-visible {
-  outline: 2px solid var(--secondary-focus);
-  outline-offset: 3px;
-}
-@media (prefers-reduced-motion: reduce) {
-  #main.rycode-public a[data-secondary-action],
-  #main.rycode-public a[data-secondary-action]::before {
-    transition: none;
-  }
-}
-@media (forced-colors: active) {
-  #main.rycode-public a[data-secondary-action]::before {
-    border: 1px solid LinkText;
-  }
-  #main.rycode-public a[data-secondary-action]::after {
-    forced-color-adjust: none;
-    background-color: LinkText;
-  }
+  color: color-mix(
+    in srgb,
+    var(--brand-blue) 48%,
+    var(--secondary-label-color, var(--ui-ink))
+  );
 }
 
-#main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link) {
-  --cta-sheen-angle: 70deg;
-  --cta-sheen-rest: -160%;
-  --cta-sheen-exit: 260%;
-  --cta-sheen-light: light-dark(#ffffffed, color-mix(in srgb, var(--brand-blue-light) 32%, transparent));
+#main.rycode-public
+  :is([data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link) {
+  --action-border: color-mix(in srgb, var(--ui-ink) 14%, var(--ui-rule));
   position: relative !important;
-  isolation: isolate;
   box-sizing: border-box;
-  min-inline-size: 0;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 0 !important;
+  gap: 8px !important;
   width: auto !important;
-  max-width: 100%;
-  min-height: var(--cta-height, 52px) !important;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-height: 40px !important;
   height: auto !important;
-  padding-block: var(--cta-padding-block, 12px) !important;
-  padding-inline: calc(var(--cta-badge-size, 44px) + 16px) var(--cta-space-end, 20px) !important;
-  overflow: hidden !important;
-  border: 1px solid var(--cta-border, color-mix(in srgb, var(--brand-blue) 23%, var(--ui-rule))) !important;
-  border-radius: 999px !important;
-  background:
-    linear-gradient(var(--cta-sheen-angle), transparent 26%, var(--cta-sheen-light) 51%, transparent 74%)
-    var(--cta-sheen-rest) center / 60% 100% no-repeat
-    var(--cta-surface, var(--brand-blue-wash)) !important;
+  padding: 8px 12px !important;
+  border: 1px solid var(--action-border) !important;
+  border-radius: 8px !important;
+  background: var(--ui-surface) !important;
   color: var(--ui-ink) !important;
   box-shadow: none !important;
   font-family: inherit;
-  font-size: var(--cta-text-size, var(--public-action-size)) !important;
+  font-size: 0.875rem !important;
   font-weight: 600 !important;
-  line-height: 26px !important;
+  line-height: 1.5 !important;
   letter-spacing: normal !important;
   text-align: center;
   text-decoration: none !important;
   white-space: normal;
   overflow-wrap: anywhere;
   cursor: pointer;
-  transition: background-position var(--cta-sheen-duration, 0ms) ease, scale 180ms ease !important;
+  transition:
+    background-color var(--interaction-duration) var(--interaction-ease),
+    border-color var(--interaction-duration) var(--interaction-ease) !important;
 }
-#main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link):dir(rtl) {
-  --cta-sheen-angle: 110deg;
-  --cta-sheen-rest: 260%;
-  --cta-sheen-exit: -160%;
+#main.rycode-public
+  :is(
+    [data-fill-button],
+    a.framer-obWCA,
+    .hero-cta,
+    .features-about-link
+  )::before {
+  content: none !important;
 }
-#main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link)::before {
+#main.rycode-public
+  :is(
+    [data-fill-button],
+    a.framer-obWCA,
+    .hero-cta,
+    .features-about-link
+  )::after {
   content: "" !important;
-  position: absolute !important;
-  z-index: -1 !important;
-  inset: 3px !important;
-  inset-inline-end: auto !important;
-  width: var(--cta-badge-size, 44px) !important;
-  height: auto !important;
-  border: 0 !important;
-  border-radius: inherit !important;
-  background: var(--cta-accent, var(--brand-blue)) !important;
-  box-shadow: none !important;
-  opacity: 1 !important;
+  position: static !important;
+  flex: 0 0 15px;
+  inline-size: 15px !important;
+  block-size: 15px !important;
+  background: color-mix(
+    in srgb,
+    var(--brand-blue) 72%,
+    var(--ui-ink)
+  ) !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-7-7 7 7-7 7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
   transform: none !important;
   pointer-events: none;
 }
-#main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link)::after {
-  content: "" !important;
-  position: absolute !important;
-  z-index: 1;
-  inset: auto !important;
-  inset-inline-start: calc(3px + (var(--cta-badge-size, 44px) - var(--cta-arrow-size, 20px)) / 2) !important;
-  top: calc(50% - var(--cta-arrow-size, 20px) / 2) !important;
-  width: var(--cta-arrow-size, 20px) !important;
-  height: var(--cta-arrow-size, 20px) !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  background: #fff !important;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-7-7 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
-  opacity: 1 !important;
-  transform: none !important;
-  pointer-events: none;
+#main.rycode-public
+  :is([data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link):dir(
+    rtl
+  ):not([rel="prev"])::after,
+#main.rycode-public [data-fill-button][rel="prev"]:dir(ltr)::after {
+  scale: -1 1;
 }
-#main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link):dir(rtl)::after { rotate: 180deg; }
-#main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link) :is(.framer-text, .hero-cta-label) {
+#main.rycode-public
+  :is([data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link)
+  :is(.framer-text, .hero-cta-label) {
   position: relative;
   color: inherit !important;
   -webkit-text-fill-color: currentColor !important;
@@ -173,37 +136,78 @@
   filter: none !important;
   opacity: 1 !important;
 }
-#main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link) :is(.framer-14jkp0r, .framer-1uu97bw) {
+#main.rycode-public
+  :is([data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link)
+  :is(.framer-14jkp0r, .framer-1uu97bw) {
   position: relative !important;
   inset: auto !important;
   width: auto !important;
   height: auto !important;
 }
-#main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link) > :is(svg, [aria-hidden="true"]),
-#main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link) :is(.framer-1glyh7l, [data-framer-name="Icon"], [data-framer-name="Dot"]) {
+#main.rycode-public
+  :is([data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link)
+  > :is(svg, [aria-hidden="true"]),
+#main.rycode-public
+  :is([data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link)
+  :is(.framer-1glyh7l, [data-framer-name="Icon"], [data-framer-name="Dot"]) {
   display: none !important;
 }
-#main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link):not(:disabled):is(:hover, :focus-visible) {
-  --cta-sheen-duration: 620ms;
-  background-position: var(--cta-sheen-exit) center !important;
+#main.rycode-public
+  :is([data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link):not(
+    :disabled
+  ):is(:hover, :focus-visible) {
+  border-color: color-mix(
+    in srgb,
+    var(--brand-blue) 65%,
+    var(--ui-rule)
+  ) !important;
+  background: color-mix(
+    in srgb,
+    var(--brand-blue) 9%,
+    var(--ui-surface)
+  ) !important;
 }
-#main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link):focus-visible { outline: 2px solid var(--brand-blue) !important; outline-offset: 4px; }
-#main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link):active:not(:disabled) { scale: .98; }
-#main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link):disabled { opacity: .6; cursor: wait; }
-
-/* Purple accent matches the process section's icons. */
-.home-colorful .framer-nc16a8 a.framer-obWCA {
-  --cta-accent: var(--brand-purple);
-  --cta-surface: light-dark(#f3effc, #302841);
-  --cta-border: light-dark(#ddd1f3, #59466e);
+#main.rycode-public
+  :is(
+    [data-fill-button],
+    [data-secondary-action],
+    a.framer-obWCA,
+    .hero-cta,
+    .features-about-link
+  ):focus-visible {
+  outline: 2px solid var(--brand-blue) !important;
+  outline-offset: 3px;
+}
+#main.rycode-public button[data-fill-button]:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+#main.rycode-public button[data-fill-button][aria-busy="true"] {
+  cursor: wait;
 }
 
-/* Pagination keeps its reading direction: previous goes back, next goes forward. */
-#main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link)[rel="prev"]::after { rotate: 180deg; }
-#main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link)[rel="prev"]:dir(rtl)::after { rotate: 0deg; }
-
-@media (prefers-reduced-motion: reduce) {
-  #main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link), #main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link)::before, #main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link)::after { transition: none !important; }
-  #main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link):not(:disabled):is(:hover, :focus-visible) { background-position: center !important; }
-  #main.rycode-public :is(a[data-fill-button], button[data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link):active { scale: none; }
+@media (pointer: coarse) {
+  #main.rycode-public
+    :is(
+      [data-fill-button],
+      [data-secondary-action],
+      a.framer-obWCA,
+      .hero-cta,
+      .features-about-link
+    ) {
+    min-height: 44px !important;
+  }
+}
+@media (forced-colors: active) {
+  #main.rycode-public
+    :is(
+      [data-fill-button],
+      [data-secondary-action],
+      a.framer-obWCA,
+      .hero-cta,
+      .features-about-link
+    )::after {
+    forced-color-adjust: none;
+    background-color: LinkText !important;
+  }
 }
