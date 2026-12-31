@@ -63,7 +63,8 @@ export default async function Layout({
           <script dangerouslySetInnerHTML={{ __html: initializeProjectScroll }} />
         )}
       </head>
-      <body>
+      {/* Browser extensions such as ColorZilla may add attributes before hydration. */}
+      <body suppressHydrationWarning>
         <LocaleProvider locale={locale}>{children}</LocaleProvider>
         <ProjectNavigationScroll />
         <Script src="/dropdown.js" strategy="afterInteractive" />
