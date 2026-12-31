@@ -1,10 +1,10 @@
 import {
-  BookOpen,
   ChevronRight,
   Handshake,
   Heart,
   House,
   Layers,
+  Share2,
 } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { BrandBanner } from "@/components/content/BrandBanner";
@@ -13,7 +13,7 @@ import { SocialLinks } from "@/components/SocialLinks";
 import { FooterFluid } from "./footer-fluid";
 import { Link } from "./link";
 import { LogoMark } from "./logo";
-import { getFooterNav } from "./navigation";
+import { getFooterLegalLinks, getFooterNav } from "./navigation";
 import { Container } from "./primitives";
 import { LogoWordmark } from "./wordmark";
 
@@ -21,7 +21,6 @@ const groupIcons = {
   company: House,
   services: Layers,
   start: Handshake,
-  resources: BookOpen,
 };
 
 export function SiteFooter({ locale }: { locale: Locale }) {
@@ -106,24 +105,60 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                     </li>
                   ))}
                 </ul>
-                {id === "resources" && (
-                  <SocialLinks locale={locale} variant="footer" />
-                )}
               </div>
             );
           })}
+          <div className="rycode-footer-group">
+            <h3>
+              <span className="rycode-footer-group-icon">
+                <Share2 aria-hidden="true" />
+              </span>
+              {isFa ? "شبکه‌های اجتماعی" : "Social media"}
+            </h3>
+            <SocialLinks locale={locale} variant="footer" />
+          </div>
         </nav>
 
         <div id="site-end" className="rycode-footer-bottom">
-          <p className="rycode-footer-copyright">
-            <span aria-hidden="true">©</span>
-            <bdi dir="ltr">
-              {isFa ? `RYCODE ${year}` : `${year} RYCODE`}
-            </bdi>
-            <span>
-              {isFa ? " — تمام حقوق محفوظ است" : " — All rights reserved"}
-            </span>
-          </p>
+          <div className="rycode-footer-attribution">
+            <p className="rycode-footer-copyright">
+              <bdi dir="ltr" lang="en">
+                © {year} RYCODE
+              </bdi>
+              <span>
+                {isFa ? " — تمام حقوق محفوظ است" : " — All rights reserved"}
+              </span>
+            </p>
+            <p className="rycode-footer-credit">
+              {isFa ? "طراحی و توسعه توسط" : "Designed and developed by"}{" "}
+              <Link href="/" locale={locale}>
+                {isFa && (
+                  <>
+                    <span className="rycode-footer-credit-name">
+                      <span>رای</span>کد
+                    </span>
+                    <span
+                      className="rycode-footer-credit-divider"
+                      aria-hidden="true"
+                    >
+                      |
+                    </span>
+                  </>
+                )}
+                <LogoWordmark />
+              </Link>
+            </p>
+          </div>
+          <nav
+            className="rycode-footer-legal"
+            aria-label={isFa ? "پیوندهای حقوقی" : "Legal links"}
+          >
+            {getFooterLegalLinks(locale).map(({ label, href }) => (
+              <Link key={href} href={href} locale={locale}>
+                {label}
+              </Link>
+            ))}
+          </nav>
           <p className="rycode-footer-location">
             <Heart aria-hidden="true" />
             {isFa ? "ساخته‌شده در ایران" : "Built in Iran"}

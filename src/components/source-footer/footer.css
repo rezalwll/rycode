@@ -629,10 +629,6 @@
   min-width: 0;
   padding-inline: var(--footer-group-gutter);
 }
-.rycode-footer-source .rycode-footer-group:has(> .rycode-footer-social) {
-  display: flex;
-  flex-direction: column;
-}
 .rycode-footer-source .rycode-footer-group:first-child {
   padding-inline-start: 0;
 }
@@ -712,25 +708,60 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 20px;
+  gap: 6px 24px;
   padding-block: 18px 24px;
   border-block-start: 1px solid var(--footer-rule);
   color: var(--footer-muted);
   font-size: 13px;
   line-height: 1.7;
 }
+.rycode-footer-source .rycode-footer-attribution,
+.rycode-footer-source .rycode-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.rycode-footer-source .rycode-footer-attribution {
+  align-items: baseline;
+}
 .rycode-footer-source .rycode-footer-copyright bdi {
-  margin-inline-start: 5px;
   color: var(--footer-blue);
-  font-family: var(--font-english);
   font-weight: 700;
+}
+.rycode-footer-source .rycode-footer-credit a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--footer-ink);
+  font-weight: 800;
+}
+.rycode-footer-source .rycode-footer-credit .rycode-wordmark {
+  --logo-color: var(--footer-ink);
+}
+.rycode-footer-source .rycode-footer-credit-name > span {
+  color: var(--footer-blue);
+}
+.rycode-footer-source .rycode-footer-credit-divider {
+  color: var(--footer-muted);
+  font-weight: 400;
+}
+.rycode-footer-source .rycode-footer-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+  color: var(--footer-ink);
+  font-weight: 600;
+}
+.rycode-footer-source
+  :is(.rycode-footer-credit, .rycode-footer-legal)
+  a:is(:hover, :focus-visible) {
+  color: var(--footer-blue);
 }
 .rycode-footer-source .rycode-footer-social {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-block-start: auto;
-  padding-block-start: 14px;
+  padding-block-start: 4px;
 }
 .rycode-footer-source .rycode-footer-social-item {
   display: grid;
@@ -831,7 +862,12 @@
     font-size: 13px;
   }
   .rycode-footer-source .rycode-footer-bottom {
+    display: grid;
+    justify-items: start;
     font-size: 12px;
+  }
+  main:has(> .home-intro) ~ .rycode-footer-source .rycode-footer-bottom {
+    padding-block-end: max(72px, calc(env(safe-area-inset-bottom) + 56px));
   }
 }
 @media (max-width: 420px) {

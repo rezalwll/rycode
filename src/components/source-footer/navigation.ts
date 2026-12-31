@@ -33,13 +33,14 @@ export function getFooterNav(locale: Locale) {
         { label: fa ? "پرسش‌های متداول" : "FAQ", href: "/#home-faq" },
       ],
     },
-    {
-      id: "resources",
-      title: fa ? "قوانین" : "Legal",
-      items: [
-        { label: fa ? "حریم خصوصی" : "Privacy policy", href: "/privacy" },
-        { label: fa ? "قوانین استفاده" : "Terms of use", href: "/terms" },
-      ],
-    },
   ] as const;
+}
+
+export function getFooterLegalLinks(locale: Locale) {
+  const fa = locale === "fa";
+  return [
+    { label: fa ? "شرایط استفاده" : "Terms of use", href: "/terms" },
+    { label: fa ? "حریم خصوصی" : "Privacy policy", href: "/privacy" },
+    { label: fa ? "حقوق محتوا" : "Copyright", href: "/terms#content-rights" },
+  ];
 }
