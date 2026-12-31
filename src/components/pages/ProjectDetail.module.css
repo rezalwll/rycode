@@ -330,7 +330,7 @@
   margin-block: 8px;
 }
 .gallery {
-  background: color-mix(in srgb, var(--ui-canvas, white), #77afff 9%);
+  background: var(--ui-canvas, white);
   padding-block: var(--space);
 }
 .bar,
@@ -360,8 +360,6 @@
 .gallery button {
   color: inherit;
   cursor: pointer;
-  border: none;
-  padding: 0;
 }
 .gallery .strip button {
   background: transparent;
@@ -422,30 +420,141 @@
   border-radius: 7px;
 }
 .stage {
-  overflow: hidden;
   position: relative;
   display: grid;
   place-items: center;
-  border-radius: 16px;
-  background: linear-gradient(125deg, #c5dcf2, #9fb9d8);
-  height: clamp(340px, 45vw, 540px);
+  min-inline-size: 0;
+  padding: clamp(22px, 2.4vw, 36px) clamp(12px, 4vw, 44px);
+  border: 1px solid var(--ui-rule, #dde3eb);
+  border-radius: 18px;
+  background: var(--ui-canvas, white);
 }
-.stage img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
+.stage:has(.phone) {
+  padding-block: 20px 26px;
+}
+.deviceScreen {
+  display: block;
+  overflow: hidden;
+  background: #101012;
+}
+.deviceScreen img {
+  display: block;
+  inline-size: 100%;
   object-fit: contain;
 }
-.stage svg {
+.phone {
+  --bezel: clamp(6px, 0.8vw, 9px);
+  --frame-radius: clamp(24px, 4vw, 34px);
+  position: relative;
+  display: block;
+  inline-size: min(100%, clamp(162px, 35svh, 268px));
+  padding: calc(var(--bezel) + 10px) var(--bezel) var(--bezel);
+  border: 1px solid #5b5c61;
+  border-radius: var(--frame-radius);
+  background: linear-gradient(
+    145deg,
+    #35363a,
+    #131315 38%,
+    #212124 78%,
+    #39393d
+  );
+  box-shadow:
+    inset 0 0 0 2px #19191b,
+    0 16px 27px -11px #12121755,
+    0 3px 7px #1212172b;
+}
+.phone::before,
+.phone::after {
+  content: "";
   position: absolute;
-  top: 15px;
-  right: 15px;
-  background: #fff;
-  color: #10243e;
-  box-sizing: content-box;
-  padding: 12px;
+  background: #151518;
+}
+.phone::before {
+  inset: 7px auto auto 50%;
+  translate: -50% 0;
+  inline-size: 28px;
+  block-size: 5px;
+  border-radius: 9px;
+  background: radial-gradient(circle at 75% 50%, #505364 0.9px, #0b0b0d 1.7px);
+}
+.phone::after {
+  inset-block-start: 23%;
+  inset-inline-end: -3px;
+  inline-size: 2px;
+  block-size: 9%;
+  border-radius: 0 2px 2px 0;
+}
+.phone .deviceScreen {
+  border-radius: calc(var(--frame-radius) - var(--bezel) - 5px);
+}
+.phone img {
+  aspect-ratio: 9 / 16;
+}
+.laptop {
+  --base-height: clamp(8px, 1.5vw, 15px);
+  position: relative;
+  display: block;
+  inline-size: min(100%, clamp(340px, 110svh, 860px));
+  filter: drop-shadow(0 11px 11px #14141929);
+}
+.laptop .deviceScreen {
+  position: relative;
+  margin-inline: 5.5%;
+  padding: clamp(10px, 1.25vw, 18px) clamp(5px, 0.85vw, 10px)
+    clamp(5px, 0.85vw, 10px);
+  border: 1px solid #56575d;
+  border-bottom: 0;
+  border-radius: clamp(8px, 1.5vw, 16px) clamp(8px, 1.5vw, 16px) 0 0;
+  background: linear-gradient(155deg, #2c2d31, #151517 70%);
+}
+.laptop .deviceScreen::before {
+  content: "";
+  position: absolute;
+  inset: clamp(3px, 0.52vw, 7px) auto auto 50%;
+  translate: -50% 0;
+  inline-size: 4px;
+  block-size: 4px;
+  border: 1px solid #42434b;
   border-radius: 50%;
-  box-shadow: 0 3px 14px #0002;
+  background: #0c0c10;
+}
+.laptop img {
+  aspect-ratio: 16 / 9;
+  border-radius: 3px;
+}
+.laptop::before,
+.laptop::after {
+  content: "";
+  display: block;
+}
+.laptop::before {
+  position: absolute;
+  z-index: 1;
+  inset: auto 43% calc(var(--base-height) / 2) 43%;
+  block-size: calc(var(--base-height) / 2);
+  border-radius: 0 0 6px 6px;
+  background: #63646a;
+}
+.laptop::after {
+  block-size: var(--base-height);
+  border-top: 1px solid #aeb0b6;
+  border-radius: 1px 1px 9% 9% / 1px 1px 85% 85%;
+  background: linear-gradient(#9b9da3, #797b82 48%, #4f5056 94%);
+}
+.stage > svg {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-end: 12px;
+  border: 1px solid var(--ui-rule, #dde3eb);
+  background: var(--ui-canvas, white);
+  box-sizing: content-box;
+  padding: 9px;
+  border-radius: 50%;
+  box-shadow: 0 2px 7px #0001;
+}
+.stage:is(:hover, :focus-visible) > svg {
+  border-color: var(--blue);
+  color: var(--blue);
 }
 .lightbox {
   margin: auto;
@@ -530,11 +639,9 @@
     display: flex;
     flex-direction: column-reverse;
   }
-  .stage {
-    height: clamp(190px, 51vw, 400px);
-  }
-  .views:has(.strip[data-phone="true"]) .stage {
-    height: min(60svh, 540px);
+  .stage,
+  .stage:has(.phone) {
+    padding-block-start: 56px;
   }
   .strip {
     height: auto;

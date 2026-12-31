@@ -119,7 +119,6 @@ export function ProjectGallery({
             ref={strip}
             aria-labelledby="project-gallery-title"
             data-lenis-prevent
-            data-phone={phone}
           >
             {images.map((src, i) => (
               <button
@@ -138,8 +137,16 @@ export function ProjectGallery({
             aria-label={fa ? "بزرگ‌نمایی تصویر" : "Enlarge image"}
             onClick={() => dialog.current?.showModal()}
           >
-            <img src={images[index]} alt={description(index)} loading="lazy" />
-            <Maximize2 />
+            <span className={phone ? styles.phone : styles.laptop}>
+              <span className={styles.deviceScreen}>
+                <img
+                  src={images[index]}
+                  alt={description(index)}
+                  loading="lazy"
+                />
+              </span>
+            </span>
+            <Maximize2 aria-hidden="true" />
           </button>
         </div>
       </div>
