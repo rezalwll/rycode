@@ -170,6 +170,30 @@ export async function contentAvailability(
   return { owned: !!record, visible: !!record && visibleContent(record, locale) };
 }
 
+export async function publishedProjectLocales(slugs: string[], locale: Locale) {
+  const destinations = new Map<string, Locale>();
+  if (!databaseConfigured()) return destinations;
+
+  const projects = await database().content.findMany({
+    where: { kind: "PROJECT", slug: { in: slugs } },
+    select: {
+      slug: true,
+      status: true,
+      scheduledAt: true,
+      translations: { select: { locale: true, approved: true } },
+    },
+  });
+  const now = new Date();
+  for (const project of projects) {
+    if (visibleContent(project, locale, now)) {
+      destinations.set(project.slug, locale);
+    } else if (locale === "en" && visibleContent(project, "fa", now)) {
+      destinations.set(project.slug, "fa");
+    }
+  }
+  return destinations;
+}
+
 export const lookupContent = cache(
   async (
     kind: ContentKind,

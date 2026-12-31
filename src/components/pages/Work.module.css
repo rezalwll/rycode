@@ -135,13 +135,43 @@
   translate: 0 -3px;
 }
 @media (max-width: 767.98px) {
+  .page.page [data-work-frame] :global(.framer-14wezeb) {
+    flex-direction: column;
+    gap: var(--work-frame-clearance);
+    padding-block-end: calc(2 * var(--work-frame-clearance));
+  }
+  .page.page [data-work-frame] :global(.framer-1dqfk20-container) {
+    flex: none;
+    inline-size: 100%;
+  }
   .page.page [data-work-frame] :global(.framer-o1qkk6) {
-    inset-inline: var(--work-frame-clearance);
-    bottom: var(--work-frame-clearance);
+    position: relative;
+    order: 1;
+    inset: auto;
+    inline-size: 100%;
+    block-size: clamp(128px, 28vw, 178px);
   }
 
   .workCard::before {
     background: linear-gradient(180deg, #121b2812 35%, #101823d9 65%, #101823);
+  }
+}
+
+.page a.heroVisualLink {
+  overflow: visible;
+}
+.heroVisualLink > [data-framer-background-image-wrapper] {
+  overflow: hidden;
+}
+.heroVisualLink:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .heroVisualLink::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
   }
 }
 

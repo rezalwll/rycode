@@ -2,12 +2,16 @@ import Image from "next/image";
 import { WorkArtwork } from "@/components/WorkArtwork";
 import styles from "./Work.module.css";
 import { LineTrace } from "@/components/LineTrace";
+import { ProgressLink } from "@/components/ProgressLink";
 import { getTranslations } from "@/lib/i18n-server";
+import { localizedHref } from "@/lib/i18n";
 import { Reveal, SplitText } from "@/components/Motion";
+import { publishedProjectLocales } from "@/server/content";
 import { referenceStyles } from "@/styles/reference-styles";
 
 const visualsPath = "/brand/portfolio/hero-visuals/";
 const projectVisuals: {
+  slug: string;
   slot: string;
   file: string;
   name: { fa: string; en: string };
@@ -16,18 +20,21 @@ const projectVisuals: {
   background?: string;
 }[] = [
   {
+    slug: "mist",
     slot: "framer-189uupa",
     file: "mist.avif",
     name: { fa: "میست", en: "Mist" },
     position: "center 43%",
   },
   {
+    slug: "didman",
     slot: "framer-9hfwsm",
     file: "didman.jpg",
     name: { fa: "دیدمان", en: "Didman" },
     position: "center",
   },
   {
+    slug: "veloura",
     slot: "framer-1izge4o",
     file: "veloura.avif",
     name: { fa: "ولورا", en: "Veloura" },
@@ -36,18 +43,21 @@ const projectVisuals: {
     background: "#570e1e",
   },
   {
+    slug: "chidar",
     slot: "framer-nbgmph",
     file: "chidar.webp",
     name: { fa: "چیدار", en: "Chidar" },
     position: "center",
   },
   {
+    slug: "rokhnama",
     slot: "framer-2ivbrf",
     file: "rokhnama.webp",
     name: { fa: "رخ‌نما", en: "Rokhnama" },
     position: "center",
   },
   {
+    slug: "agnia",
     slot: "framer-1ovzu5w",
     file: "agnia.webp",
     name: { fa: "آگنیا", en: "Agnia" },
@@ -57,6 +67,10 @@ const projectVisuals: {
 
 export async function WorkHeroSection() {
   const { t, locale } = await getTranslations();
+  const destinations = await publishedProjectLocales(
+    projectVisuals.map(({ slug }) => slug),
+    locale,
+  );
   return (
     <section className="framer-tv7fdn" data-framer-name="Hero Section">
       <div
@@ -178,34 +192,57 @@ export async function WorkHeroSection() {
             data-framer-appear-id="o1qkk6"
             data-framer-name="Image"
             style={referenceStyles.s753530771e}
-            aria-hidden="true"
           >
-            {projectVisuals.map(({ slot, file, name, position, fit, background }) => (
-              <div key={file} className={slot} data-work-hero-visual>
-                <div
-                  data-framer-background-image-wrapper="true"
-                  style={{
-                    ...referenceStyles.s8a54025f8d,
-                    backgroundColor: background,
-                  }}
-                >
-                  <Image
-                    src={visualsPath + file}
-                    alt=""
-                    fill
-                    sizes="(max-width: 767.98px) 12vw, 144px"
+            {projectVisuals.map(
+              ({ slug, slot, file, name, position, fit, background }) => {
+                const destination = destinations.get(slug);
+                const artwork = (
+                  <div
+                    data-framer-background-image-wrapper="true"
                     style={{
-                      ...referenceStyles.s258149b79d,
-                      objectPosition: position,
-                      objectFit: fit ?? "cover",
+                      ...referenceStyles.s8a54025f8d,
+                      backgroundColor: background,
                     }}
-                  />
-                  <span className={styles.heroVisualCaption} dir="auto">
-                    {name[locale]}
-                  </span>
-                </div>
-              </div>
-            ))}
+                  >
+                    <Image
+                      src={visualsPath + file}
+                      alt=""
+                      fill
+                      sizes="(max-width: 767.98px) 12vw, 144px"
+                      style={{
+                        ...referenceStyles.s258149b79d,
+                        objectPosition: position,
+                        objectFit: fit ?? "cover",
+                      }}
+                    />
+                    <span className={styles.heroVisualCaption} dir="auto">
+                      {name[locale]}
+                    </span>
+                  </div>
+                );
+
+                return destination ? (
+                  <ProgressLink
+                    key={slug}
+                    className={`${slot} ${styles.heroVisualLink}`}
+                    data-work-hero-visual
+                    href={localizedHref(`/work/${slug}`, destination)}
+                    aria-label={name[locale]}
+                  >
+                    {artwork}
+                  </ProgressLink>
+                ) : (
+                  <div
+                    key={slug}
+                    className={slot}
+                    data-work-hero-visual
+                    aria-hidden="true"
+                  >
+                    {artwork}
+                  </div>
+                );
+              },
+            )}
           </WorkArtwork>
           <Reveal
             className="framer-1dqfk20-container"

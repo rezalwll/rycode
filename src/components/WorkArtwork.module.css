@@ -13,6 +13,9 @@
 .artwork[data-running="false"] [data-framer-background-image-wrapper] {
   animation-play-state: paused;
 }
+.artwork a:is(:hover, :focus-visible) > [data-framer-background-image-wrapper] {
+  animation: none;
+}
 @keyframes pulse {
   0%,
   100% {
