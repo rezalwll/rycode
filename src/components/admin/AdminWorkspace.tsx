@@ -287,7 +287,7 @@ function ContentEditor({
               if (!cover.success)
                 throw new Error("تصویر شاخص پروژه را انتخاب کنید.");
               if (!fa.approved)
-                throw new Error("گزینهٔ «این نسخه آماده انتشار است» را در بخش فارسی فعال کنید.");
+                throw new Error("گزینه «این نسخه آماده انتشار است» را در بخش فارسی فعال کنید.");
             }
             const saved = await api(resource, {
               ...(record.id ? { id: record.id } : {}),
@@ -429,7 +429,7 @@ function ContentEditor({
                 <input name="projectClient" maxLength={projectClientLimit} defaultValue={record.projectClient ?? ""} />
               </label>
               <label>
-                حوزهٔ پروژه
+                حوزه پروژه
                 <input
                   name="projectIndustry"
                   dir="auto"

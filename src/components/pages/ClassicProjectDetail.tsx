@@ -35,7 +35,7 @@ export function ClassicProjectDetail({
     (h) => h.level === 2 && h.title.trim(),
   );
   const facts = [
-    { label: fa ? "حوزهٔ پروژه" : "Industry", value: project?.industry },
+    { label: fa ? "حوزه پروژه" : "Industry", value: project?.industry },
     { label: fa ? "خدمات" : "Services", value: category },
     { label: fa ? "کارفرما" : "Client", value: project?.client },
     {
@@ -130,7 +130,7 @@ export function ClassicProjectDetail({
         <article className={styles.story} aria-labelledby="project-story-title">
           <div className={styles.storyTitle}>
             <h2 id="project-story-title">
-              {fa ? "دربارهٔ پروژه" : "About the project"}
+              {fa ? "درباره پروژه" : "About the project"}
             </h2>
             {headings.length > 1 && (
               <nav aria-labelledby="project-story-title">
