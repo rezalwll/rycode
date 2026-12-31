@@ -1,6 +1,22 @@
 .page {
   --work-frame-clearance: clamp(12px, 1.8vw, 24px);
 }
+.workFrame {
+  --work-frame-overhang: 120px;
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+}
+/* Draw the side rules above both section backgrounds on the same content grid. */
+.workFrame::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-block: calc(-1 * var(--work-frame-overhang)) 0;
+  inset-inline: calc(var(--public-content-inset) - 1px);
+  border-inline: 1px solid var(--ui-rule);
+  pointer-events: none;
+}
 .page.page :global(.framer-tv7fdn) {
   padding-inline: var(--public-gutter);
 }
@@ -182,7 +198,6 @@
    Place the center of each star on the one-pixel frame intersection. */
 .page.page [data-work-frame] {
   --work-frame-top: 80px;
-  --work-frame-overhang: 120px;
   --work-frame-trace-length: 20px;
 }
 .page.page [data-work-frame] :global(.framer-14wezeb) {
@@ -190,7 +205,7 @@
   padding-inline: var(--work-frame-clearance);
 }
 .page.page [data-work-frame-line] {
-  background-color: #dde3eb;
+  background-color: var(--ui-rule);
   overflow: visible;
 }
 .page.page :is([data-work-frame-line="top"], [data-work-frame-line="bottom"]) {
@@ -210,6 +225,8 @@
 .page.page :is([data-work-frame-line="left"], [data-work-frame-line="right"]) {
   top: calc(-1 * var(--work-frame-overhang));
   bottom: calc(var(--work-frame-clearance) - var(--public-section-space));
+  z-index: 2;
+  background-color: transparent;
 }
 .page.page [data-work-frame-line="left"] {
   left: -1px;

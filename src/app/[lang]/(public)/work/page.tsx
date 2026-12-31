@@ -34,12 +34,14 @@ export default async function Page({
     >
       <h1 className="sr-only">{t("Projects")}</h1>
       <WorkBlock0 />
-      <WorkHeroSection />
-      <PublishedListing
-        kind="PROJECT"
-        searchParams={query}
-        emptyProjects={examples !== false ? <WorkWorkSection /> : null}
-      />
+      <div className={styles.workFrame}>
+        <WorkHeroSection />
+        <PublishedListing
+          kind="PROJECT"
+          searchParams={query}
+          emptyProjects={examples !== false ? <WorkWorkSection /> : null}
+        />
+      </div>
       <ManagedFaq scope="work">
         <WorkFAQSection />
       </ManagedFaq>
