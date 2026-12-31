@@ -1,9 +1,33 @@
+import Image from "next/image";
 import { WorkArtwork } from "@/components/WorkArtwork";
 import styles from "./Work.module.css";
 import { LineTrace } from "@/components/LineTrace";
 import { getTranslations } from "@/lib/i18n-server";
 import { Reveal, SplitText } from "@/components/Motion";
 import { referenceStyles } from "@/styles/reference-styles";
+
+const visualsPath = "/brand/portfolio/hero-visuals/";
+const projectVisuals: {
+  slot: string;
+  file: string;
+  position: string;
+  fit?: "contain";
+  background?: string;
+}[] = [
+  { slot: "framer-189uupa", file: "mist.avif", position: "center 43%" },
+  { slot: "framer-9hfwsm", file: "didman.jpg", position: "center" },
+  {
+    slot: "framer-1izge4o",
+    file: "veloura.avif",
+    position: "center",
+    fit: "contain",
+    background: "#570e1e",
+  },
+  { slot: "framer-nbgmph", file: "chidar.webp", position: "center" },
+  { slot: "framer-2ivbrf", file: "rokhnama.webp", position: "center" },
+  { slot: "framer-1ovzu5w", file: "agnia.webp", position: "center 40%" },
+];
+
 export async function WorkHeroSection() {
   const { t, locale } = await getTranslations();
   return (
@@ -127,319 +151,31 @@ export async function WorkHeroSection() {
             data-framer-appear-id="o1qkk6"
             data-framer-name="Image"
             style={referenceStyles.s753530771e}
+            aria-hidden="true"
           >
-            <div className="ssr-variant hidden-z2ghmu">
-              <div
-                className="framer-189uupa"
-                data-framer-name="6"
-                style={referenceStyles.s4003644dfd}
-              >
+            {projectVisuals.map(({ slot, file, position, fit, background }) => (
+              <div key={file} className={slot} data-work-hero-visual>
                 <div
                   data-framer-background-image-wrapper="true"
-                  style={referenceStyles.s8a54025f8d}
+                  style={{
+                    ...referenceStyles.s8a54025f8d,
+                    backgroundColor: background,
+                  }}
                 >
-                  <img
-                    decoding="async"
-                    width="2240"
-                    height="928"
-                    sizes="(min-width: 1200px) calc(max(min(max(100vw - 60px, 1px), 1120px), 1px) * 0.0902), (max-width: 767.98px) calc(max(min(100vw - 40px, 1120px), 1px) / 10), (min-width: 768px) and (max-width: 1199.98px) calc((max(min(max(100vw - 60px, 1px), 1120px), 1px) - 66px) * 0.0995)"
-                    srcSet="/assets/00ab0c19eab604a1.png 512w, /assets/76c9dcaf78c4c054.png 1024w, /assets/1a72b1c7bab30ba9.png 2048w, /assets/b74c8dab03c71ef7.png 2240w"
-                    src="/assets/b74c8dab03c71ef7.png"
-                    alt={t("Image")}
-                    className="w-full! h-full!"
-                    style={referenceStyles.s258149b79d}
+                  <Image
+                    src={visualsPath + file}
+                    alt=""
+                    fill
+                    sizes="(max-width: 767.98px) 12vw, 144px"
+                    style={{
+                      ...referenceStyles.s258149b79d,
+                      objectPosition: position,
+                      objectFit: fit ?? "cover",
+                    }}
                   />
                 </div>
               </div>
-            </div>
-            <div className="ssr-variant hidden-3tl24i hidden-1suspea">
-              <div
-                className="framer-189uupa"
-                data-framer-name="6"
-                style={referenceStyles.s042daa9eb6}
-              >
-                <div
-                  data-framer-background-image-wrapper="true"
-                  style={referenceStyles.s8a54025f8d}
-                >
-                  <img
-                    decoding="async"
-                    width="2240"
-                    height="928"
-                    sizes="(min-width: 1200px) calc(max(min(max(100vw - 60px, 1px), 1120px), 1px) * 0.0902), (max-width: 767.98px) calc(max(min(100vw - 40px, 1120px), 1px) / 10), (min-width: 768px) and (max-width: 1199.98px) calc((max(min(max(100vw - 60px, 1px), 1120px), 1px) - 66px) * 0.0995)"
-                    srcSet="/assets/00ab0c19eab604a1.png 512w, /assets/76c9dcaf78c4c054.png 1024w, /assets/1a72b1c7bab30ba9.png 2048w, /assets/b74c8dab03c71ef7.png 2240w"
-                    src="/assets/b74c8dab03c71ef7.png"
-                    alt={t("Image")}
-                    className="w-full! h-full!"
-                    style={referenceStyles.s258149b79d}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="ssr-variant hidden-z2ghmu">
-              <div
-                className="framer-9hfwsm"
-                data-framer-name="5"
-                style={referenceStyles.s4003644dfd}
-              >
-                <div
-                  data-framer-background-image-wrapper="true"
-                  style={referenceStyles.s8a54025f8d}
-                >
-                  <img
-                    decoding="async"
-                    width="2192"
-                    height="928"
-                    sizes="(min-width: 1200px) calc(max(min(max(100vw - 60px, 1px), 1120px), 1px) * 0.0902), (max-width: 767.98px) 68.7971px, (min-width: 768px) and (max-width: 1199.98px) calc((max(min(max(100vw - 60px, 1px), 1120px), 1px) - 66px) * 0.0995)"
-                    srcSet="/assets/66086745d1b3a68a.png 512w, /assets/8fdaeb1daaef133e.png 1024w, /assets/b0b6a35075abc828.png 2048w, /assets/7fe0c65afa233743.png 2192w"
-                    src="/assets/7fe0c65afa233743.png"
-                    alt={t("Image")}
-                    className="w-full! h-full!"
-                    style={referenceStyles.s258149b79d}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="ssr-variant hidden-3tl24i hidden-1suspea">
-              <div
-                className="framer-9hfwsm"
-                data-framer-name="5"
-                style={referenceStyles.s042daa9eb6}
-              >
-                <div
-                  data-framer-background-image-wrapper="true"
-                  style={referenceStyles.s8a54025f8d}
-                >
-                  <img
-                    decoding="async"
-                    width="2192"
-                    height="928"
-                    sizes="(min-width: 1200px) calc(max(min(max(100vw - 60px, 1px), 1120px), 1px) * 0.0902), (max-width: 767.98px) 68.7971px, (min-width: 768px) and (max-width: 1199.98px) calc((max(min(max(100vw - 60px, 1px), 1120px), 1px) - 66px) * 0.0995)"
-                    srcSet="/assets/66086745d1b3a68a.png 512w, /assets/8fdaeb1daaef133e.png 1024w, /assets/b0b6a35075abc828.png 2048w, /assets/7fe0c65afa233743.png 2192w"
-                    src="/assets/7fe0c65afa233743.png"
-                    alt={t("Image")}
-                    className="w-full! h-full!"
-                    style={referenceStyles.s258149b79d}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="ssr-variant hidden-z2ghmu">
-              <div
-                className="framer-1izge4o"
-                data-framer-name="4"
-                style={referenceStyles.s4003644dfd}
-              >
-                <div
-                  data-framer-background-image-wrapper="true"
-                  style={referenceStyles.s8a54025f8d}
-                >
-                  <img
-                    decoding="async"
-                    width="2240"
-                    height="928"
-                    sizes="(min-width: 1200px) calc(max(min(max(100vw - 60px, 1px), 1120px), 1px) / 8.96), (max-width: 767.98px) calc(max(min(100vw - 40px, 1120px), 1px) * 0.1229), (min-width: 768px) and (max-width: 1199.98px) calc((max(min(max(100vw - 60px, 1px), 1120px), 1px) - 66px) / 8.093)"
-                    srcSet="/assets/32e8705959a6a0c1.png 512w, /assets/2aaff2f838e3832a.png 1024w, /assets/dae9de3544eb1948.png 2048w, /assets/dea53d5d20a59271.png 2240w"
-                    src="/assets/dea53d5d20a59271.png"
-                    alt={t("Image")}
-                    className="w-full! h-full!"
-                    style={referenceStyles.s258149b79d}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="ssr-variant hidden-3tl24i hidden-1suspea">
-              <div
-                className="framer-1izge4o"
-                data-framer-name="4"
-                style={referenceStyles.s29e095aed2}
-              >
-                <div
-                  data-framer-background-image-wrapper="true"
-                  style={referenceStyles.s8a54025f8d}
-                >
-                  <img
-                    decoding="async"
-                    width="2240"
-                    height="928"
-                    sizes="(min-width: 1200px) calc(max(min(max(100vw - 60px, 1px), 1120px), 1px) / 8.96), (max-width: 767.98px) calc(max(min(100vw - 40px, 1120px), 1px) * 0.1229), (min-width: 768px) and (max-width: 1199.98px) calc((max(min(max(100vw - 60px, 1px), 1120px), 1px) - 66px) / 8.093)"
-                    srcSet="/assets/32e8705959a6a0c1.png 512w, /assets/2aaff2f838e3832a.png 1024w, /assets/dae9de3544eb1948.png 2048w, /assets/dea53d5d20a59271.png 2240w"
-                    src="/assets/dea53d5d20a59271.png"
-                    alt={t("Image")}
-                    className="w-full! h-full!"
-                    style={referenceStyles.s258149b79d}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="ssr-variant hidden-z2ghmu">
-              <div
-                className="framer-nbgmph"
-                data-framer-name="3"
-                style={referenceStyles.s4003644dfd}
-              >
-                <div
-                  data-framer-background-image-wrapper="true"
-                  style={referenceStyles.s8a54025f8d}
-                >
-                  <img
-                    decoding="async"
-                    width="2088"
-                    height="928"
-                    sizes="(min-width: 1200px) calc(max(min(max(100vw - 60px, 1px), 1120px), 1px) * 0.0857), (max-width: 767.98px) calc(max(min(100vw - 40px, 1120px), 1px) * 0.0946), (min-width: 768px) and (max-width: 1199.98px) calc((max(min(max(100vw - 60px, 1px), 1120px), 1px) - 66px) * 0.0948)"
-                    srcSet="/assets/54a46187a968054f.png 512w, /assets/e3e3b504f3a520de.png 1024w, /assets/2242c0639117d0a6.png 2048w, /assets/54e36b1b57179056.png 2088w"
-                    src="/assets/54e36b1b57179056.png"
-                    alt={t("Image")}
-                    className="w-full! h-full!"
-                    style={referenceStyles.s258149b79d}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="ssr-variant hidden-3tl24i hidden-1suspea">
-              <div
-                className="framer-nbgmph"
-                data-framer-name="3"
-                style={referenceStyles.se9abfb2046}
-              >
-                <div
-                  data-framer-background-image-wrapper="true"
-                  style={referenceStyles.s8a54025f8d}
-                >
-                  <img
-                    decoding="async"
-                    width="2088"
-                    height="928"
-                    sizes="(min-width: 1200px) calc(max(min(max(100vw - 60px, 1px), 1120px), 1px) * 0.0857), (max-width: 767.98px) calc(max(min(100vw - 40px, 1120px), 1px) * 0.0946), (min-width: 768px) and (max-width: 1199.98px) calc((max(min(max(100vw - 60px, 1px), 1120px), 1px) - 66px) * 0.0948)"
-                    srcSet="/assets/54a46187a968054f.png 512w, /assets/e3e3b504f3a520de.png 1024w, /assets/2242c0639117d0a6.png 2048w, /assets/54e36b1b57179056.png 2088w"
-                    src="/assets/54e36b1b57179056.png"
-                    alt={t("Image")}
-                    className="w-full! h-full!"
-                    style={referenceStyles.s258149b79d}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="ssr-variant hidden-z2ghmu">
-              <div
-                className="framer-2ivbrf"
-                data-framer-name="2"
-                style={referenceStyles.s4003644dfd}
-              >
-                <div
-                  data-framer-background-image-wrapper="true"
-                  style={referenceStyles.s8a54025f8d}
-                >
-                  <img
-                    decoding="async"
-                    width="1864"
-                    height="928"
-                    sizes="(min-width: 1200px) calc(max(min(max(100vw - 60px, 1px), 1120px), 1px) / 8.96), (max-width: 767.98px) calc(max(min(100vw - 40px, 1120px), 1px) / 8.12), (min-width: 768px) and (max-width: 1199.98px) calc((max(min(max(100vw - 60px, 1px), 1120px), 1px) - 66px) / 8.093)"
-                    srcSet="/assets/b62b0838e5cd7108.png 512w, /assets/f8b11a32a9a92b01.png 1024w, /assets/cdd2cfcd194f1caf.png 1864w"
-                    src="/assets/cdd2cfcd194f1caf.png"
-                    alt={t("Image")}
-                    className="w-full! h-full!"
-                    style={referenceStyles.s258149b79d}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="ssr-variant hidden-3tl24i hidden-1suspea">
-              <div
-                className="framer-2ivbrf"
-                data-framer-name="2"
-                style={referenceStyles.s042daa9eb6}
-              >
-                <div
-                  data-framer-background-image-wrapper="true"
-                  style={referenceStyles.s8a54025f8d}
-                >
-                  <img
-                    decoding="async"
-                    width="1864"
-                    height="928"
-                    sizes="(min-width: 1200px) calc(max(min(max(100vw - 60px, 1px), 1120px), 1px) / 8.96), (max-width: 767.98px) calc(max(min(100vw - 40px, 1120px), 1px) / 8.12), (min-width: 768px) and (max-width: 1199.98px) calc((max(min(max(100vw - 60px, 1px), 1120px), 1px) - 66px) / 8.093)"
-                    srcSet="/assets/b62b0838e5cd7108.png 512w, /assets/f8b11a32a9a92b01.png 1024w, /assets/cdd2cfcd194f1caf.png 1864w"
-                    src="/assets/cdd2cfcd194f1caf.png"
-                    alt={t("Image")}
-                    className="w-full! h-full!"
-                    style={referenceStyles.s258149b79d}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="ssr-variant hidden-z2ghmu hidden-1suspea">
-              <div
-                className="framer-1ovzu5w"
-                data-framer-name="1"
-                style={referenceStyles.s4003644dfd}
-              >
-                <div
-                  data-framer-background-image-wrapper="true"
-                  style={referenceStyles.s8a54025f8d}
-                >
-                  <img
-                    decoding="async"
-                    width="1974"
-                    height="928"
-                    sizes="(min-width: 1200px) calc(max(min(max(100vw - 60px, 1px), 1120px), 1px) / 8.96), (max-width: 767.98px) calc(max(min(100vw - 40px, 1120px), 1px) * 0.1229), (min-width: 768px) and (max-width: 1199.98px) calc((max(min(max(100vw - 60px, 1px), 1120px), 1px) - 66px) / 8.12)"
-                    srcSet="/assets/d62af9213f7a0199.png 512w, /assets/bd9f65c637d49a73.png 1024w, /assets/84437b89eed9b1ce.png 1974w"
-                    src="/assets/84437b89eed9b1ce.png"
-                    alt={t("Image")}
-                    className="w-full! h-full!"
-                    style={referenceStyles.s258149b79d}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="ssr-variant hidden-3tl24i hidden-1suspea">
-              <div
-                className="framer-1ovzu5w"
-                data-framer-name="1"
-                style={referenceStyles.s042daa9eb6}
-              >
-                <div
-                  data-framer-background-image-wrapper="true"
-                  style={referenceStyles.s8a54025f8d}
-                >
-                  <img
-                    decoding="async"
-                    width="1974"
-                    height="928"
-                    sizes="(min-width: 1200px) calc(max(min(max(100vw - 60px, 1px), 1120px), 1px) / 8.96), (max-width: 767.98px) calc(max(min(100vw - 40px, 1120px), 1px) * 0.1229), (min-width: 768px) and (max-width: 1199.98px) calc((max(min(max(100vw - 60px, 1px), 1120px), 1px) - 66px) / 8.12)"
-                    srcSet="/assets/d62af9213f7a0199.png 512w, /assets/bd9f65c637d49a73.png 1024w, /assets/84437b89eed9b1ce.png 1974w"
-                    src="/assets/84437b89eed9b1ce.png"
-                    alt={t("Image")}
-                    className="w-full! h-full!"
-                    style={referenceStyles.s258149b79d}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="ssr-variant hidden-3tl24i hidden-z2ghmu">
-              <div
-                className="framer-1ovzu5w"
-                data-framer-name="1"
-                style={referenceStyles.s29e095aed2}
-              >
-                <div
-                  data-framer-background-image-wrapper="true"
-                  style={referenceStyles.s8a54025f8d}
-                >
-                  <img
-                    decoding="async"
-                    width="1974"
-                    height="928"
-                    sizes="(min-width: 1200px) calc(max(min(max(100vw - 60px, 1px), 1120px), 1px) / 8.96), (max-width: 767.98px) calc(max(min(100vw - 40px, 1120px), 1px) * 0.1229), (min-width: 768px) and (max-width: 1199.98px) calc((max(min(max(100vw - 60px, 1px), 1120px), 1px) - 66px) / 8.12)"
-                    srcSet="/assets/d62af9213f7a0199.png 512w, /assets/bd9f65c637d49a73.png 1024w, /assets/84437b89eed9b1ce.png 1974w"
-                    src="/assets/84437b89eed9b1ce.png"
-                    alt={t("Image")}
-                    className="w-full! h-full!"
-                    style={referenceStyles.s258149b79d}
-                  />
-                </div>
-              </div>
-            </div>
+            ))}
           </WorkArtwork>
           <Reveal
             className="framer-1dqfk20-container"
