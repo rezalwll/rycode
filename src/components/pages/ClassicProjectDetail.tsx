@@ -22,7 +22,8 @@ export function ClassicProjectDetail({
   const fa = locale === "fa";
   const { title, project, summary, image, body } = content;
   const href = (path: string) => localizedHref(path, locale);
-  const gallery = [...new Set(project?.gallery)].filter((src) => src !== image);
+  const desktop = [...new Set(project?.gallery)];
+  const gallery = desktop.filter((src) => src !== image);
   const mobile = [...new Set(project?.mobileGallery)];
   const headings = articleHeadings(body).filter(
     (h) => h.level === 2 && h.title.trim(),
@@ -49,7 +50,7 @@ export function ClassicProjectDetail({
       <ProjectHero
         content={content}
         locale={locale}
-        gallery={gallery}
+        desktop={desktop}
         mobile={mobile}
         preview={preview}
       />
@@ -74,7 +75,16 @@ export function ClassicProjectDetail({
           </div>
         </section>
       )}
-      {!!body.content?.length && (
+      {(gallery.length > 0 || mobile.length > 0) && (
+        <ProjectGallery
+          key={content.id}
+          desktop={gallery}
+          mobile={mobile}
+          title={title}
+          locale={locale}
+        />
+      )}
+      {(summary || !!body.content?.length) && (
         <article className={styles.story} aria-labelledby="project-story-title">
           <div className={styles.storyTitle}>
             <h2 id="project-story-title">
@@ -92,18 +102,16 @@ export function ClassicProjectDetail({
             )}
           </div>
           <div className={styles.body}>
-            <RichContent document={body} locale={locale} headingOffset={1} />
+            {summary && (
+              <p className={styles.storySummary} dir="auto">
+                {summary}
+              </p>
+            )}
+            {!!body.content?.length && (
+              <RichContent document={body} locale={locale} headingOffset={1} />
+            )}
           </div>
         </article>
-      )}
-      {(gallery.length > 0 || mobile.length > 0) && (
-        <ProjectGallery
-          key={content.id}
-          desktop={gallery}
-          mobile={mobile}
-          title={title}
-          locale={locale}
-        />
       )}
       <div className={styles.end}>
         <ProgressLink
