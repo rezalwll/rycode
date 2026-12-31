@@ -69,28 +69,28 @@ export async function WorkHeroSection() {
           data-framer-name="Line Top"
           data-work-frame-line="top"
         >
-          <LineTrace className="framer-piet4b" axis="x" distance={1093} />
+          <LineTrace className="framer-piet4b" axis="x" />
         </div>
         <div
           className="framer-1ynebvx"
           data-framer-name="Line Botton"
           data-work-frame-line="bottom"
         >
-          <LineTrace className="framer-1szfrtd" axis="x" distance={1093} />
+          <LineTrace className="framer-1szfrtd" axis="x" />
         </div>
         <div
           className="framer-569kmd"
           data-framer-name="Line Left"
           data-work-frame-line="left"
         >
-          <LineTrace className="framer-2y5gkq" axis="y" distance={464} />
+          <LineTrace className="framer-2y5gkq" axis="y" />
         </div>
         <div
           className="framer-dkrwus"
           data-framer-name="Line Right"
           data-work-frame-line="right"
         >
-          <LineTrace className="framer-1k6vkmt" axis="y" distance={464} />
+          <LineTrace className="framer-1k6vkmt" axis="y" />
         </div>
         <div
           className="framer-1xa203k"
