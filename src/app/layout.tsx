@@ -16,6 +16,7 @@ import { getLocale } from "@/lib/i18n-server";
 import { headers } from "next/headers";
 import { metadataForPath, siteUrl } from "@/lib/seo";
 import { LocaleProvider } from "@/components/LocaleProvider";
+import { FontPreloads } from "@/components/FontPreloads";
 import { ProjectNavigationScroll } from "@/components/ProjectNavigationScroll";
 import { contentRoute } from "@/lib/content-route";
 import { initializeTheme } from "@/lib/theme-preference";
@@ -58,6 +59,7 @@ export default async function Layout({
       suppressHydrationWarning
     >
       <head>
+        <FontPreloads />
         <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
         {contentRoute(path)?.kind === "PROJECT" && (
           <script dangerouslySetInnerHTML={{ __html: initializeProjectScroll }} />

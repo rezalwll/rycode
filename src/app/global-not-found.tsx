@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Layout from "./[lang]/(public)/layout";
 import NotFound from "./[lang]/not-found";
 import { getTranslations } from "@/lib/i18n-server";
+import { FontPreloads } from "@/components/FontPreloads";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import "./globals.css";
 import "./brand.css";
@@ -20,6 +21,9 @@ export default async function GlobalNotFound() {
   const { locale } = await getTranslations();
   return (
     <html lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
+      <head>
+        <FontPreloads />
+      </head>
       <body>
         <LocaleProvider locale={locale}>
           <Layout>
