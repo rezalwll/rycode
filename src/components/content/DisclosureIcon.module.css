@@ -1,5 +1,4 @@
 .icon {
-  --disclosure-ink: light-dark(#176091, #b8dfff);
   display: grid;
   flex: none;
   place-items: center;
@@ -9,13 +8,24 @@
   border: 1px solid light-dark(#c6e0f2, #526d88);
   border-radius: var(--disclosure-radius, 8px);
   background-color: light-dark(#edf6fd, #25374b);
+  color: light-dark(#176091, #b8dfff);
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--interaction-duration);
+  transition-timing-function: var(--interaction-ease);
 }
 
 .icon > svg {
   display: block;
   inline-size: 16px;
   block-size: 16px;
-  stroke: var(--disclosure-ink);
+  stroke: currentColor;
+}
+
+.vertical {
+  transform-origin: center;
+  transition-property: opacity, transform;
+  transition-duration: var(--interaction-duration);
+  transition-timing-function: var(--interaction-ease);
 }
 
 :global(summary) > .icon {
@@ -26,12 +36,13 @@
 :global(button[aria-expanded="true"]) > .icon,
 :global(summary:is(:hover, :focus-visible)) > .icon,
 :global(button:is(:hover, :focus-visible)) > .icon {
-  --disclosure-ink: #fff;
+  color: #fff;
   border-color: #185e97;
   background-color: #185e97;
 }
 
 :global(details[open] > summary) > .icon .vertical,
 :global(button[aria-expanded="true"]) > .icon .vertical {
-  visibility: hidden;
+  opacity: 0;
+  transform: scaleY(0);
 }

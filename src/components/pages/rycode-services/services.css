@@ -493,6 +493,7 @@
   font-weight: 500;
   line-height: 1.7;
   text-wrap: pretty;
+  transition: color var(--interaction-duration) var(--interaction-ease);
 }
 .rycode-services-source .capability-card-link-arrow {
   display: grid;

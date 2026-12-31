@@ -218,6 +218,7 @@
   mask-image: linear-gradient(90deg, transparent 17%, #000 32% 68%, transparent 83%);
 }
 .rycode-footer-source .moments-app-tile-label {
+  transition: background-color var(--interaction-duration) var(--interaction-ease);
   position: relative;
   display: grid;
   place-items: center;

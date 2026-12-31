@@ -1,3 +1,31 @@
+:root {
+  --interaction-duration: 280ms;
+  --interaction-ease: cubic-bezier(0.25, 0.6, 0.35, 1);
+}
+
+/* Component-specific transitions take precedence over this default. */
+:where(
+  a[href],
+  button,
+  [role="button"],
+  summary,
+  details,
+  input,
+  select,
+  textarea,
+  label:has(input:is([type="radio"], [type="checkbox"]))
+) {
+  transition-property: color, background-color, border-color, box-shadow;
+  transition-duration: var(--interaction-duration);
+  transition-timing-function: var(--interaction-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --interaction-duration: 0ms;
+  }
+}
+
 :is(a[href], [role="link"], [data-nested-link], u, ins) {
   text-decoration-line: none !important;
 }
@@ -117,9 +145,9 @@ a:is(:hover, :focus-visible)
     .framer-6aujbd
   ) {
   transition:
-    opacity 0.4s linear,
-    backdrop-filter 0.4s linear,
-    background-color 0.4s linear;
+    opacity 360ms var(--interaction-ease),
+    backdrop-filter 360ms var(--interaction-ease),
+    background-color 360ms var(--interaction-ease);
 }
 
 @media (min-width: 1200px) {

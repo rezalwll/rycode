@@ -275,6 +275,7 @@
   background: #0d192c60;
   backdrop-filter: blur(9px);
   padding-left: 4px;
+  transition: background-color var(--interaction-duration) var(--interaction-ease);
 }
 .projectPlay:is(:hover, :focus-visible) span {
   background: var(--blue);

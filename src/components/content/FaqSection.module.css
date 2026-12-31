@@ -34,12 +34,14 @@
   border-radius: 18px;
   background: var(--ui-surface, #fff);
   transition:
-    background-color 300ms ease,
-    border-color 300ms ease;
+    background-color var(--interaction-duration) var(--interaction-ease),
+    border-color var(--interaction-duration) var(--interaction-ease);
   interpolate-size: allow-keywords;
 }
-.item:hover {
-  border-color: var(--brand-blue);
+@media (hover: hover) {
+  .item:not([open]):has(> summary:hover) {
+    border-color: var(--brand-blue);
+  }
 }
 .item[open] {
   background: var(--button-hover);
