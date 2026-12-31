@@ -759,6 +759,15 @@ try {
   assert.equal(projectCards.length, 13);
   assert.equal(projectCards.find("h3").length, 13);
   assert.equal(projectCards.find(".framer-hrddsa").length, 13);
+  const homeProjects = load(await (await fetch(base + "/")).text());
+  const homeProjectCards = homeProjects(
+    `[data-home-project-stack] a[href^="/work/${slug}-project-"]`,
+  );
+  assert.deepEqual(
+    homeProjectCards.map((_, card) => homeProjects(card).attr("href")).get(),
+    projectCards.map((_, card) => projects(card).attr("href")).get(),
+    "the homepage includes all published projects outside the featured selection",
+  );
   assert.equal(projects("a[href='/work?page=2']").length, 0);
   assert.equal(projects("main a[href='/work/finance-saas-website']").length, 0);
   const secondProjects = load(

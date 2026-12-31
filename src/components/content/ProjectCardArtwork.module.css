@@ -160,8 +160,8 @@
 }
 
 .artwork[data-composed][data-stacked-project] > .image {
-  inline-size: auto;
-  max-inline-size: 100%;
+  aspect-ratio: auto 1600 / 925;
+  object-fit: contain;
   max-block-size: var(--stack-card-room, none);
 }
 

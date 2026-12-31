@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { getTranslations } from "@/lib/i18n-server";
+import { localizedHref } from "@/lib/i18n";
 import { ProgressLink as Link } from "@/components/ProgressLink";
 import { Reveal, SplitText } from "@/components/Motion";
 import { referenceStyles } from "@/styles/reference-styles";
@@ -7,6 +8,7 @@ import { listPublishedContent, siteSettings } from "@/server/content";
 import { ProjectCardArtwork } from "@/components/content/ProjectCardArtwork";
 import cardStyles from "@/components/content/ProjectCardArtwork.module.css";
 import { HomeProjectStack } from "./HomeProjectStack";
+import stackStyles from "./HomeProjectStack.module.css";
 
 const projectExamples = [
   {
@@ -56,21 +58,28 @@ export async function HomeWorkSection({
   const exampleKey = isWebsite
     ? "portfolio.websiteExamples"
     : "portfolio.homeExamples";
-  const [{ items }, settings] = await Promise.all([
-    listPublishedContent("PROJECT", locale, { projectPlacement: placement }),
+  const projectOptions = { projectPlacement: placement };
+  const [projects, settings] = await Promise.all([
+    listPublishedContent("PROJECT", locale, projectOptions),
     siteSettings(),
   ]);
+  let { items } = projects;
+  if (!isWebsite && !items.length && locale === "en") {
+    ({ items } = await listPublishedContent("PROJECT", "fa", projectOptions));
+  }
   if (!items.length && settings[exampleKey] === false) {
     return isWebsite ? (
       <div id="build-work" className={cardStyles.websiteSection} />
     ) : null;
   }
   const projectCards = items.length
-    ? items.slice(0, 3).map((item) => {
+    ? (isWebsite ? items.slice(0, 3) : items).map((item) => {
         const card = isWebsite ? item.websiteCard : item.homeCard;
         const image = card?.image ?? item.image;
         return {
           slug: item.slug,
+          path: localizedHref("/work/" + item.slug, item.locale),
+          locale: item.locale,
           image,
           imageAlt: image === item.image ? item.imageAlt : "",
           title: card?.title ?? item.title,
@@ -79,11 +88,19 @@ export async function HomeWorkSection({
       })
     : projectExamples.map(({ slug, image, title, summary }) => ({
         slug,
+        path: href("/work/" + slug),
+        locale,
         image,
         title: t(title),
         summary: t(summary),
         imageAlt: "",
       }));
+  const cardsPerStack = isWebsite ? projectCards.length : 3;
+  const cardGroups = Array.from(
+    { length: Math.ceil(projectCards.length / cardsPerStack) },
+    (_, index) =>
+      projectCards.slice(index * cardsPerStack, (index + 1) * cardsPerStack),
+  );
   const section = (
     <section
       className={
@@ -339,28 +356,29 @@ export async function HomeWorkSection({
               </div>
             </div>
           </Reveal>
-          <HomeProjectStack managed={items.length > 0}>
-            {projectCards.map((card, index) => (
-              <li
-                key={card.slug}
-                style={{ "--project-card-index": index } as CSSProperties}
-              >
-                <Link
-                  className={cardStyles.link}
-                  href={href("/work/" + card.slug)}
-                >
-                  <ProjectCardArtwork
-                    image={card.image}
-                    imageAlt={card.imageAlt}
-                    title={card.title}
-                    summary={card.summary}
-                    locale={locale}
-                    stacked
-                  />
-                </Link>
-              </li>
+          <div className={stackStyles.groups} lang={projectCards[0].locale}>
+            {cardGroups.map((group) => (
+              <HomeProjectStack key={group[0].slug} managed={items.length > 0}>
+                {group.map((card, index) => (
+                  <li
+                    key={card.slug}
+                    style={{ "--project-card-index": index } as CSSProperties}
+                  >
+                    <Link className={cardStyles.link} href={card.path}>
+                      <ProjectCardArtwork
+                        image={card.image}
+                        imageAlt={card.imageAlt}
+                        title={card.title}
+                        summary={card.summary}
+                        locale={card.locale}
+                        stacked
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </HomeProjectStack>
             ))}
-          </HomeProjectStack>
+          </div>
         </div>
       </div>
     </section>

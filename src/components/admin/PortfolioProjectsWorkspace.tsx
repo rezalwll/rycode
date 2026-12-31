@@ -61,8 +61,10 @@ export function PortfolioProjectsWorkspace({
           {isWebsite ? "بخش پروژه‌های صفحه طراحی سایت" : "پروژه‌های صفحه اصلی"}
         </h1>
         <p className={styles.muted}>
-          در هر زبان، حداکثر سه پروژه منتخب و منتشرشده با ترجمه تأییدشده نمایش
-          داده می‌شود عدد کمتر، اولویت بالاتری دارد
+          {isWebsite
+            ? "در هر زبان، حداکثر سه پروژه منتخب و منتشرشده با ترجمه تأییدشده نمایش داده می‌شود"
+            : "در صفحه اصلی همه پروژه‌های منتشرشده نمایش داده می‌شوند و پروژه‌های منتخب اول می‌آیند"}{" "}
+          عدد کمتر، اولویت بالاتری دارد
         </p>
         <Link className={styles.button} href="/admin/projects">
           مدیریت صفحه پروژه‌ها
@@ -169,7 +171,7 @@ export function PortfolioProjectsWorkspace({
                   type="checkbox"
                   defaultChecked={project.featured}
                 />
-                نمایش در {pageName}
+                {isWebsite ? "نمایش در صفحه طراحی سایت" : "اولویت در صفحه اصلی"}
               </label>
               <label>
                 اولویت نمایش

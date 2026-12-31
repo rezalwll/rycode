@@ -215,7 +215,6 @@ export const listPublishedContent = cache(
       kind,
       sample: false,
       ...(kind === "PROJECT" ? { legacy: false } : {}),
-      ...(placement === "home" ? { featured: true } : {}),
       ...(placement === "website" ? { websiteFeatured: true } : {}),
       OR: [
         { status: "PUBLISHED" },
@@ -250,7 +249,7 @@ export const listPublishedContent = cache(
     const page = listingPage(options.page);
     const sort = { sort: "asc", nulls: "last" } as const;
     const orderBy: Prisma.ContentOrderByWithRelationInput[] = placement === "home"
-      ? [{ homeCardPosition: sort }]
+      ? [{ featured: "desc" }, { homeCardPosition: sort }, { position: "asc" }]
       : placement === "website"
         ? [{ websiteCardPosition: sort }]
         : options.latestFirst ? [] : [{ position: "asc" }];
@@ -263,7 +262,9 @@ export const listPublishedContent = cache(
           { publishedAt: "desc" },
           { createdAt: "desc" },
         ],
-        ...(placement === "work" ? {} : { take: 12, skip: (page - 1) * 12 }),
+        ...(placement === "home" || placement === "work"
+          ? {}
+          : { take: 12, skip: (page - 1) * 12 }),
       }),
       database().content.count({ where }),
     ]);

@@ -1,3 +1,10 @@
+.groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  width: 100%;
+}
+
 .stack {
   --stack-start: calc(var(--header-scrolled-height, 60px) + 17px);
   --stack-step: 0px;
@@ -17,8 +24,7 @@
 }
 
 .stack > li > a:has([data-composed]) {
-  inline-size: fit-content;
-  max-inline-size: 100%;
+  inline-size: min(100%, calc(var(--stack-card-room) * 1600 / 925 + 2px));
   margin-inline: auto;
 }
 
@@ -28,6 +34,10 @@
 }
 
 @media (min-width: 768px) and (min-height: 580px) and (prefers-reduced-motion: no-preference) {
+  .groups {
+    gap: 0;
+  }
+
   .stack {
     --stack-step: clamp(38px, 6.4svh, 58px);
     gap: 0;
