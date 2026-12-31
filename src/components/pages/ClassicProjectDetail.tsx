@@ -1,9 +1,4 @@
-import {
-  ArrowDownLeft,
-  ArrowUpLeft,
-  AudioLines,
-  ChevronRight,
-} from "lucide-react";
+import { ArrowDownLeft, ArrowUpLeft, AudioLines } from "lucide-react";
 import { ProgressLink } from "@/components/ProgressLink";
 import { RichContent } from "@/components/content/RichContent";
 import { articleHeadings } from "@/lib/article";
@@ -12,6 +7,7 @@ import { absoluteUrl, jsonLd } from "@/lib/seo";
 import { contentPath, type PublicContent } from "@/server/content";
 import { ProjectVideo } from "./ProjectVideo";
 import { ProjectGallery } from "./ProjectGallery";
+import { ProjectHero } from "./ProjectHero";
 import styles from "./ProjectDetail.module.css";
 
 export function ClassicProjectDetail({
@@ -24,28 +20,13 @@ export function ClassicProjectDetail({
   preview?: boolean;
 }) {
   const fa = locale === "fa";
-  const { title, project, summary, category, image, body } = content;
+  const { title, project, summary, image, body } = content;
   const href = (path: string) => localizedHref(path, locale);
   const gallery = [...new Set(project?.gallery)].filter((src) => src !== image);
   const mobile = [...new Set(project?.mobileGallery)];
-  const screens = [image, ...gallery, ...mobile]
-    .filter((src): src is string => !!src)
-    .slice(0, 3);
   const headings = articleHeadings(body).filter(
     (h) => h.level === 2 && h.title.trim(),
   );
-  const facts = [
-    { label: fa ? "حوزه پروژه" : "Industry", value: project?.industry },
-    { label: fa ? "خدمات" : "Services", value: category },
-    { label: fa ? "کارفرما" : "Client", value: project?.client },
-    {
-      label: fa ? "سال اجرا" : "Year",
-      value: project?.year?.toLocaleString(fa ? "fa-IR" : "en-US", {
-        useGrouping: false,
-      }),
-    },
-  ].filter((fact) => fact.value);
-
   return (
     <main className={styles.project} dir={fa ? "rtl" : "ltr"} lang={locale}>
       {!preview && (
@@ -65,46 +46,13 @@ export function ClassicProjectDetail({
           }}
         />
       )}
-      <section className={styles.hero}>
-        <div className={styles.split}>
-          <div className={styles.intro}>
-            {preview && (
-              <p>{fa ? "پیش‌نمایش خصوصی پروژه" : "Private project preview"}</p>
-            )}
-            <ProgressLink href={href("/work")} className={styles.back}>
-              <ChevronRight size={17} aria-hidden="true" />
-              {fa ? "پروژه‌های رایکد" : "RYCODE projects"}
-            </ProgressLink>
-            <h1 dir="auto">{title}</h1>
-            {summary && <p dir="auto">{summary}</p>}
-            {facts.length > 0 && (
-              <dl className={styles.facts}>
-                {facts.map(({ label, value }) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd dir="auto">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-          </div>
-          {screens.length > 0 && (
-            <div className={styles.screens} dir="ltr">
-              {screens.map((src, index) => (
-                <div className={styles.screen} key={src + index}>
-                  <span aria-hidden="true" />
-                  <img
-                    src={src}
-                    alt={index === 0 ? content.imageAlt || title : ""}
-                    fetchPriority={index === 0 ? "high" : "auto"}
-                    decoding="async"
-                  />
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+      <ProjectHero
+        content={content}
+        locale={locale}
+        gallery={gallery}
+        mobile={mobile}
+        preview={preview}
+      />
       {project?.video && (
         <section className={styles.film} aria-labelledby="project-film-title">
           <div className={styles.split}>
