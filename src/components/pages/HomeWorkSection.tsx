@@ -95,12 +95,6 @@ export async function HomeWorkSection({
         summary: t(summary),
         imageAlt: "",
       }));
-  const cardsPerStack = isWebsite ? projectCards.length : 3;
-  const cardGroups = Array.from(
-    { length: Math.ceil(projectCards.length / cardsPerStack) },
-    (_, index) =>
-      projectCards.slice(index * cardsPerStack, (index + 1) * cardsPerStack),
-  );
   const section = (
     <section
       className={
@@ -357,27 +351,25 @@ export async function HomeWorkSection({
             </div>
           </Reveal>
           <div className={stackStyles.groups} lang={projectCards[0].locale}>
-            {cardGroups.map((group) => (
-              <HomeProjectStack key={group[0].slug} managed={items.length > 0}>
-                {group.map((card, index) => (
-                  <li
-                    key={card.slug}
-                    style={{ "--project-card-index": index } as CSSProperties}
-                  >
-                    <Link className={cardStyles.link} href={card.path}>
-                      <ProjectCardArtwork
-                        image={card.image}
-                        imageAlt={card.imageAlt}
-                        title={card.title}
-                        summary={card.summary}
-                        locale={card.locale}
-                        stacked
-                      />
-                    </Link>
-                  </li>
-                ))}
-              </HomeProjectStack>
-            ))}
+            <HomeProjectStack managed={items.length > 0}>
+              {projectCards.map((card, index) => (
+                <li
+                  key={card.slug}
+                  style={{ "--project-card-index": index } as CSSProperties}
+                >
+                  <Link className={cardStyles.link} href={card.path}>
+                    <ProjectCardArtwork
+                      image={card.image}
+                      imageAlt={card.imageAlt}
+                      title={card.title}
+                      summary={card.summary}
+                      locale={card.locale}
+                      stacked
+                    />
+                  </Link>
+                </li>
+              ))}
+            </HomeProjectStack>
             {!isWebsite && (
               <Link
                 className={stackStyles.moreProjects}
