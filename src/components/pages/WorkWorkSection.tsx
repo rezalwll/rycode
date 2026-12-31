@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTranslations } from "@/lib/i18n-server";
 import { localizedHref } from "@/lib/i18n";
 import { ProgressLink as Link } from "@/components/ProgressLink";
@@ -56,6 +57,12 @@ type Card = Pick<PublicContent, "title" | "summary" | "image" | "imageAlt"> & {
 };
 
 function WorkCard({ card }: { card: Card }) {
+  const sizes =
+    "(max-width: 767px) calc(100vw - 54px), (max-width: 1200px) calc(100vw - 96px), 1072px";
+  const unoptimized = Boolean(
+    card.image && !/^\/(?!\/|media\/)/.test(card.image),
+  );
+
   return (
     <Link
       className={`framer-1s211g6 framer-z64aky ${styles.workCardLink}`}
@@ -71,17 +78,25 @@ function WorkCard({ card }: { card: Card }) {
       >
         <div className={styles.workCard} data-work-card>
           {card.image && (
-            <img
+            <Image
               className={styles.workCover}
-              decoding="async"
-              loading="lazy"
               src={card.image}
               alt={card.imageAlt}
+              fill
+              sizes={sizes}
+              unoptimized={unoptimized}
             />
           )}
           <div className={styles.workPreview} data-work-preview aria-hidden="true">
             {card.image && (
-              <img decoding="async" loading="lazy" src={card.image} alt="" />
+              <Image
+                src={card.image}
+                alt=""
+                width={1600}
+                height={925}
+                sizes={sizes}
+                unoptimized={unoptimized}
+              />
             )}
           </div>
           <div className={styles.workCaption}>

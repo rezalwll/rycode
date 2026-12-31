@@ -88,6 +88,7 @@
 .workPreview img {
   display: block;
   min-block-size: 0;
+  inline-size: auto;
   block-size: 100%;
   max-inline-size: 100%;
   border-radius: 10px;

@@ -113,22 +113,26 @@ for (const path of await files("src")) {
       "src/components/StructuredData.tsx",
       "src/components/content/ContentDetail.tsx",
       "src/components/blog/ArticleDetail.tsx",
+      "src/components/pages/ClassicProjectDetail.tsx",
     ].includes(path) &&
     source.includes('type="application/ld+json"') &&
-    source.includes("jsonLd(");
+    /dangerouslySetInnerHTML=\{\{\s*__html: jsonLd\(/.test(source) &&
+    source.match(/dangerouslySetInnerHTML/g)?.length === 1;
   const safeHighlightedCode =
     path === "src/components/blog/CodeBlock.tsx" &&
     source.includes("hljs.highlight(code,");
-  const safeThemeBootstrap =
+  const safeLayoutBootstraps =
     path === "src/app/layout.tsx" &&
     source.includes('import { initializeTheme } from "@/lib/theme-preference";') &&
-    source.includes('<script dangerouslySetInnerHTML={{ __html: initializeTheme }} />') &&
-    source.match(/dangerouslySetInnerHTML/g)?.length === 1;
+    !source
+      .replace('<script dangerouslySetInnerHTML={{ __html: initializeTheme }} />', "")
+      .replace('<script dangerouslySetInnerHTML={{ __html: initializeProjectScroll }} />', "")
+      .includes("dangerouslySetInnerHTML");
   if (
     (source.includes("dangerouslySetInnerHTML") &&
       !safeJsonLd &&
       !safeHighlightedCode &&
-      !safeThemeBootstrap) ||
+      !safeLayoutBootstraps) ||
     /<iframe|eval\(/.test(source)
   )
     errors.push(`Unacceptable runtime markup: ${path}`);

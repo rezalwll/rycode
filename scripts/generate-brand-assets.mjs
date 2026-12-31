@@ -13,17 +13,26 @@ const source = await readFile(
   new URL("../public/brand/source-footer/rycode-chevron.png", import.meta.url),
 );
 const original = await sharp(source).resize({ width: 640 }).png().toBuffer();
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1109" height="1418" viewBox="0 0 1109 1418">
-  <defs><mask id="artwork" mask-type="alpha"><image width="1109" height="1418" href="data:image/png;base64,${original.toString("base64")}"/></mask></defs>
+const { width, height } = await sharp(original).metadata();
+const alpha = await sharp(original).extractChannel("alpha").raw().toBuffer();
+const mask = await sharp({
+  create: { width, height, channels: 3, background: "#000" },
+})
+  .joinChannel(alpha, { raw: { width, height, channels: 1 } })
+  .png()
+  .toBuffer();
+
+const emblem = (image) => `<svg xmlns="http://www.w3.org/2000/svg" width="1109" height="1418" viewBox="0 0 1109 1418">
+  <defs><mask id="artwork" mask-type="alpha"><image width="1109" height="1418" href="data:image/png;base64,${image.toString("base64")}"/></mask></defs>
   <rect width="1109" height="1418" fill="${brandBlue}" mask="url(#artwork)"/>
 </svg>
 `;
 await writeFile(
   new URL("../public/brand/rycode-mark.svg", import.meta.url),
-  svg,
+  emblem(mask),
 );
 
-const mark = await sharp(Buffer.from(svg))
+const mark = await sharp(Buffer.from(emblem(original)))
   .resize({ height: 1024 })
   .png()
   .toBuffer();

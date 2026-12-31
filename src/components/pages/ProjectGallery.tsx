@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   ArrowLeft,
   ArrowRight,
@@ -127,7 +128,14 @@ export function ProjectGallery({
                 aria-pressed={i === index}
                 onClick={() => select(i)}
               >
-                <img src={src} alt={description(i)} loading="lazy" />
+                <Image
+                  src={src}
+                  alt={description(i)}
+                  width={320}
+                  height={180}
+                  sizes="(max-width: 760px) max(86px, 23vw), (max-width: 1200px) 15vw, 190px"
+                  unoptimized={!/^\/(?!\/|media\/)/.test(src)}
+                />
               </button>
             ))}
           </section>

@@ -10,6 +10,11 @@ import { load } from "cheerio";
 import { verifySpecialtyServices } from "./verify-specialty-services.mjs";
 nextEnv.loadEnvConfig(process.cwd());
 const base = process.env.VERIFY_URL || "http://127.0.0.1:3014";
+function imageSource(src) {
+  const url = new URL(src, base);
+  return url.pathname === "/_next/image" ? url.searchParams.get("url") : src;
+}
+
 await verifySpecialtyServices(base);
 for (const [path, status, type] of [
   ["/sitemap.xml", 200, "xml"],
@@ -367,24 +372,26 @@ try {
   assert.ok(detail("main dl").text().includes(newProject.projectClient));
   assert.ok(detail("main dl").text().includes("۱۴۰۵"));
   assert.deepEqual(
-    detail('section[aria-labelledby="project-gallery-title"] img').map((_, image) => detail(image).attr("src")).get(),
+    detail('section[aria-labelledby="project-gallery-title"] img')
+      .map((_, image) => imageSource(detail(image).attr("src")))
+      .get(),
     newProject.projectGallery,
   );
 
   const homeCard = load(await (await fetch(base + "/")).text())(projectCardSelector);
   assert.equal(homeCard.length, 1);
-  assert.equal(homeCard.find("img").attr("src"), homeProject.image);
+  assert.equal(imageSource(homeCard.find("img").attr("src")), homeProject.image);
   assert.equal(homeCard.find("h3").text(), homeProject.copy.fa.title);
   assert.equal(homeCard.find("p").text(), homeProject.copy.fa.summary);
   const workCard = load(await (await fetch(base + "/work")).text())(projectCardSelector);
   assert.equal(workCard.length, 1);
-  assert.equal(workCard.find("img").attr("src"), newProject.featuredImage);
+  assert.equal(imageSource(workCard.find("img").attr("src")), newProject.featuredImage);
   assert.equal(workCard.find("h3").text(), newProject.translations[0].title);
 
   const clearHomeCard = { ...homeProject, image: "", copy: { fa: { title: "", summary: "" } } };
   assert.equal((await post("/api/admin/home-projects", clearHomeCard, adminCookie)).status, 200);
   const fallbackCard = load(await (await fetch(base + "/")).text())(projectCardSelector);
-  assert.equal(fallbackCard.find("img").attr("src"), newProject.featuredImage);
+  assert.equal(imageSource(fallbackCard.find("img").attr("src")), newProject.featuredImage);
   assert.equal(fallbackCard.find("h3").text(), newProject.translations[0].title);
   assert.equal(fallbackCard.find("p").text(), newProject.translations[0].summary);
   const projectResponse = await fetch(base + "/api/admin/projects?id=" + managedProjectId, {
@@ -444,7 +451,7 @@ try {
   assert.equal(websitePage("#build-work").attr("data-framer-name"), "Work Section");
   assert.deepEqual(managedPaths(websitePage.html()), [projectPath, "/work/" + other.slug]);
   const websiteProject = websitePage("#build-work " + projectCardSelector);
-  assert.equal(websiteProject.find("img").attr("src"), websiteCard.image);
+  assert.equal(imageSource(websiteProject.find("img").attr("src")), websiteCard.image);
   assert.equal(websiteProject.find("h3").text(), websiteCard.copy.fa.title);
   assert.equal(websiteProject.find("p").text(), websiteCard.copy.fa.summary);
   const untouchedHome = load(await (await fetch(base + "/")).text())(projectCardSelector);

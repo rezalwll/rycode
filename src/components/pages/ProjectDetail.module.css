@@ -472,6 +472,7 @@
 }
 .strip img {
   width: 100%;
+  height: auto;
   aspect-ratio: 1.78;
   display: block;
   object-fit: cover;

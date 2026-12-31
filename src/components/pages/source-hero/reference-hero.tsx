@@ -2,7 +2,7 @@
 import { BrandText } from "@/components/pages/rycode-services/brand-text";
 
 import { useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { useReferenceLocale } from "../rycode-services/reference-locale";
 
 const motionPreference = "(prefers-reduced-motion: reduce)";
@@ -16,7 +16,10 @@ export default function ReferenceHero() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (reduceMotion || matchMedia(motionPreference).matches) {
+    const connection = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection;
+    if (reduceMotion || matchMedia(motionPreference).matches || connection?.saveData) {
       video.pause();
       if (video.hasAttribute("src")) {
         video.removeAttribute("src");
@@ -26,7 +29,7 @@ export default function ReferenceHero() {
     }
     let visible = false;
     const syncPlayback = () => {
-      if (visible && !document.hidden) {
+      if (visible && !document.hidden && document.readyState === "complete") {
         if (!video.hasAttribute("src")) video.src = videoSource;
         void video.play().catch(() => {});
       } else {
@@ -38,22 +41,14 @@ export default function ReferenceHero() {
       syncPlayback();
     });
     observer.observe(video);
+    window.addEventListener("load", syncPlayback, { once: true });
     document.addEventListener("visibilitychange", syncPlayback);
     return () => {
       observer.disconnect();
+      window.removeEventListener("load", syncPlayback);
       document.removeEventListener("visibilitychange", syncPlayback);
     };
   }, [reduceMotion]);
-
-  const appear = (delay: number) => ({
-    initial: reduceMotion ? false : { opacity: 0, y: 18 },
-    animate: { opacity: 1, y: 0 },
-    transition: {
-      duration: 0.8,
-      ease: "easeOut" as const,
-      delay: reduceMotion ? 0 : delay,
-    },
-  });
 
   return (
     <BrandText>
@@ -76,8 +71,7 @@ export default function ReferenceHero() {
             />
           </div>
           <div className="hero-content">
-            <motion.h1
-              {...appear(0.1)}
+            <h1
               className="hero-title rycode-hero-title"
               aria-label={text(
                 "ایده‌ها، از دل سکوت به واقعیت می‌رسند",
@@ -95,25 +89,18 @@ export default function ReferenceHero() {
                   {text("به واقعیت می‌رسند", "become reality")}
                 </span>
               </span>
-            </motion.h1>
-            <motion.p
-              {...appear(0.22)}
-              className="hero-subtitle rycode-hero-subtitle"
-            >
+            </h1>
+            <p className="hero-subtitle rycode-hero-subtitle">
               {text(
                 "برای کسب‌وکارهایی که بزرگ فکر می‌کنند، فضای دیجیتال می‌سازیم؛ از سایت و فروشگاه تا نرم‌افزار اختصاصی با تمرکز، دقت و مهندسی",
                 "We build digital experiences for businesses that think big, from websites and stores to custom software with focus, care and engineering.",
               )}
-            </motion.p>
-            <motion.a
-              {...appear(0.34)}
-              href={href("/contact")}
-              className="hero-cta"
-            >
+            </p>
+            <a href={href("/contact")} className="hero-cta">
               <span className="hero-cta-label">
                 {text("شروع یک گفت‌وگو", "Start a conversation")}
               </span>
-            </motion.a>
+            </a>
           </div>
         </div>
       </section>
