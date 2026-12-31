@@ -26,7 +26,6 @@ const groupIcons = {
 export function SiteFooter({ locale }: { locale: Locale }) {
   const isFa = locale === "fa";
   const groups = getFooterNav(locale);
-  const year = new Date().getFullYear();
 
   return (
     <footer id="site-footer" className="rycode-footer">
@@ -121,14 +120,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
 
         <div id="site-end" className="rycode-footer-bottom">
           <div className="rycode-footer-attribution">
-            <p className="rycode-footer-copyright">
-              <bdi dir="ltr" lang="en">
-                © {year} RYCODE
-              </bdi>
-              <span>
-                {isFa ? " — تمام حقوق محفوظ است" : " — All rights reserved"}
-              </span>
-            </p>
             <p className="rycode-footer-credit">
               {isFa ? "طراحی و توسعه توسط" : "Designed and developed by"}{" "}
               <Link href="/" locale={locale}>
@@ -147,6 +138,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 )}
                 <LogoWordmark />
               </Link>
+            </p>
+            <p className="rycode-footer-copyright">
+              {isFa ? "تمام حقوق محفوظ است" : "All rights reserved"}
             </p>
           </div>
           <nav

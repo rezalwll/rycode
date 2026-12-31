@@ -724,10 +724,6 @@
 .rycode-footer-source .rycode-footer-attribution {
   align-items: baseline;
 }
-.rycode-footer-source .rycode-footer-copyright bdi {
-  color: var(--footer-blue);
-  font-weight: 700;
-}
 .rycode-footer-source .rycode-footer-credit a {
   display: inline-flex;
   align-items: baseline;
