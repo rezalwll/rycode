@@ -350,7 +350,11 @@ export async function HomeWorkSection({
               </div>
             </div>
           </Reveal>
-          <div className={stackStyles.groups} lang={projectCards[0].locale}>
+          <div
+            className={stackStyles.groups}
+            data-home-portfolio={!isWebsite || undefined}
+            lang={projectCards[0].locale}
+          >
             <HomeProjectStack managed={items.length > 0}>
               {projectCards.map((card, index) => (
                 <li

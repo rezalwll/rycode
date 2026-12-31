@@ -13,11 +13,6 @@
 .stack {
   --stack-start: calc(var(--header-scrolled-height, 60px) + 17px);
   --stack-step: 0px;
-  /* Use the last card's pinned position to keep all covers the same size. */
-  --stack-card-room: calc(
-    100svh - var(--stack-start) - (var(--stack-card-count) - 1) *
-      var(--stack-step) - 24px
-  );
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -26,6 +21,28 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.stack > li {
+  --stack-sizing-count: var(--stack-card-count);
+  --stack-card-room: calc(
+    100svh - var(--stack-start) - (var(--stack-sizing-count) - 1) *
+      var(--stack-step) - 24px
+  );
+}
+
+.groups[data-home-portfolio] .stack > li {
+  /* Use the previous three-card groups to size covers in the continuous stack. */
+  --stack-sizing-count: min(3, var(--stack-card-count));
+}
+
+.groups[data-home-portfolio] .stack > li:nth-child(n + 4) {
+  --stack-sizing-count: calc(var(--stack-card-count) - 3);
+}
+
+.groups[data-home-portfolio] :global([data-stacked-project][data-composed]) {
+  border-color: transparent;
+  background: transparent;
 }
 
 .stack > li > a:has([data-composed]) {
