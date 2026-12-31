@@ -10,22 +10,49 @@ const visualsPath = "/brand/portfolio/hero-visuals/";
 const projectVisuals: {
   slot: string;
   file: string;
+  name: { fa: string; en: string };
   position: string;
   fit?: "contain";
   background?: string;
 }[] = [
-  { slot: "framer-189uupa", file: "mist.avif", position: "center 43%" },
-  { slot: "framer-9hfwsm", file: "didman.jpg", position: "center" },
+  {
+    slot: "framer-189uupa",
+    file: "mist.avif",
+    name: { fa: "میست", en: "Mist" },
+    position: "center 43%",
+  },
+  {
+    slot: "framer-9hfwsm",
+    file: "didman.jpg",
+    name: { fa: "دیدمان", en: "Didman" },
+    position: "center",
+  },
   {
     slot: "framer-1izge4o",
     file: "veloura.avif",
+    name: { fa: "ولورا", en: "Veloura" },
     position: "center",
     fit: "contain",
     background: "#570e1e",
   },
-  { slot: "framer-nbgmph", file: "chidar.webp", position: "center" },
-  { slot: "framer-2ivbrf", file: "rokhnama.webp", position: "center" },
-  { slot: "framer-1ovzu5w", file: "agnia.webp", position: "center 40%" },
+  {
+    slot: "framer-nbgmph",
+    file: "chidar.webp",
+    name: { fa: "چیدار", en: "Chidar" },
+    position: "center",
+  },
+  {
+    slot: "framer-2ivbrf",
+    file: "rokhnama.webp",
+    name: { fa: "رخ‌نما", en: "Rokhnama" },
+    position: "center",
+  },
+  {
+    slot: "framer-1ovzu5w",
+    file: "agnia.webp",
+    name: { fa: "آگنیا", en: "Agnia" },
+    position: "center 40%",
+  },
 ];
 
 export async function WorkHeroSection() {
@@ -153,7 +180,7 @@ export async function WorkHeroSection() {
             style={referenceStyles.s753530771e}
             aria-hidden="true"
           >
-            {projectVisuals.map(({ slot, file, position, fit, background }) => (
+            {projectVisuals.map(({ slot, file, name, position, fit, background }) => (
               <div key={file} className={slot} data-work-hero-visual>
                 <div
                   data-framer-background-image-wrapper="true"
@@ -173,6 +200,9 @@ export async function WorkHeroSection() {
                       objectFit: fit ?? "cover",
                     }}
                   />
+                  <span className={styles.heroVisualCaption} dir="auto">
+                    {name[locale]}
+                  </span>
                 </div>
               </div>
             ))}

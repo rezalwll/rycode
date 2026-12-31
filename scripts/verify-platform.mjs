@@ -758,7 +758,7 @@ try {
   const projectCards = projects(`[data-project-cards] a.framer-1s211g6[href^="/work/${slug}-project-"]`);
   assert.equal(projectCards.length, 13);
   assert.equal(projectCards.find("h3").length, 13);
-  assert.equal(projectCards.find(".framer-hrddsa").length, 13);
+  assert.equal(projectCards.find("[data-work-preview]").length, 13);
   const homeProjects = load(await (await fetch(base + "/")).text());
   const homeProjectCards = homeProjects(
     `[data-home-project-stack] a[href^="/work/${slug}-project-"]`,

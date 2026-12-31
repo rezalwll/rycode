@@ -4,6 +4,7 @@ import { ProgressLink as Link } from "@/components/ProgressLink";
 import { Reveal } from "@/components/Motion";
 import { referenceStyles } from "@/styles/reference-styles";
 import { contentPath, type PublicContent } from "@/server/content";
+import styles from "./Work.module.css";
 
 const examples = [
   {
@@ -54,71 +55,10 @@ type Card = Pick<PublicContent, "title" | "summary" | "image" | "imageAlt"> & {
   path: string;
 };
 
-function Cover({
-  card,
-  decorative = false,
-}: {
-  card: Card;
-  decorative?: boolean;
-}) {
-  if (!card.image) return null;
-  return (
-    <div
-      data-framer-background-image-wrapper="true"
-      style={referenceStyles.s8a54025f8d}
-    >
-      <img
-        decoding="async"
-        loading="lazy"
-        src={card.image}
-        alt={decorative ? "" : card.imageAlt}
-        className="w-full! h-full!"
-        style={referenceStyles.s258149b79d}
-      />
-    </div>
-  );
-}
-
-function Caption({ card, hover = false }: { card: Card; hover?: boolean }) {
-  const Heading = hover ? "div" : "h3";
-  return (
-    <div className={hover ? "framer-16pyk2f" : "framer-ahnkoi"}>
-      <div
-        className={hover ? "framer-1e59ee2" : "framer-52e6s5"}
-        data-framer-component-type="RichTextContainer"
-        style={referenceStyles.see41b2de46}
-      >
-        <Heading
-          className="framer-text framer-styles-preset-1n8fd82"
-          dir="auto"
-          style={referenceStyles.s014a368608}
-        >
-          {card.title}
-        </Heading>
-      </div>
-      {card.summary && (
-        <div
-          className={hover ? "framer-p3dpy" : "framer-86or56"}
-          data-framer-component-type="RichTextContainer"
-          style={referenceStyles.s3a05f9f9c1}
-        >
-          <p
-            className="framer-text framer-styles-preset-egbnuh"
-            dir="auto"
-            style={referenceStyles.s833ee3534c}
-          >
-            {card.summary}
-          </p>
-        </div>
-      )}
-    </div>
-  );
-}
-
 function WorkCard({ card }: { card: Card }) {
   return (
     <Link
-      className="framer-1s211g6 framer-z64aky"
+      className={`framer-1s211g6 framer-z64aky ${styles.workCardLink}`}
       href={card.path}
       aria-label={card.title}
     >
@@ -126,61 +66,27 @@ function WorkCard({ card }: { card: Card }) {
         className="framer-1l4ll9g-container"
         style={referenceStyles.s5916c9ffdd}
         as="div"
-        from="translateY(200px)"
-        viewportOffset={200}
-        duration={1200}
+        from="translateY(40px)"
+        duration={620}
       >
-        <div
-          className="framer-7wCKM framer-A8dYT framer-OQzud framer-5BqlT framer-1f3fcye framer-v-1f3fcye w-full!"
-          style={referenceStyles.sbc989dc343}
-        >
-          <div
-            className="framer-1crex6q"
-            data-framer-name="Image"
-            style={referenceStyles.sbc989dc343}
-          >
-            <div className="framer-1qqezkx" style={referenceStyles.s3d15f10c59}>
-              <Cover card={card} />
-            </div>
-            <div
-              className="framer-10vim37"
-              data-framer-name="Layer"
-              style={referenceStyles.s472d7cdf86}
+        <div className={styles.workCard} data-work-card>
+          {card.image && (
+            <img
+              className={styles.workCover}
+              decoding="async"
+              loading="lazy"
+              src={card.image}
+              alt={card.imageAlt}
             />
+          )}
+          <div className={styles.workPreview} data-work-preview aria-hidden="true">
+            {card.image && (
+              <img decoding="async" loading="lazy" src={card.image} alt="" />
+            )}
           </div>
-          <div
-            className="framer-1oq7wyn"
-            data-framer-name="Title Wrapper"
-            style={referenceStyles.sb9473ab68e}
-          >
-            <Caption card={card} />
-          </div>
-          <div
-            className="framer-hrddsa"
-            data-framer-name="Hover"
-            aria-hidden="true"
-            style={referenceStyles.s888a330fb5}
-          >
-            <div className="framer-1qyebu1">
-              <div
-                className="framer-170e1mz"
-                style={referenceStyles.sbc989dc343}
-              >
-                <Cover card={card} decorative />
-              </div>
-              <div
-                className="framer-6aujbd"
-                data-framer-name="Layer"
-                style={referenceStyles.se1fb606277}
-              />
-            </div>
-            <div
-              className="framer-jkza45"
-              data-framer-name="Title Wrapper"
-              style={referenceStyles.s2d22c5c87a}
-            >
-              <Caption card={card} hover />
-            </div>
+          <div className={styles.workCaption}>
+            <h3 dir="auto">{card.title}</h3>
+            {card.summary && <p dir="auto">{card.summary}</p>}
           </div>
         </div>
       </Reveal>
