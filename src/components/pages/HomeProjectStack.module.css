@@ -1,4 +1,11 @@
 .stack {
+  --stack-start: calc(var(--header-scrolled-height, 60px) + 17px);
+  --stack-step: 0px;
+  /* Use the last card's pinned position to keep all covers the same size. */
+  --stack-card-room: calc(
+    100svh - var(--stack-start) - (var(--stack-card-count) - 1) *
+      var(--stack-step) - 24px
+  );
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -9,6 +16,12 @@
   list-style: none;
 }
 
+.stack > li > a:has([data-composed]) {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+}
+
 .stack > li > a:focus-visible {
   outline: 3px solid var(--brand-blue);
   outline-offset: 3px;
@@ -16,7 +29,6 @@
 
 @media (min-width: 768px) and (min-height: 580px) and (prefers-reduced-motion: no-preference) {
   .stack {
-    --stack-start: calc(var(--header-scrolled-height, 60px) + 17px);
     --stack-step: clamp(38px, 6.4svh, 58px);
     gap: 0;
   }

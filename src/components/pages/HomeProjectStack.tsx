@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import styles from "./HomeProjectStack.module.css";
 
 const stackMedia =
@@ -10,7 +10,7 @@ export function HomeProjectStack({
   children,
   managed,
 }: {
-  children: ReactNode;
+  children: ReactNode[];
   managed: boolean;
 }) {
   const ref = useRef<HTMLOListElement>(null);
@@ -72,6 +72,7 @@ export function HomeProjectStack({
     <ol
       ref={ref}
       className={styles.stack}
+      style={{ "--stack-card-count": children.length } as CSSProperties}
       data-home-project-stack
       data-project-cards={managed || undefined}
       role="list"

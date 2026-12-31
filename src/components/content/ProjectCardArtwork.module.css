@@ -115,7 +115,10 @@
 .artwork[data-stacked-project] {
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
-  min-block-size: clamp(285px, min(43vw, 55svh), 463px);
+  min-block-size: min(
+    clamp(285px, min(43vw, 55svh), 463px),
+    var(--stack-card-room, 100svh)
+  );
   padding: clamp(18px, 3vw, 36px);
   padding-block-start: clamp(84px, 12vw, 120px);
   border: 1px solid rgb(205 229 252 / 24%);
@@ -154,6 +157,12 @@
   position: static;
   display: block;
   block-size: auto;
+}
+
+.artwork[data-composed][data-stacked-project] > .image {
+  inline-size: auto;
+  max-inline-size: 100%;
+  max-block-size: var(--stack-card-room, none);
 }
 
 .artwork[data-composed] .caption {
