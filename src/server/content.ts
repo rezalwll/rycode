@@ -286,9 +286,11 @@ export const listPublishedContent = cache(
           { publishedAt: "desc" },
           { createdAt: "desc" },
         ],
-        ...(placement === "home" || placement === "work"
-          ? {}
-          : { take: 12, skip: (page - 1) * 12 }),
+        ...(placement === "home"
+          ? { take: 5 }
+          : placement === "work"
+            ? {}
+            : { take: 12, skip: (page - 1) * 12 }),
       }),
       database().content.count({ where }),
     ]);

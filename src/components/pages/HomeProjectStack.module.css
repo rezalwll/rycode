@@ -5,6 +5,11 @@
   width: 100%;
 }
 
+.moreProjects {
+  justify-self: center;
+  margin-block-start: clamp(8px, 2vw, 24px);
+}
+
 .stack {
   --stack-start: calc(var(--header-scrolled-height, 60px) + 17px);
   --stack-step: 0px;

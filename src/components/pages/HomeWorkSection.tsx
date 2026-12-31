@@ -378,6 +378,16 @@ export async function HomeWorkSection({
                 ))}
               </HomeProjectStack>
             ))}
+            {!isWebsite && (
+              <Link
+                className={stackStyles.moreProjects}
+                data-secondary-action
+                href={href("/work")}
+                lang={locale}
+              >
+                {t("View all projects")}
+              </Link>
+            )}
           </div>
         </div>
       </div>
