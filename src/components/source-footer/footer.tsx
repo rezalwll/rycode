@@ -2,9 +2,9 @@ import {
   BookOpen,
   ChevronRight,
   Handshake,
+  Heart,
   House,
   Layers,
-  MapPin,
 } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { BrandBanner } from "@/components/content/BrandBanner";
@@ -125,7 +125,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             </span>
           </p>
           <p className="rycode-footer-location">
-            <MapPin aria-hidden="true" />
+            <Heart aria-hidden="true" />
             {isFa ? "ساخته‌شده در ایران" : "Built in Iran"}
           </p>
         </div>

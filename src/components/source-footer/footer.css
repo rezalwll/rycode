@@ -777,7 +777,8 @@
 .rycode-footer-source .rycode-footer-location svg {
   width: 16px;
   height: 16px;
-  color: var(--footer-blue);
+  color: #e52d3f;
+  fill: currentColor;
 }
 @media (max-width: 979px) {
   .rycode-footer-source .rycode-footer-nav {
