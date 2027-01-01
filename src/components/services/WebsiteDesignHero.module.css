@@ -84,13 +84,12 @@
   grid-area: visual;
   min-inline-size: 0;
   position: relative;
-  overflow: clip;
   aspect-ratio: 1.25;
-  border-radius: clamp(14px, 1.6vw, 22px);
+  filter: drop-shadow(0 14px 12px rgb(10 31 57 / 16%));
 }
 
 .visual img {
-  object-fit: cover;
+  object-fit: contain;
 }
 
 :global(.dark) .visual img {
