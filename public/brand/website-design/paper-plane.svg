@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" fill="none">
+  <defs>
+    <linearGradient id="top" x1="74" y1="8" x2="165" y2="75" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#96dcff"/>
+      <stop offset="1" stop-color="#4686ff"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="70" y1="23" x2="142" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#789fff"/>
+      <stop offset=".6" stop-color="#4569ee"/>
+      <stop offset="1" stop-color="#3345be"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="55" y1="15" x2="163" y2="97" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#416dcd"/>
+      <stop offset="1" stop-color="#152e8b"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#4659bc" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#4659bc" stop-opacity="0"/>
+    </radialGradient>
+    <path id="star" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10"/>
+  </defs>
+  <ellipse cx="136" cy="134" rx="76" ry="9" fill="url(#shadow)"/>
+  <path d="M181 101C220 134 254 110 240 92C226 74 207 102 241 118Q264 129 292 105"
+    stroke="#7994dc" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 6"/>
+  <path d="M52 14L210 45Q214 46 210 48L149 73Z" fill="url(#top)"/>
+  <path d="M52 14L149 73L170 101L132 92Z" fill="url(#fold)"/>
+  <path d="M52 14L140 77L170 101L132 92Z" fill="#94baff"/>
+  <path d="M52 14L140 77L130 119Q129 123 126 119Z" fill="url(#wing)"/>
+  <path d="M52 14L149 73L210 46M52 14L140 77L129 119" stroke="#fff" stroke-opacity=".5"/>
+  <use href="#star" x="48" y="81" fill="#7084ed"/>
+  <use href="#star" x="220" y="19" fill="#9283ed"/>
+  <use href="#star" transform="translate(253 58) scale(.65)" fill="#349bea"/>
+  <circle cx="78" cy="103" r="3" fill="#a999ff"/>
+  <circle cx="28" cy="56" r="2" fill="#58b4f4"/>
+</svg>

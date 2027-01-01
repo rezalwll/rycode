@@ -11,10 +11,13 @@ const contactReveal = { from: "none", duration: 480 };
 
 export async function ContactHeroSection({
   supportModel,
+  websiteQuote,
 }: {
   supportModel?: string;
+  websiteQuote?: boolean;
 }) {
   const { t, locale } = await getTranslations();
+  const quoteTitle = locale === "fa" ? "استعلام قیمت طراحی سایت" : "Website design quote";
   const settings = await siteSettings();
   const phone = String(settings["contact.phone"] || "0998 - 122 - 2022");
   const dial = phone.replace(/[^+0-9]/g, "");
@@ -252,10 +255,18 @@ export async function ContactHeroSection({
                 dir="auto"
                 style={referenceStyles.s5a374ddac4}
               >
-                {t("Let's Build Something Great")}
+                {websiteQuote ? quoteTitle : t("Let's Build Something Great")}
               </h2>
             </Reveal>
-            <ContactForm id="project-inquiry" className="framer-lknqqb">
+            <ContactForm
+              id="project-inquiry"
+              className="framer-lknqqb"
+              messageContext={websiteQuote ? {
+                field: "Inquiry",
+                label: locale === "fa" ? "درخواست" : "Inquiry",
+              } : undefined}
+            >
+              {websiteQuote && <input type="hidden" name="Inquiry" value={quoteTitle} />}
               {supportModel && (
                 <input type="hidden" name="Support model" value={supportModel} />
               )}
@@ -353,7 +364,13 @@ export async function ContactHeroSection({
                     <FormField
                       required={true}
                       name="Message"
-                      placeholder={t("Write in detail...")}
+                      placeholder={
+                        websiteQuote
+                          ? locale === "fa"
+                            ? "مثلاً فروشگاه لباس دارم و می‌خوام مشتری سایز و رنگ رو انتخاب کنه و آنلاین پرداخت کنه."
+                            : "For example, I sell clothing and need size and color options and online payment."
+                          : t("Write in detail...")
+                      }
                       className="framer-form-input"
                       as="textarea"
                     ></FormField>

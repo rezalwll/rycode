@@ -421,46 +421,110 @@
   font-size: var(--public-card-copy-size);
 }
 
-.costPanel {
-  --cost-inset: clamp(16px, 3vw, 30px);
-  margin-block-start: 8px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--ui-surface, #fff);
+.costSection {
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+  gap: clamp(28px, 4vw, 60px);
 }
 
-.costHeader {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 28px;
-  padding: var(--cost-inset);
-}
-
-.costCopy {
-  flex: 1 1 380px;
-  min-inline-size: 0;
-}
-
-.costCopy .costFactors {
-  margin-block-start: 12px;
+.costSection h2 + p {
+  margin-block: 12px 22px;
 }
 
 .costFactors {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  padding: 0;
   list-style: none;
+  padding: 0;
 }
 
 .costFactors li {
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: light-dark(#efebf9, #253447);
-  color: var(--ink);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+}
+
+.costFactors li + li {
+  margin-block-start: 16px;
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 16px;
+}
+
+.costFactors svg {
+  box-sizing: content-box;
+  padding: 10px;
+  border-radius: 13px;
+  background: light-dark(#ebe9fd, #353052);
+  color: light-dark(#6350ae, #c8baff);
+}
+
+.costFactors p {
+  margin-block-start: 4px;
   font-size: var(--public-card-copy-size);
+}
+
+.costInquiry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px clamp(18px, 2.5vw, 36px);
+  border: 1px solid light-dark(#dce2f9, #414f71);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 70% 8%, light-dark(#d6edff, #214469), transparent 60%),
+    linear-gradient(145deg, light-dark(#ece5ff, #30294b), light-dark(#eef5ff, #192738));
+  text-align: center;
+}
+
+.costInquiry::before {
+  content: "";
+  width: min(100%, 300px);
+  aspect-ratio: 2 / 1;
+  background: url("/brand/website-design/paper-plane.svg") center / contain no-repeat;
+}
+
+.costInquiry p {
+  max-inline-size: 40ch;
+  color: light-dark(#394665, #dae3fa);
+  text-wrap: pretty;
+}
+
+.costInquiry a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-block-start: 10px;
+  padding: 10px 20px;
+  min-height: 48px;
+  border-radius: 12px;
+  background: #254bb2;
+  color: #fff;
+  font-size: var(--public-secondary-action-size);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.costInquiry a:is(:hover, :focus-visible) {
+  background: #173786;
+}
+
+.costInquiry a svg {
+  flex: none;
+}
+
+@media (max-width: 900px) {
+  .costSection {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .costInquiry::before {
+    width: min(100%, 220px);
+  }
+
+  .costInquiry p {
+    max-inline-size: 52ch;
+  }
 }
 
 .faqGrid {

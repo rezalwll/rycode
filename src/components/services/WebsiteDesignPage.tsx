@@ -3,10 +3,13 @@ import Link from "next/link";
 import {
   ArrowLeft,
   Blocks,
+  Building2,
+  CalendarDays,
   Gauge,
   MousePointer2,
   Search,
   Settings2,
+  ShoppingBag,
   Smartphone,
 } from "lucide-react";
 import { DisclosureIcon } from "@/components/content/DisclosureIcon";
@@ -18,6 +21,7 @@ import { websiteDesignCopy as copy } from "./website-design-copy";
 import styles from "./WebsiteDesignPage.module.css";
 
 const inquiryHref = "/contact?service=build";
+const costIcons = [Building2, ShoppingBag, CalendarDays];
 const formatNumber = new Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2 });
 const qualityIcons = [
   Smartphone,
@@ -220,26 +224,38 @@ export function WebsiteDesignPage() {
           </ol>
         </DesignSection>
 
-        <DesignSection id="website-cost" title={copy.cost.title}>
-          <div className={styles.costPanel}>
-            <div className={styles.costHeader}>
-              <div className={styles.costCopy}>
-                <h3>{copy.cost.subtitle}</h3>
-                <ul
-                  className={styles.costFactors}
-                  aria-label={copy.cost.factorsLabel}
-                >
-                  {copy.cost.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
-                  ))}
-                </ul>
-              </div>
-              <Link href={inquiryHref} data-secondary-action>
-                {copy.cost.action}
-              </Link>
-            </div>
+        <section
+          id="website-cost"
+          aria-labelledby="website-cost-title"
+          className={`${styles.designSection} ${styles.costSection}`}
+        >
+          <div>
+            <h2 id="website-cost-title">{copy.cost.title}</h2>
+            <p>{copy.cost.subtitle}</p>
+            <ul className={styles.costFactors}>
+              {copy.cost.factors.map(({ title, body }, index) => {
+                const Icon = costIcons[index];
+                return (
+                  <li key={title}>
+                    <Icon size={22} aria-hidden="true" />
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{body}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-        </DesignSection>
+          <div className={styles.costInquiry}>
+            <h3>{copy.cost.inquiryTitle}</h3>
+            <p>{copy.cost.inquiryBody}</p>
+            <Link href={`${inquiryHref}&intent=quote#project-inquiry`}>
+              {copy.cost.action}
+              <ArrowLeft size={18} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
 
         <section className={styles.faq} aria-labelledby="website-faq-title">
           <h2 id="website-faq-title">{copy.faq.title}</h2>

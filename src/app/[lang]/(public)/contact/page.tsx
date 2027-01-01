@@ -13,10 +13,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ service?: string | string[]; model?: string | string[] }>;
+  searchParams: Promise<{
+    service?: string | string[];
+    model?: string | string[];
+    intent?: string | string[];
+  }>;
 }) {
   const { t } = await getTranslations();
-  const { service, model } = await searchParams;
+  const { service, model, intent } = await searchParams;
   const supportModel = service === supportServiceId
     ? supportModels.find(({ id }) => id === model)?.title
     : undefined;
@@ -28,7 +32,10 @@ export default async function Page({
     >
       <h1 className="sr-only">{t("Contact")}</h1>
       <ContactBlock0 />
-      <ContactHeroSection supportModel={supportModel} />
+      <ContactHeroSection
+        supportModel={supportModel}
+        websiteQuote={service === "build" && intent === "quote"}
+      />
     </main>
   );
 }
