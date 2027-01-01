@@ -1,3 +1,5 @@
+import { DisclosureIcon } from "@/components/content/DisclosureIcon";
+import { ServiceHeroCopy } from "./ServiceHeading";
 import Image from "next/image";
 import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
@@ -91,26 +93,16 @@ export async function ProjectRescuePage() {
         <div className={styles.introContainer}>
           <header className={styles.hero}>
             <div className={styles.heroIntro}>
-              <Link
-                className={styles.back}
-                data-secondary-action="back"
-                href="/services"
+              <ServiceHeroCopy
+                title={<>{copy.hero.titleStart} <span>{copy.hero.titleEnd}</span></>}
+                lead={copy.hero.lead}
+                description={copy.hero.intro}
               >
-                همه خدمات
-              </Link>
-              <h1>
-                {copy.hero.titleStart} <span>{copy.hero.titleEnd}</span>
-              </h1>
-              <div className={styles.heroDescription}>
-                <p className={styles.lead}>{copy.hero.lead}</p>
-                <p>{copy.hero.intro}</p>
-              </div>
-              <div className={styles.actions}>
                 <InquiryLink>{copy.hero.primary}</InquiryLink>
                 <a data-secondary-action href="#rescue-findings">
                   {copy.hero.secondary}
                 </a>
-              </div>
+              </ServiceHeroCopy>
             </div>
             <div className={styles.heroVisual}>
               <DeviceImage
@@ -330,10 +322,13 @@ export async function ProjectRescuePage() {
         <Section id="rescue-faq" title={copy.faq.title}>
           <div className={styles.faq} data-public-faq>
             {copy.faq.items.map(({ question, answer }) => (
-              <div key={question}>
-                <h3>{question}</h3>
+              <details key={question} name="rescue-faq">
+                <summary>
+                  {question}
+                  <DisclosureIcon />
+                </summary>
                 <p>{answer}</p>
-              </div>
+              </details>
             ))}
           </div>
         </Section>

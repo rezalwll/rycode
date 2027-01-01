@@ -30,54 +30,9 @@
 
 .copy {
   grid-area: copy;
-  align-self: end;
+  align-self: start;
   min-inline-size: 0;
   text-align: start;
-}
-
-.back {
-  --secondary-text-size: var(--public-meta-size);
-}
-
-.copy .title {
-  margin: clamp(8px, 1vw, 16px) 0 0;
-  color: var(--hero-ink);
-  font-size: var(--public-title-size);
-  font-weight: 800;
-  line-height: 1.28;
-  text-wrap: balance;
-}
-
-.titleAccent {
-  display: block;
-  margin-block-start: 0.06em;
-  color: var(--hero-blue);
-}
-
-.copy .lead {
-  margin: 14px 0 0;
-  color: var(--hero-ink);
-  font-size: var(--public-lead-size);
-  font-weight: 700;
-  line-height: 1.7;
-  text-wrap: pretty;
-}
-
-.copy .description {
-  max-inline-size: 47ch;
-  margin: 8px 0 0;
-  color: var(--hero-muted);
-  font-size: var(--public-body-size);
-  line-height: 1.85;
-  text-wrap: pretty;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px clamp(8px, 1.25vw, 18px);
-  margin-block-start: clamp(18px, 2vw, 28px);
 }
 
 .visual {

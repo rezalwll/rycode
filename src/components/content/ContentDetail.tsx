@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/PageNavigation";
 import Link from "next/link";
 import { ActionBannerArt } from "./ActionBannerArt";
 import { RichContent } from "./RichContent";
@@ -168,21 +169,15 @@ export async function ContentDetail({
           پیش‌نمایش خصوصی — این نسخه ممکن است هنوز منتشر نشده باشد
         </p>
       )}
-      <nav
-        aria-label={fa ? "مسیر صفحه" : "Breadcrumb"}
+      <Breadcrumbs
+        locale={locale}
         className={styles.breadcrumb}
-      >
-        {breadcrumbs.map((item, index) => (
-          <span key={item.path}>
-            {index > 0 && <span aria-hidden="true"> / </span>}
-            {index === breadcrumbs.length - 1 ? (
-              <span aria-current="page">{item.name}</span>
-            ) : (
-              <Link href={localizedHref(item.path, locale)}>{item.name}</Link>
-            )}
-          </span>
-        ))}
-      </nav>
+        items={breadcrumbs.slice(0, -1).map(({ name, path }) => ({
+          name,
+          path: localizedHref(path, locale),
+        }))}
+        current={content.title}
+      />
       <h1>{content.title}</h1>
       <p className={styles.summary}>{content.summary}</p>
       {content.kind === "SERVICE" && (

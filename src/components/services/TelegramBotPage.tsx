@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { ServiceBreadcrumbs } from "./ServiceHeading";
 import { ActionBannerArt } from "@/components/content/ActionBannerArt";
 import {
   ArrowUpLeft,
@@ -45,15 +45,14 @@ export function TelegramBotPage() {
     <main className={styles.page} dir="rtl">
       <TelegramBotProvider>
         <div className={styles.shell}>
-          <nav className={styles.breadcrumb} aria-label="مسیر صفحه">
-            <Link href="/services/integrations-bots">ربات‌ها و خودکارسازی</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">ساخت ربات تلگرام</span>
-          </nav>
+          <ServiceBreadcrumbs
+            parent={{ name: "ربات‌ها و خودکارسازی", path: "/services/integrations-bots" }}
+            title="ساخت ربات تلگرام"
+          />
 
           <header className={styles.hero}>
             <div className={styles.heroCopy}>
-              <h1>ساخت ربات تلگرام</h1>
+              <h1 data-service-title>ساخت ربات تلگرام</h1>
               <p className={styles.heroTitle}>
                 رباتی که یه کار واقعی <strong>از دوشت برمی‌داره</strong>
               </p>

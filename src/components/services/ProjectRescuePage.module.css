@@ -5,7 +5,6 @@
   --rescue-purple: light-dark(#674c9a, #cfb9fa);
   --rescue-line: light-dark(#dce5ee, #405064);
   --rescue-blue-tint: light-dark(#edf6fd, #253447);
-  --public-answer-size: var(--public-card-copy-size);
   width: 100%;
   background: var(--ui-surface, #fff);
   color: var(--rescue-ink);
@@ -73,6 +72,8 @@
 
 .hero {
   --ui-ink: #f3f8ff;
+  --ui-muted: #c9daeb;
+  --navigation-link: #a4d6ff;
   --ui-surface: #1a304a;
   --ui-rule: #526882;
   display: grid;
@@ -99,45 +100,6 @@
   gap: clamp(10px, 1.25vw, 17px);
   min-inline-size: 0;
   padding: clamp(18px, 3.2vw, 40px);
-}
-
-.heroIntro .back {
-  --secondary-text-size: var(--public-meta-size);
-}
-
-.heroIntro h1 {
-  font-size: var(--public-title-size);
-  font-weight: 800;
-  line-height: 1.28;
-  text-wrap: balance;
-}
-
-.heroIntro h1 span {
-  display: block;
-  color: #a4d6ff;
-}
-
-.heroDescription {
-  display: grid;
-  gap: 4px;
-  max-inline-size: 53ch;
-}
-
-.heroDescription p {
-  color: #c9daeb;
-  font-size: var(--public-body-size);
-  line-height: 1.75;
-  text-wrap: pretty;
-}
-
-.heroDescription .lead {
-  color: #f1f7ff;
-  font-weight: 700;
-}
-
-.heroIntro .actions {
-  align-items: center;
-  gap: 4px 9px;
 }
 
 .heroVisual {
@@ -638,17 +600,26 @@
 
 .faq {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  column-gap: var(--public-card-padding);
 }
-
-.faq > div {
-  display: grid;
-  align-content: start;
-  gap: 5px;
-  padding: clamp(11px, 1.5vw, 17px);
-  border: 1px solid var(--rescue-line);
-  border-radius: 12px;
+.faq details {
+  border-block-start: 1px solid var(--rescue-line);
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 12px;
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq p {
+  padding-block-end: 12px;
 }
 
 .closing {

@@ -79,21 +79,9 @@
   display: grid;
   align-content: center;
   justify-items: start;
-  gap: clamp(14px, 1.65vw, 27px);
   padding-inline-end: clamp(10px, 1.75vw, 26px);
 }
 
-.page .heroCopy h1 {
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.heroCopy > p {
-  max-inline-size: 500px;
-  text-wrap: pretty;
-}
-
-.back,
 .primary {
   display: inline-flex;
   align-items: center;
@@ -105,17 +93,6 @@
   font-size: var(--public-secondary-action-size);
   font-weight: 650;
   text-decoration: none;
-}
-
-.back {
-  color: var(--blue);
-}
-
-.page .heroLead {
-  margin-block-start: clamp(10px, 1.3vw, 20px);
-  color: var(--blue);
-  font-weight: 700;
-  line-height: 1.65;
 }
 
 .actions {
@@ -498,7 +475,7 @@
   }
   .heroCopy {
     max-inline-size: 560px;
-    padding: 0 18px 12px;
+    padding: 0 0 12px;
   }
   .jumpLinks ul {
     justify-content: start;

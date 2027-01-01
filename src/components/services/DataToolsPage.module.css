@@ -88,24 +88,6 @@
 }
 .heroCopy {
   min-width: 0;
-  padding-block: 10px 26px;
-}
-.hero h1 {
-  margin-block: clamp(13px, 1.7vw, 24px) 13px;
-  font-size: var(--public-title-size);
-  font-weight: 800;
-  line-height: 1.25;
-}
-.hero .heroLead {
-  color: var(--data-blue);
-  margin-block-end: 12px;
-  font-size: var(--public-lead-size);
-  font-weight: 730;
-}
-.heroCopy > p:last-of-type {
-  font-size: var(--public-lead-size);
-  max-inline-size: 510px;
-  text-wrap: pretty;
 }
 
 .heroArt {
@@ -120,7 +102,6 @@
   object-position: center bottom;
 }
 
-.back,
 .textLink {
   color: var(--data-blue);
   display: inline-flex;
@@ -129,49 +110,8 @@
   font-size: var(--public-secondary-action-size);
   font-weight: 700;
 }
-.back svg {
-  transform: rotate(180deg);
-}
-.back:hover,
 .textLink:hover {
   color: var(--ui-ink);
-}
-.actions {
-  display: flex;
-  align-items: stretch;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-block-start: 22px;
-}
-.actions a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px solid var(--data-line);
-  border-radius: 8px;
-  padding: 9px 14px;
-  min-height: 47px;
-  line-height: 1.55;
-  font-size: var(--public-secondary-action-size);
-  font-weight: 750;
-  text-align: center;
-  transition:
-    color 200ms ease,
-    border-color 200ms ease,
-    background-color 200ms ease;
-}
-.actions svg {
-  flex: none;
-}
-.actions .primary {
-  background: var(--brand-blue);
-  border-color: var(--data-blue);
-  color: var(--brand-on-blue);
-}
-.actions .primary:hover {
-  background: var(--brand-blue-hover);
-  border-color: var(--brand-blue);
 }
 
 .demo,
@@ -699,9 +639,6 @@
 }
 
 @media (max-width: 760px) {
-  .hero {
-    padding-block-start: 24px;
-  }
   .hero::before,
   .hero::after {
     display: none;
@@ -712,7 +649,6 @@
   }
   .heroCopy {
     max-width: 550px;
-    padding-block: 0;
   }
   .heroArt {
     isolation: isolate;
@@ -764,9 +700,6 @@
   }
   .demoTitle {
     flex-basis: 100%;
-  }
-  .actions a {
-    flex: 1 1 auto;
   }
 }
 

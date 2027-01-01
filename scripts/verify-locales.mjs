@@ -102,6 +102,16 @@ for (const locale of ["en", "fa"]) {
         : localePath(route, locale === "fa" ? "en" : "fa"),
       `${path}: switch destination`,
     );
+    if (services.some(({ id }) => route === "/services/" + id)) {
+      const hero = $("main [data-service-heading]");
+      const back = hero.find("a[data-page-back]");
+      assert.equal(back.length, 1, path + " service catalog link");
+      assert.equal(back.attr("href"), localePath("/services", locale), path);
+      assert.equal(back.text().trim(), locale === "fa" ? "همه خدمات" : "All services", path);
+      assert.equal(back.next("h1[data-service-title]").length, 1, path);
+      assert.equal(hero.find("[data-service-actions] [data-fill-button]").length, 1, path);
+      assert.equal($("main [data-breadcrumbs]").length, 0, path + " no self breadcrumb");
+    }
     if (route === "/services/software/windows-software") {
       const main = $("main[data-windows-software-page]");
       assert.equal(main.attr("dir"), locale === "fa" ? "rtl" : "ltr");

@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { ChevronRight } from "lucide-react";
-import { ProgressLink } from "@/components/ProgressLink";
+import { PageBackLink } from "@/components/PageNavigation";
 import { localizedHref, type Locale } from "@/lib/i18n";
 import type { PublicContent } from "@/server/content";
 import styles from "./ProjectDetail.module.css";
@@ -55,13 +54,10 @@ export function ProjectHero({
               {fa ? "پیش‌نمایش خصوصی پروژه" : "Private project preview"}
             </p>
           )}
-          <ProgressLink
-            href={localizedHref("/work", locale)}
-            className={styles.back}
-          >
-            <ChevronRight size={16} aria-hidden="true" />
-            {fa ? "پروژه‌های رایکد" : "RYCODE projects"}
-          </ProgressLink>
+          <PageBackLink
+            path={localizedHref("/work", locale)}
+            name={fa ? "همه پروژه‌ها" : "All projects"}
+          />
           <div className={styles.heroIntro}>
             <h1 id="project-title" dir="auto">
               {title}

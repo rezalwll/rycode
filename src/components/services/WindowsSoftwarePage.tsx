@@ -1,3 +1,4 @@
+import { ServiceBreadcrumbs } from "./ServiceHeading";
 import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import { ActionBannerArt } from "@/components/content/ActionBannerArt";
@@ -308,16 +309,14 @@ export async function WindowsSoftwarePage() {
     >
       <div className={styles.container}>
         <header className={styles.hero}>
-          <div className={styles.breadcrumb}>
-            <Link href={href("/services/software")}>
-              {text("نرم‌افزار اختصاصی", "Custom software")}
-            </Link>
-            <span>/</span>
-            <span>{text("نرم‌افزار ویندوز", "Windows software")}</span>
-          </div>
+          <ServiceBreadcrumbs
+            locale={locale}
+            parent={{ name: text("نرم‌افزار اختصاصی", "Custom software"), path: "/services/software" }}
+            title={text("نرم‌افزار ویندوز", "Windows software")}
+          />
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
-              <h1>
+              <h1 data-service-title>
                 {text("نرم‌افزار ویندوز،", "Windows software")}{" "}
                 <span>
                   {text("متناسب با کار شما", "built around your work")}

@@ -1,3 +1,4 @@
+import { ServiceHeroCopy } from "./ServiceHeading";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -103,19 +104,15 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
         <div className={styles.heroShell}>
           <div className={styles.heroLayout}>
             <div className={styles.heroCopy}>
-              <h1 className={styles.heroTitle}>
-                تحویل پروژه،<span> آخر ماجرا نیست</span>
-              </h1>
-              <p className={styles.intro}>
-                از نگهداری و رفع خطا تا اضافه کردن امکانات تازه، برای ادامه مسیر
-                سایت یا نرم‌افزارت هم می‌تونیم برنامه داشته باشیم
-              </p>
-              <div className={styles.actions}>
+              <ServiceHeroCopy
+                title={<>تحویل پروژه، <span>آخر ماجرا نیست</span></>}
+                description="از نگهداری و رفع خطا تا اضافه کردن امکانات تازه، برای ادامه مسیر سایت یا نرم‌افزارت هم می‌تونیم برنامه داشته باشیم"
+              >
                 <Action href={inquiryHref}>{supportRequestLabel}</Action>
                 <a data-secondary-action href="#support-services">
                   ببین چه خدماتی داریم
                 </a>
-              </div>
+              </ServiceHeroCopy>
             </div>
             <div className={styles.heroVisual} aria-hidden="true">
               <Image

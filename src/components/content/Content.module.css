@@ -363,14 +363,7 @@
   cursor: pointer;
 }
 .breadcrumb {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  font-size: var(--public-secondary-action-size);
-  color: #aaa;
-}
-.breadcrumb a {
-  color: inherit;
+  margin-block-end: 12px;
 }
 .empty {
   padding: 35px;
@@ -408,13 +401,9 @@
   background: var(--ui-canvas, #f4f6f8);
   color: var(--ui-ink, #111820);
 }
-.projectPage .breadcrumb,
 .projectPage .summary,
 .projectPage .meta {
   color: var(--ui-muted, #5d6872);
-}
-.projectPage .breadcrumb a {
-  color: inherit;
 }
 .projectPage .meta {
   border-color: var(--ui-rule, #d7dfe5);
@@ -487,16 +476,6 @@
 .servicePage > * {
   position: relative;
   z-index: 1;
-}
-.servicePage .breadcrumb {
-  position: relative;
-  z-index: 1;
-  color: #81796f;
-  font-size: var(--public-meta-size);
-  letter-spacing: 0.03em;
-}
-.servicePage .breadcrumb a {
-  color: #5d574f;
 }
 .servicePage > h1 {
   position: relative;
@@ -737,13 +716,11 @@
   box-shadow: none;
 }
 .page
-  :is(.summary, .meta, .breadcrumb, .empty, .card p, .aside a, .mobileToc a),
+  :is(.summary, .meta, .empty, .card p, .aside a, .mobileToc a),
 .page.servicePage
   :is(
     .summary,
     .meta,
-    .breadcrumb,
-    .breadcrumb a,
     .specialties > p
   ) {
   color: var(--ui-muted, #666);

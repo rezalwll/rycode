@@ -28,24 +28,24 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding-block: 22px;
+  padding-block: 10px;
   border-block-end: 1px solid var(--line);
   font-size: var(--public-meta-size);
 }
-.heroNav nav {
+.heroNav :global(.service-breadcrumbs) {
+  padding-block: 0;
+  border: 0;
+}
+.sectionLinks {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 18px;
 }
-.heroNav a,
-.parentLink {
-  color: var(--blue);
+.sectionLinks a {
+  color: var(--muted);
   text-decoration: none;
 }
-.heroNav nav a {
-  color: var(--muted);
-}
-.heroNav a:hover {
+.sectionLinks a:hover {
   color: var(--brand-blue);
 }
 .hero {
@@ -58,16 +58,6 @@
 .heroCopy {
   display: grid;
   gap: 15px;
-}
-.hero h1 {
-  font-size: var(--public-title-size);
-  letter-spacing: normal;
-  text-wrap: initial;
-  line-height: 1.25;
-}
-.hero h1 span {
-  display: block;
-  color: var(--brand-blue);
 }
 .heroDescription {
   max-width: 52ch;
@@ -532,6 +522,7 @@
     grid-template-columns: repeat(2, 1fr);
   }
   .heroNav {
+    gap: 8px;
     align-items: flex-start;
     flex-direction: column;
   }

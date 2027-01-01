@@ -87,46 +87,6 @@
   min-width: 0;
 }
 
-.page .heroCopy h1 {
-  margin-block-start: clamp(9px, 1.25vw, 18px);
-  font-size: var(--public-title-size);
-  font-weight: 800;
-  line-height: 1.28;
-}
-
-.heroCopy h1 span {
-  color: var(--hero-accent);
-}
-
-.heroDescription {
-  display: grid;
-  gap: 7px;
-  max-inline-size: 47ch;
-  margin-block-start: 12px;
-  text-wrap: pretty;
-}
-.page .lead {
-  color: var(--ink);
-  font-size: var(--public-lead-size);
-  font-weight: 700;
-  line-height: 1.65;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-.heroCopy .actions {
-  align-items: center;
-  gap: 5px 12px;
-  margin-block-start: clamp(12px, 1.6vw, 20px);
-}
-
-.back {
-  --secondary-text-size: var(--public-meta-size);
-}
-
 .primary,
 .inlineLink {
   display: inline-flex;

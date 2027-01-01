@@ -39,9 +39,7 @@
     center / contain no-repeat;
   pointer-events: none;
 }
-#main.rycode-public
-  a[data-secondary-action]:dir(rtl):not([data-secondary-action="back"])::after,
-#main.rycode-public a[data-secondary-action="back"]:dir(ltr)::after {
+#main.rycode-public a[data-secondary-action]:dir(rtl)::after {
   scale: -1 1;
 }
 #main.rycode-public a[data-secondary-action]:is(:hover, :focus-visible) {

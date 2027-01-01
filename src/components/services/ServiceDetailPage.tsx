@@ -1,3 +1,4 @@
+import { ServiceBreadcrumbs, ServiceHeroCopy } from "./ServiceHeading";
 import Link from "next/link";
 import { ActionBannerArt } from "@/components/content/ActionBannerArt";
 import Image from "next/image";
@@ -239,6 +240,7 @@ export async function ServiceDetailPage({
   const isContinueService = content.slug === "continue";
   const isGrowthService = content.slug === "grow";
   const hierarchy = await serviceHierarchy(content, locale);
+  const parent = content.serviceId === content.slug ? null : hierarchy.parent;
   const inquiryHref = localizedHref(
     "/contact?service=" + encodeURIComponent(content.slug),
     locale,
@@ -254,13 +256,13 @@ export async function ServiceDetailPage({
     <main
       className={`${styles.page} serviceDetailPage${isWebsiteService ? ` buildPage ${styles.buildPage}` : isSoftwareService ? ` softwarePage softwareLight currentPage ${styles.softwarePage} ${styles.softwareLight} ${styles.currentPage}` : isRescueService ? ` rescuePage ${styles.rescuePage}` : isConnectService ? ` connectPage brutalistPage ${styles.connectPage} ${styles.brutalistPage}` : isDataService ? ` dataPage fintlyPage ${styles.dataPage} ${styles.fintlyPage}` : isContinueService ? ` continuePage ledgerPage ${styles.continuePage} ${styles.ledgerPage}` : isGrowthService ? ` growthPage seoPage ${styles.growthPage} ${styles.seoPage}` : ""}`}
     >
-      {!isWebsiteService && <nav className={styles.breadcrumb} aria-label={fa ? "مسیر صفحه" : "Breadcrumb"}>
-        <Link href={localizedHref("/", locale)}>{fa ? "خانه" : "Home"}</Link>
-        <span>/</span>
-        <Link href={localizedHref("/services", locale)}>{fa ? "خدمات" : "Services"}</Link>
-        <span>/</span>
-        <span>{content.title}</span>
-      </nav>}
+      {parent && (
+        <ServiceBreadcrumbs
+          locale={locale}
+          parent={{ name: parent.title, path: contentPath(parent) }}
+          title={content.title}
+        />
+      )}
 
       {isWebsiteService ? (
         <div className={styles.buildFullWidth}>
@@ -272,10 +274,13 @@ export async function ServiceDetailPage({
         </div>
       ) : <section className={styles.hero}>
         <div className={styles.heroCopy}>
-          <h1>{content.title}</h1>
-          {(isSoftwareService || isRescueService || isConnectService || isDataService || isContinueService || isGrowthService) && (
-            <p className={styles.heroClaim}>
-              {isGrowthService
+          <ServiceHeroCopy
+            locale={locale}
+            showBackLink={!parent}
+            title={content.title}
+            description={content.summary}
+            lead={
+              isGrowthService
                 ? fa
                   ? "رشد واقعی از دیده‌شدن درست شروع می‌شود"
                   : "Real growth starts with being found for the right thing"
@@ -295,13 +300,13 @@ export async function ServiceDetailPage({
                 ? fa
                   ? "پروژه‌ات خراب نیست؛ نیاز به تشخیص درست دارد"
                   : "Your project needs a diagnosis, not a guess"
-                : fa
-                  ? "نرم‌افزاری که با روش کار شما شکل می‌گیرد"
-                  : "Software shaped around the way you work"}
-            </p>
-          )}
-          <p className={styles.summary}>{content.summary}</p>
-          <div className={styles.heroActions}>
+                : isSoftwareService
+                  ? fa
+                    ? "نرم‌افزاری که با روش کار شما شکل می‌گیرد"
+                    : "Software shaped around the way you work"
+                  : undefined
+            }
+          >
             <Link data-fill-button="primary" className={styles.primary} href={inquiryHref}>
               {fa ? "شروع پروژه" : "Start a project"}
               <span aria-hidden="true">{fa ? "↖" : "↗"}</span>
@@ -311,7 +316,7 @@ export async function ServiceDetailPage({
                 {isGrowthService ? (fa ? "دیدن مسیر رشد" : "See the growth path") : isContinueService ? (fa ? "دیدن مسیر پشتیبانی" : "See the support path") : isDataService ? (fa ? "دیدن داشبورد" : "See the dashboard") : isConnectService ? (fa ? "دیدن مسیر خودکارسازی" : "See the workflow") : isRescueService ? (fa ? "دیدن یافته‌های اسکن" : "See the findings") : (fa ? "دیدن معماری راه‌حل" : "See the system map")}
               </a>
             )}
-          </div>
+          </ServiceHeroCopy>
           <div className={styles.heroMeta}>
             <span>{fa ? "طراحی با فکر، اجرای دقیق" : "Considered design, precise delivery"}</span>
             <span>{content.tags.join(" · ")}</span>

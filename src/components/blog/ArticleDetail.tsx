@@ -1,6 +1,7 @@
+import { Breadcrumbs } from "@/components/PageNavigation";
 import { JournalImage } from "@/components/DeviceImage";
 import Link from "next/link";
-import { Clock3, CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { Clock3, CalendarDays } from "lucide-react";
 import type { PublicContent } from "@/server/content";
 import { relatedBlogArticles } from "@/server/blog";
 import { localizedHref, type Locale } from "@/lib/i18n";
@@ -86,26 +87,12 @@ export async function ArticleDetail({
         </p>
       )}
       <header className={styles.articleHeader}>
-        <nav
+        <Breadcrumbs
+          locale={locale}
           className={styles.breadcrumb}
-          aria-label={fa ? "مسیر صفحه" : "Breadcrumb"}
-        >
-          {breadcrumbs.map((b, i) => (
-            <span key={b.path}>
-              {i > 0 &&
-                (fa ? (
-                  <ChevronLeft size={12} aria-hidden />
-                ) : (
-                  <ChevronRight size={12} aria-hidden />
-                ))}
-              {i < 2 ? (
-                <Link href={b.path}>{b.name}</Link>
-              ) : (
-                <span aria-current="page">{b.name}</span>
-              )}
-            </span>
-          ))}
-        </nav>
+          items={breadcrumbs.slice(0, -1)}
+          current={content.title}
+        />
         <Link
           className={styles.articleCategory}
           href={href(service ? "/services/" + service.id : "/blog")}

@@ -1,3 +1,4 @@
+import { ServiceHeroCopy } from "./ServiceHeading";
 import {
   ArrowLeft,
   BellRing,
@@ -66,21 +67,17 @@ export function AutomationServicePage() {
       <header className={styles.hero}>
         <div className={styles.heroGrid}>
           <div className={styles.heroCopy}>
-            <h1>
-              ربات‌ها و <span>خودکارسازی کارها</span>
-            </h1>
-            <p>
-              ثبت سفارش، ارسال پیامک و جابه‌جایی اطلاعات بین فروشگاه، حسابداری و
-              فایل‌ها رو بسپار به سیستمی که خودش انجامشون می‌ده
-            </p>
-            <div className={styles.actions}>
+            <ServiceHeroCopy
+              title={<>ربات‌ها و <span>خودکارسازی کارها</span></>}
+              description="ثبت سفارش، ارسال پیامک و جابه‌جایی اطلاعات بین فروشگاه، حسابداری و فایل‌ها رو بسپار به سیستمی که خودش انجامشون می‌ده"
+            >
               <a href="#automation-inquiry" data-fill-button>
                 درخواست بررسی پروژه
               </a>
               <a href="#automation-services" data-secondary-action>
                 امکانات رو ببین
               </a>
-            </div>
+            </ServiceHeroCopy>
           </div>
 
           <figure className={styles.preview}>

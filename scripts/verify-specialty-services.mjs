@@ -51,12 +51,13 @@ export async function verifySpecialtyServices(base) {
     descriptions.add(description);
 
     const parentPath = localizedHref("/services/" + service.parent, "fa");
-    assert.ok(
-      $("main a")
-        .toArray()
-        .some((node) => $(node).attr("href") === parentPath),
-      path + " links to its parent",
+    const trail = $("main nav[data-breadcrumbs]");
+    assert.deepEqual(
+      trail.find("a").map((_, node) => $(node).attr("href")).get(),
+      ["/services", parentPath],
+      path + " links to the catalog and its parent",
     );
+    assert.equal(trail.find('[aria-current="page"]').length, 1, path);
     assert.ok(
       $("main form").length || $("main a[href^='/contact?service=']").length,
       path + " offers an inquiry",

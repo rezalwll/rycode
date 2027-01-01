@@ -1,6 +1,5 @@
 export const websiteDesignHeroCopy = {
   fa: {
-    back: "همه خدمات",
     titleStart: "طراحی سایت و",
     titleEnd: "فروشگاه اینترنتی",
     subtitle: "یه سایت که فقط قشنگ نباشه؛ واقعاً به کارت بیاد",
@@ -11,7 +10,6 @@ export const websiteDesignHeroCopy = {
     secondary: "ببین چه سایت‌هایی می‌سازیم",
   },
   en: {
-    back: "All services",
     titleStart: "Website design &",
     titleEnd: "online stores",
     subtitle: "A website that does more than look good",
@@ -354,6 +352,6 @@ export const websiteDesignCopy = {
     description:
       "بگو چه کاری داری و دوست داری به چه نتیجه‌ای برسی باهم بررسی می‌کنیم چه چیزی واقعاً لازمه و بهترین راه برای ساختنش چیه",
     primary: "بیا درباره پروژه‌م حرف بزنیم",
-    secondary: "همه خدمات رای‌کد",
+    secondary: "همه خدمات",
   },
 };

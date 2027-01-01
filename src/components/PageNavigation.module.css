@@ -1,0 +1,82 @@
+:global(.rycode-public) a.back,
+:global(.rycode-public) .trail li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--navigation-link, var(--public-link-color));
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+a.back {
+  min-block-size: 40px;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  font-size: 0.875rem;
+  vertical-align: middle;
+}
+
+.back svg,
+.trail svg {
+  flex: none;
+}
+
+.back:dir(rtl) svg,
+.trail:dir(rtl) svg {
+  transform: scaleX(-1);
+}
+
+:global(.rycode-public) a.back:is(:hover, :focus-visible),
+:global(.rycode-public) .trail li a:is(:hover, :focus-visible) {
+  color: var(--ui-ink);
+  text-decoration: underline;
+}
+
+nav .trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: inherit;
+  gap: 2px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--public-meta-size);
+  line-height: 1.65;
+  color: var(--ui-muted);
+}
+
+.trail li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.trail li a {
+  min-block-size: 32px;
+}
+
+.trail li:last-child {
+  flex: 0 1 auto;
+  max-inline-size: min(45ch, 100%);
+}
+
+.trail li:not(:last-child) {
+  flex-shrink: 0;
+}
+
+.trail [aria-current] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (pointer: coarse) {
+  a.back {
+    min-block-size: 44px;
+  }
+}

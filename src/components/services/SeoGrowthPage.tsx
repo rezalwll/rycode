@@ -1,9 +1,9 @@
+import { ServiceHeroCopy } from "./ServiceHeading";
 import Image from "next/image";
 import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import { BrandBanner } from "@/components/content/BrandBanner";
 import {
-  ArrowLeft,
   ArrowUpLeft,
   CalendarDays,
   ChartNoAxesColumnIncreasing,
@@ -43,26 +43,16 @@ export function SeoGrowthPage() {
       <div className={styles.intro}>
         <header className={styles.hero} id="growth-overview">
           <div className={styles.heroCopy}>
-            <Link href="/services" className={styles.back}>
-              <ArrowLeft size={16} aria-hidden="true" />
-              همه خدمات
-            </Link>
-            <div>
-              <h1>سئو و رشد سایت</h1>
-              <p className={styles.heroLead}>
-                سایتت رو ساختی حالا وقتشه دیده بشه
-              </p>
-            </div>
-            <p>
-              سایتت رو بررسی می‌کنیم، موانع رشد رو پیدا می‌کنیم و کمک می‌کنیم
-              مخاطب درست از جست‌وجو به صفحه درست برسه
-            </p>
-            <div className={styles.actions}>
+            <ServiceHeroCopy
+              title={<>سئو و <span>رشد سایت</span></>}
+              lead="سایتت رو ساختی حالا وقتشه دیده بشه"
+              description="سایتت رو بررسی می‌کنیم، موانع رشد رو پیدا می‌کنیم و کمک می‌کنیم مخاطب درست از جست‌وجو به صفحه درست برسه"
+            >
               <InquiryLink>درخواست بررسی سئو</InquiryLink>
               <a data-secondary-action href="#growth-services">
                 دیدن خدمات سئو
               </a>
-            </div>
+            </ServiceHeroCopy>
           </div>
           <div className={styles.heroImage}>
             <DeviceImage

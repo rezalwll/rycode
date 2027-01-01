@@ -8,6 +8,13 @@ async function page(path) {
   const response = await fetch(base + path);
   assert.equal(response.status, 200, path);
   const $ = load(await response.text());
+  // Cheerio doesn't execute React's streaming scripts. An article's image or
+  // heading may arrive in a later segment than the card that contains it.
+  $('template[id^="P:"]').each((_, placeholder) => {
+    const id = $(placeholder).attr("id").slice(2);
+    const segment = $(`[id="S:${id}"]`);
+    if (segment.length) $(placeholder).replaceWith(segment.contents());
+  });
   assert.equal($("h1").length, 1, path + " heading");
   checks++;
   return $;

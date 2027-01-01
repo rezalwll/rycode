@@ -51,21 +51,9 @@
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
-
-.breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  padding-block: 15px;
-  border-block-end: 1px solid var(--line);
-  font-size: var(--public-meta-size);
-  color: var(--muted);
-}
-.breadcrumb a,
 .callouts a {
   color: var(--blue);
 }
-.breadcrumb a:hover,
 .callouts a:hover {
   color: var(--ui-ink);
 }
@@ -75,13 +63,6 @@
   align-items: center;
   gap: clamp(16px, 3vw, 42px);
   padding-block: var(--service-hero-padding);
-}
-.intro h1 {
-  width: fit-content;
-  padding-inline-start: 10px;
-  border-inline-start: 3px solid var(--brand-blue);
-  color: var(--blue);
-  font-size: var(--public-title-size);
 }
 .intro .headline {
   margin-block: 13px 17px;

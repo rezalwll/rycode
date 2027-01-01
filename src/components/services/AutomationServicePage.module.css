@@ -64,27 +64,8 @@
   margin-inline: auto;
 }
 
-.heroCopy h1 {
-  font-weight: 800;
-}
-
-.heroCopy h1 span {
-  display: block;
-  color: var(--accent);
-}
-
-.heroCopy p {
-  max-inline-size: 29rem;
-  margin-block-start: 14px;
-  text-wrap: pretty;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px 13px;
-  margin-block-start: 21px;
+.heroCopy {
+  min-width: 0;
 }
 
 .preview {
@@ -588,10 +569,6 @@
   .questions,
   .inquiry {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .heroCopy p {
-    max-inline-size: 55ch;
   }
 }
 

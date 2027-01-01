@@ -1,3 +1,4 @@
+import { ServiceHeroCopy } from "./ServiceHeading";
 import Image from "next/image";
 import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
@@ -78,33 +79,16 @@ export function SoftwareServicePage() {
       <header className={styles.hero}>
         <div className={styles.heroGrid}>
           <div className={styles.heroCopy}>
-            <Link
-              className={styles.back}
-              href="/services"
-              data-secondary-action="back"
+            <ServiceHeroCopy
+              title={<>طراحی و توسعه <span>نرم‌افزار اختصاصی</span></>}
+              lead="بعضی کارها، نرم‌افزار خودشون رو می‌خوان"
+              description="از پنل تحت وب تا برنامه ویندوز و اندروید، نرم‌افزار رو بر اساس روش کار تیم و نیاز مشتری‌هات می‌سازیم"
             >
-              همه خدمات
-            </Link>
-            <h1>
-              طراحی و توسعه{" "}
-              <br />
-              نرم‌افزار <span>اختصاصی</span>
-            </h1>
-            <div className={styles.heroDescription}>
-              <p className={styles.lead}>
-                بعضی کارها، نرم‌افزار خودشون رو می‌خوان
-              </p>
-              <p>
-                از پنل تحت وب تا برنامه ویندوز و اندروید، نرم‌افزار رو بر اساس
-                روش کار تیم و نیاز مشتری‌هات می‌سازیم
-              </p>
-            </div>
-            <div className={styles.actions}>
               <InquiryLink label="می‌خوام نرم‌افزارم رو بسازم" />
               <a data-secondary-action href="#software-map">
                 چه نرم‌افزارهایی می‌سازیم؟
               </a>
-            </div>
+            </ServiceHeroCopy>
           </div>
           <figure className={styles.heroVisual}>
             <DeviceImage

@@ -1,9 +1,10 @@
+import { ServiceBreadcrumbs } from "./ServiceHeading";
 import { DeviceImage } from "@/components/DeviceImage";
 import { ActionBannerArt } from "@/components/content/ActionBannerArt";
 import { ServicePhoto } from "./ServicePhoto";
 import photoStyles from "./ServicePhoto.module.css";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpLeft } from "lucide-react";
+import { ArrowUpLeft } from "lucide-react";
 import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import { ContactForm, FormField, FormSubmit } from "@/components/ContactForm";
 import {
@@ -31,11 +32,11 @@ export function CorporateWebsitePage() {
     <main className={styles.page} dir="rtl">
       <div className={styles.heroShell}>
         <div className={styles.heroNav}>
-          <Link href="/services/build" className={styles.parentLink}>
-            طراحی سایت و فروشگاه اینترنتی{" "}
-            <ArrowUpLeft size={15} aria-hidden="true" />
-          </Link>
-          <nav aria-label="بخش‌های صفحه طراحی سایت شرکتی">
+          <ServiceBreadcrumbs
+            parent={{ name: "طراحی سایت و فروشگاه اینترنتی", path: "/services/build" }}
+            title="طراحی سایت شرکتی"
+          />
+          <nav className={styles.sectionLinks} aria-label="بخش‌های صفحه طراحی سایت شرکتی">
             {sections.map(([title, anchor]) => (
               <a href={`#${anchor}`} key={anchor}>
                 {title}
@@ -46,7 +47,7 @@ export function CorporateWebsitePage() {
 
         <section className={styles.hero} aria-labelledby="corporate-title">
           <div className={styles.heroCopy}>
-            <h1 id="corporate-title">
+            <h1 data-service-title id="corporate-title">
               سایتی که شرکتت رو <span>درست معرفی می‌کنه</span>
             </h1>
             <p className={styles.heroDescription}>
@@ -274,8 +275,8 @@ export function CorporateWebsitePage() {
               از کار شرکتت، مشتری‌هات و هدف سایت بگو با هم مشخص می‌کنیم چه
               صفحه‌ها و امکاناتی نقطه شروع خوبی هستن
             </p>
-            <Link href="/services" className={styles.parentLink}>
-              همه خدمات رایکد <ArrowLeft size={16} aria-hidden="true" />
+            <Link href="/services" data-secondary-action>
+              همه خدمات
             </Link>
           </div>
           <ContactForm className={styles.form}>

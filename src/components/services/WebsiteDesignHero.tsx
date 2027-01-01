@@ -1,7 +1,8 @@
+import { ServiceHeroCopy } from "./ServiceHeading";
 import Image from "next/image";
 import Link from "next/link";
 import { MonitorSmartphone, Rocket, ShieldCheck } from "lucide-react";
-import { localizedHref, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
 import { websiteDesignHeroCopy } from "./website-design-copy";
 import styles from "./WebsiteDesignHero.module.css";
 
@@ -26,27 +27,20 @@ export function WebsiteDesignHero({
     >
       <div className={styles.layout}>
         <div className={styles.copy}>
-          <Link
-            className={styles.back}
-            href={localizedHref("/services", locale)}
-            data-secondary-action="back"
+          <ServiceHeroCopy
+            locale={locale}
+            id="website-title"
+            title={<>{copy.titleStart} <span>{copy.titleEnd}</span></>}
+            lead={copy.subtitle}
+            description={copy.description}
           >
-            {copy.back}
-          </Link>
-          <h1 className={styles.title} id="website-title">
-            <span>{copy.titleStart}</span>{" "}
-            <span className={styles.titleAccent}>{copy.titleEnd}</span>
-          </h1>
-          <p className={styles.lead}>{copy.subtitle}</p>
-          <p className={styles.description}>{copy.description}</p>
-          <div className={styles.actions}>
             <Link href={inquiryHref} data-fill-button>
               {copy.primary}
             </Link>
             <a href={secondaryHref} data-secondary-action>
               {copy.secondary}
             </a>
-          </div>
+          </ServiceHeroCopy>
         </div>
         <div className={styles.visual} aria-hidden="true">
           <Image

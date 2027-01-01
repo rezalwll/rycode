@@ -1,8 +1,8 @@
+import { ServiceHeroCopy } from "./ServiceHeading";
 import Image from "next/image";
 import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ArrowUpLeft,
   ChartNoAxesColumnIncreasing,
   Check,
@@ -49,28 +49,19 @@ export function DataToolsPage() {
       <header className={styles.hero}>
         <div className={styles.heroGrid}>
           <div className={styles.heroCopy}>
-            <Link href="/services" className={styles.back}>
-              <ArrowLeft size={15} aria-hidden="true" /> همه خدمات
-            </Link>
-            <h1>
-              اکسل، داده و<br /> ابزارهای کاری
-            </h1>
-            <p className={styles.heroLead}>
-              داده وقتی ارزش دارد که بتوانی با آن تصمیم بگیری
-            </p>
-            <p>
-              فایل‌هات رو مرتب می‌کنیم، گزارش‌های وقت‌گیر رو ساده‌تر می‌کنیم و
-              ابزارهایی می‌سازیم که هر روز به کارت بیان
-            </p>
-            <div className={styles.actions}>
-              <Link href={inquiryHref} data-fill-button className={styles.primary}>
+            <ServiceHeroCopy
+              title={<>اکسل، داده و <span>ابزارهای کاری</span></>}
+              lead="داده وقتی ارزش دارد که بتوانی با آن تصمیم بگیری"
+              description="فایل‌هات رو مرتب می‌کنیم، گزارش‌های وقت‌گیر رو ساده‌تر می‌کنیم و ابزارهایی می‌سازیم که هر روز به کارت بیان"
+            >
+              <Link href={inquiryHref} data-fill-button>
                 می‌خوام کار با اطلاعاتم راحت‌تر بشه{" "}
                 <ArrowUpLeft size={17} aria-hidden="true" />
               </Link>
               <a href="#data-services" data-secondary-action>
                 ببین چه ابزارهایی می‌سازیم
               </a>
-            </div>
+            </ServiceHeroCopy>
           </div>
           <div className={styles.heroArt}>
             <DeviceImage
@@ -335,7 +326,7 @@ export function DataToolsPage() {
                 درباره کارم توضیح می‌دم
               </Link>
               <Link href="/services" data-secondary-action>
-                همه خدمات رایکد
+                همه خدمات
               </Link>
             </div>
           </div>

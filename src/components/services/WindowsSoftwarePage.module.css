@@ -18,10 +18,6 @@
   color: var(--ink);
   line-height: 1.42;
 }
-.page h1 {
-  font-size: var(--public-title-size);
-  font-weight: 850;
-}
 .page h2 {
   font-size: var(--public-section-title-size);
   font-weight: 800;
@@ -46,25 +42,7 @@
 .container {
   width: var(--public-content-width);
   margin-inline: auto;
-  padding-block: 18px var(--public-section-space);
-}
-
-.breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-  border-block-end: 1px solid var(--line);
-  padding-block-end: 13px;
-  font-size: var(--public-meta-size);
-}
-.breadcrumb a {
-  color: var(--blue);
-  text-decoration: none;
-}
-.breadcrumb a:hover {
-  color: var(--ui-ink);
+  padding-block-end: var(--public-section-space);
 }
 .heroGrid {
   display: grid;
@@ -76,10 +54,6 @@
 .heroCopy {
   display: grid;
   gap: 19px;
-}
-.heroCopy h1 span {
-  display: block;
-  color: var(--blue);
 }
 .lead {
   max-width: 42ch;

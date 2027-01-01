@@ -41,7 +41,7 @@ export function WordPressRepairFlow({ children }: { children: ReactNode }) {
     <>
       <header className={styles.hero}>
         <div className={styles.intro}>
-          <h1>رفع مشکل وردپرس</h1>
+          <h1 data-service-title>رفع مشکل وردپرس</h1>
           <p className={styles.headline}>
             سایتت به مشکل خورده؟ <strong>بیا ببینیم چی شده</strong>
           </p>

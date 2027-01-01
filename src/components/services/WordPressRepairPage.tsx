@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { ServiceBreadcrumbs } from "./ServiceHeading";
 import { ArrowUpLeft, Clock3, ShieldCheck } from "lucide-react";
 import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import { ServicePhoto } from "./ServicePhoto";
@@ -17,11 +17,10 @@ export function WordPressRepairPage() {
   return (
     <main className={styles.page} dir="rtl">
       <div className={styles.shell}>
-        <nav className={styles.breadcrumb} aria-label="مسیر صفحه">
-          <Link href="/services/rescue">رفع باگ و توسعه پروژه‌ها</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">رفع مشکل وردپرس</span>
-        </nav>
+        <ServiceBreadcrumbs
+          parent={{ name: "رفع باگ و توسعه پروژه‌ها", path: "/services/rescue" }}
+          title="رفع مشکل وردپرس"
+        />
 
         <WordPressRepairFlow>
           <section
