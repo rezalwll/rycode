@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, type LucideIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import styles from "./ServiceCost.module.css";
 
 type Factor = { title: string; body: string; id?: string };
@@ -53,9 +53,8 @@ export function ServiceCost({
       <div className={styles.costInquiry}>
         <h3>{copy.inquiryTitle}</h3>
         <p>{copy.inquiryBody}</p>
-        <Link href={href}>
+        <Link data-fill-button href={href}>
           {copy.action}
-          <ArrowLeft size={18} aria-hidden="true" />
         </Link>
       </div>
     </section>

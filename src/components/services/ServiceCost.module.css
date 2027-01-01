@@ -90,28 +90,7 @@
 }
 
 .costSection .costInquiry a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
   margin-block-start: 10px;
-  padding: 10px 20px;
-  min-height: 48px;
-  border-radius: 12px;
-  background: #254bb2;
-  color: #fff;
-  font-size: var(--public-secondary-action-size);
-  font-weight: 700;
-  text-decoration: none;
-  transition: background-color 180ms ease;
-}
-
-.costSection .costInquiry a:is(:hover, :focus-visible) {
-  background: #173786;
-}
-
-.costInquiry a svg {
-  flex: none;
 }
 
 @media (max-width: 900px) {
