@@ -519,3 +519,25 @@
     animation: none;
   }
 }
+
+@supports (grid-template-rows: subgrid) {
+  .steps li,
+  .callouts article {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+  .callouts article {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .callouts article > div {
+    display: contents;
+  }
+  .callouts :is(p, a) {
+    grid-column: 2;
+  }
+  .callouts a {
+    justify-self: start;
+  }
+}

@@ -543,3 +543,27 @@
     translate: none;
   }
 }
+
+@media (width > 480px) {
+  @supports (grid-template-rows: subgrid) {
+    .featureCard,
+    .capabilities li,
+    .capability,
+    .capabilityCopy {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .capabilities li,
+    .capability {
+      grid-row: span 4;
+    }
+    .capability {
+      height: auto;
+    }
+    .capabilityPhoto {
+      width: 100%;
+    }
+  }
+}

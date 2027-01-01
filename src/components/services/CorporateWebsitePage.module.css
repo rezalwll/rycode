@@ -551,3 +551,30 @@
     animation: none;
   }
 }
+
+@supports (grid-template-rows: subgrid) {
+  .features > li,
+  .journeySteps > li {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .journeySteps > li {
+    grid-row: span 3;
+  }
+
+  .process li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .process li > div {
+    display: contents;
+  }
+  .process li p {
+    grid-column: 2;
+  }
+}

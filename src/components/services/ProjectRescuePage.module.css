@@ -692,6 +692,7 @@
 }
 
 @media (max-width: 480px) {
+  .situationGrid,
   .inquiryList > div {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -705,5 +706,29 @@
   .page a {
     transition: none;
     translate: none;
+  }
+}
+
+@supports (grid-template-rows: subgrid) {
+  .situation,
+  .service,
+  .serviceBody {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+  .situation {
+    grid-row: span 2;
+  }
+  .situationIcon {
+    align-self: center;
+  }
+  .service .cardImage {
+    grid-row: span 3;
+    align-self: center;
+    width: 100%;
+  }
+  .serviceCopy {
+    display: contents;
   }
 }

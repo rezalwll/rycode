@@ -21,8 +21,8 @@ export default function Moments({ locale }: { locale: Locale }) {
     target: sectionRef,
     offset: ["start end", "end start"],
   });
-  const firstLineX = useTransform(scrollYProgress, [0, 1], [60, -130]);
-  const secondLineX = useTransform(scrollYProgress, [0, 1], [-60, 130]);
+  const firstLineX = useTransform(scrollYProgress, [0, 1], [16, -16]);
+  const secondLineX = useTransform(scrollYProgress, [0, 1], [-16, 16]);
   return (
     <section
       ref={sectionRef}

@@ -664,7 +664,7 @@
     min-block-size: clamp(108px, 34vw, 150px);
   }
 }
-@media (max-width: 359px) {
+@media (max-width: 440px) {
   .process,
   .qualityGrid {
     grid-template-columns: minmax(0, 1fr);
@@ -676,5 +676,27 @@
   .page *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@supports (grid-template-rows: subgrid) {
+  .heroPanel,
+  .process > li,
+  .models > article {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    align-items: start;
+  }
+  .heroPanel {
+    grid-row: span 3;
+    row-gap: 0;
+  }
+  .qualityGrid > article {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+  .models > article {
+    grid-row: span 5;
   }
 }

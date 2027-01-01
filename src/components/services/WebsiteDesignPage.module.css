@@ -578,3 +578,22 @@
     transition: none;
   }
 }
+
+@supports (grid-template-rows: subgrid) {
+  .qualityGrid article,
+  .comparisonGrid article,
+  .steps li {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+  .comparisonGrid article {
+    grid-row: span 4;
+  }
+  .steps li > div {
+    display: contents;
+  }
+  .steps p {
+    margin-block-start: 0;
+  }
+}

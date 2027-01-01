@@ -563,3 +563,33 @@
     transition: none;
   }
 }
+
+@supports (grid-template-rows: subgrid) {
+  .solutionGrid article,
+  .systemOptions li,
+  .process li {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    align-items: start;
+    row-gap: 0;
+  }
+  .solutionGrid article {
+    grid-row: span 4;
+    row-gap: 9px;
+  }
+  .solutionGrid ul {
+    margin-block-start: 0;
+  }
+  .systemOptions li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .systemOptions li > div,
+  .process li > div {
+    display: contents;
+  }
+  .systemOptions p,
+  .process li p {
+    grid-column: 2;
+  }
+}

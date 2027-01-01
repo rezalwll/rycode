@@ -46,12 +46,13 @@
 
 .rycode-footer-source .moments-section {
   --moments-blue: var(--brand-blue);
-  --moments-rule: rgb(249 251 255 / 20%);
+  --moments-rule: rgb(249 251 255 / 12%);
+  --phone-width: clamp(220px, min(62vw, 35svh), 260px);
   position: relative;
   isolation: isolate;
   display: flex;
   justify-content: center;
-  padding: clamp(70px, 5.5vw, 100px) 20px;
+  padding: clamp(32px, 5svh, 54px) 20px;
   background: radial-gradient(
     ellipse at 50% 51%,
     #151b23 0%,
@@ -65,21 +66,21 @@
 .rycode-footer-source .moments-stage {
   position: relative;
   z-index: 2;
-  width: clamp(220px, 74vw, 320px);
+  width: var(--phone-width);
   aspect-ratio: 264 / 536;
   flex-shrink: 0;
 }
 .rycode-footer-source .moments-text {
   position: absolute;
   z-index: 1;
-  top: 37.5%;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   gap: 0;
-  width: min(84%, 1230px);
-  height: 32%;
+  width: min(90%, 1120px);
+  height: 36%;
   direction: ltr;
   border-block: 1px solid var(--moments-rule);
 }
@@ -97,47 +98,46 @@
   align-items: center;
   justify-content: flex-end;
   height: 50%;
-  padding-right: 53%;
+  padding-right: calc(50% + var(--phone-width) / 2 + 40px);
 }
 .rycode-footer-source .moments-text-row-reverse {
   justify-content: flex-start;
-  padding-left: 53%;
+  padding-left: calc(50% + var(--phone-width) / 2 + 40px);
   padding-right: 0;
 }
 .rycode-footer-source .moments-text-row p {
   margin: 0;
-  white-space: nowrap;
-  font-size: clamp(44px, 4.55vw, 90px);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: 0;
-  text-transform: uppercase;
+  text-wrap: balance;
+  text-align: right;
+  color: rgb(249 251 255 / 82%);
+  font-size: clamp(17px, 2.15vw, 30px);
+  font-weight: 500;
+  line-height: 1.55;
+}
+.rycode-footer-source .moments-text-row-reverse p {
+  text-align: left;
 }
 .rycode-footer-source .moments-orbit {
   position: absolute;
-  top: 53%;
+  top: 50%;
   left: 50%;
-  width: 211%;
-  height: 31%;
+  width: 195%;
+  height: 27%;
   border: 1px solid var(--moments-blue);
   border-radius: 50%;
-  box-shadow:
-    0 0 20px rgb(0 132 255 / 16%),
-    inset 0 0 16px rgb(0 132 255 / 8%);
-  transform: translate(-50%, -50%) rotate(-30deg);
+  opacity: 0.75;
+  transform: translate(-50%, -50%) rotate(-38deg);
   pointer-events: none;
 }
 .rycode-footer-source .moments-orbit::before,
 .rycode-footer-source .moments-orbit::after {
   position: absolute;
   top: 50%;
-  width: 12px;
+  width: 8px;
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--brand-blue);
-  box-shadow:
-    0 0 9px var(--brand-blue),
-    0 0 24px 5px rgb(0 138 255 / 49%);
+  box-shadow: 0 0 12px 2px rgb(0 138 255 / 55%);
   content: "";
 }
 .rycode-footer-source .moments-orbit::before {
@@ -160,7 +160,7 @@
   box-shadow:
     inset 0 0 0 2px #c1cddd,
     inset 0 0 0 4px #354358,
-    0 18px 46px rgb(0 0 0 / 44%);
+    0 12px 30px rgb(0 0 0 / 38%);
 }
 .rycode-footer-source .moments-phone-screen {
   position: absolute;
@@ -180,21 +180,21 @@
 }
 .rycode-footer-source .moments-side-silent {
   top: 16%;
-  height: 20px;
+  height: 3%;
 }
 .rycode-footer-source .moments-side-volume-one {
   top: 24%;
-  height: 38px;
+  height: 6%;
 }
 .rycode-footer-source .moments-side-volume-two {
   top: 32%;
-  height: 38px;
+  height: 6%;
 }
 .rycode-footer-source .moments-side-power {
   top: 28%;
   left: auto;
   right: -4px;
-  height: 62px;
+  height: 10%;
   background: linear-gradient(90deg, #111, #888);
 }
 .rycode-footer-source .moments-status {
@@ -302,10 +302,10 @@
 .rycode-footer-source .moments-star {
   position: absolute;
   z-index: 3;
-  top: 32px;
-  right: calc(100% + clamp(70px, 9vw, 162px));
-  width: 54px;
-  height: 66px;
+  top: 8%;
+  right: calc(100% + clamp(56px, 7vw, 110px));
+  width: 36px;
+  aspect-ratio: 54 / 65;
   color: var(--brand-blue);
   cursor: grab;
   touch-action: none;
@@ -318,8 +318,8 @@
 .rycode-footer-source .moments-eyes {
   position: absolute;
   z-index: 3;
-  bottom: 30px;
-  left: calc(100% + clamp(76px, 9vw, 164px));
+  bottom: 8%;
+  left: calc(100% + clamp(56px, 7vw, 110px));
   display: flex;
   cursor: grab;
   touch-action: none;
@@ -331,14 +331,14 @@
 .rycode-footer-source .moments-eye {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 32px;
+  height: 32px;
 }
 .rycode-footer-source .moments-eye > span {
   position: relative;
   display: block;
-  width: 43px;
-  height: 43px;
+  width: 29px;
+  height: 29px;
   border: 1.5px solid var(--moments-blue);
   border-radius: 50%;
   background: #fff;
@@ -348,11 +348,11 @@
 }
 .rycode-footer-source .moments-eye i {
   position: absolute;
-  bottom: 10px;
-  right: 16px;
+  bottom: 6px;
+  right: 10px;
   display: block;
-  width: 22px;
-  height: 22px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
   background: #0e1d2c;
 }
@@ -363,13 +363,10 @@
   }
 }
 @media (max-width: 809px) {
-  .rycode-footer-source .moments-text {
-    width: 100%;
-    opacity: 0.34;
-  }
   .rycode-footer-source .moments-orbit {
     width: min(190%, calc(100vw - 18px));
   }
+  .rycode-footer-source .moments-text,
   .rycode-footer-source .moments-star,
   .rycode-footer-source .moments-eyes {
     display: none;

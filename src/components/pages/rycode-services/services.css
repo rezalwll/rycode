@@ -519,6 +519,20 @@
   border-color: color-mix(in srgb, var(--brand-blue) 45%, var(--ui-line));
   color: var(--brand-blue);
 }
+@supports (grid-template-rows: subgrid) {
+  .rycode-services-source .features-expanded .features-ticker-group {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(5, auto);
+  }
+
+  .rycode-services-source .features-expanded .features-ticker-group .capability-card {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+}
+
 @media (max-width: 809px) {
   .rycode-services-source .features-expanded .capability-card {
     width: 100%;

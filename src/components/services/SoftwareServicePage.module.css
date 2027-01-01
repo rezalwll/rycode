@@ -161,7 +161,7 @@
 
 .heroLinks a {
   display: flex;
-  align-items: center;
+  align-items: start;
   gap: clamp(6px, 0.9vw, 11px);
   height: 100%;
   min-height: 54px;
@@ -232,6 +232,11 @@
   margin-block-start: 4px;
 }
 
+.needs,
+.section {
+  container-type: inline-size;
+}
+
 .needGrid,
 .serviceGrid,
 .timeline {
@@ -240,10 +245,12 @@
 }
 
 .needGrid {
+  --public-card-title-size: clamp(1.0625rem, 2.25cqi, 1.375rem);
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .serviceGrid {
+  --public-card-title-size: clamp(1.125rem, 2.5cqi, 1.4375rem);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -261,9 +268,19 @@
 .serviceCard {
   display: grid;
   align-content: start;
-  grid-template-columns: 30px minmax(0, 1fr);
-  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
   gap: 5px 8px;
+}
+
+.needGrid article {
+  padding: clamp(14px, 1.75cqi, 20px);
+}
+
+.needGrid svg,
+.serviceIcon,
+.serviceCard h3 {
+  align-self: center;
 }
 
 .needGrid article > p,
@@ -312,8 +329,7 @@
 }
 .serviceCard .serviceFeatures {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px 12px;
+  gap: 4px;
   margin-block-start: 4px;
   padding-block-start: 6px;
   padding-inline-start: 1em;
@@ -425,6 +441,26 @@
   grid-column: 2;
 }
 
+/* Keep the title, copy, feature list and optional action on shared rows. */
+@supports (grid-template-rows: subgrid) {
+  .decisions article {
+    display: grid;
+    row-gap: 0;
+  }
+
+  .decisions article,
+  .needGrid article,
+  .timeline li,
+  .serviceCard {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+
+  .serviceCard {
+    grid-row: span 4;
+  }
+}
+
 .faq {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -460,7 +496,6 @@
   .questions {
     grid-template-columns: minmax(0, 1fr);
   }
-  .needGrid,
   .timeline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -478,17 +513,23 @@
   }
 }
 
-@media (max-width: 490px) {
-  .needGrid,
-  .serviceGrid,
-  .timeline,
-  .decisions {
+@container (width < 50rem) {
+  .needGrid {
+    --public-card-title-size: clamp(1.0625rem, 7cqi, 1.375rem);
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 359px) {
-  .serviceCard .serviceFeatures {
+@container (width < 44rem) {
+  .serviceGrid {
+    --public-card-title-size: clamp(1.125rem, 5cqi, 1.375rem);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 490px) {
+  .timeline,
+  .decisions {
     grid-template-columns: minmax(0, 1fr);
   }
 }

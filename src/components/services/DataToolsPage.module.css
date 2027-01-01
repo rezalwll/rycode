@@ -719,3 +719,10 @@
     transition: none !important;
   }
 }
+
+@supports (grid-template-rows: subgrid) {
+  .problemGrid > article {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}
