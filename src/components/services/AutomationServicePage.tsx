@@ -1,3 +1,4 @@
+import { ServiceCost } from "./ServiceCost";
 import { ServiceHeroCopy } from "./ServiceHeading";
 import {
   ArrowLeft,
@@ -19,7 +20,11 @@ import {
 import { ContactForm, FormField, FormSubmit } from "@/components/ContactForm";
 import { automationServiceId } from "@/lib/service-routes";
 import { AutomationDemo, AutomationQuestions } from "./AutomationInteractions";
-import { automationProcess, automationServices } from "./automation-copy";
+import {
+  automationCost,
+  automationProcess,
+  automationServices,
+} from "./automation-copy";
 import styles from "./AutomationServicePage.module.css";
 
 const serviceIcons = [
@@ -234,6 +239,14 @@ export function AutomationServicePage() {
         </div>
       </section>
 
+      <ServiceCost
+        id="automation-cost"
+        className={styles.cost}
+        copy={automationCost}
+        icons={[Workflow, Link2, BellRing]}
+        href="#automation-inquiry"
+      />
+
       <section
         id="automation-questions"
         className={`${styles.section} ${styles.questions}`}
@@ -241,10 +254,6 @@ export function AutomationServicePage() {
       >
         <header className={styles.sectionHeading}>
           <h2 id="automation-questions-title">سوال‌های متداول</h2>
-          <p>
-            هزینه به مراحل، اتصال‌ها، امکانات پنل و شرایط نگهداری بستگی داره
-            هزینه سرویس‌هایی مثل پیامک یا میزبانی جدا مشخص می‌شه
-          </p>
         </header>
         <div className={styles.questionBody}>
           <AutomationQuestions />

@@ -1,39 +1,15 @@
 "use client";
 
-import { ArrowRight, BatteryFull, Signal, Wifi } from "lucide-react";
+import { ArrowUpRight, BatteryFull, Signal, Wifi } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useReducedMotionPreference } from "@/components/useReducedMotionPreference";
 import Image from "next/image";
 import { useRef } from "react";
 
+import { projectCapture } from "@/lib/project-captures";
 import type { Locale } from "@/lib/i18n";
-import { Link } from "./link";
+import Link from "next/link";
 import { referenceCopy } from "./reference-copy";
-
-const phoneShowcase = [
-  {
-    title: "Web design",
-    image: "/brand/source-footer/phone-showcase-web.webp",
-    href: "/services/build",
-  },
-  {
-    title: "Automation",
-    image: "/brand/source-footer/phone-automation.webp",
-    href: "/services/connect",
-  },
-  {
-    title: "Online stores",
-    image: "/brand/source-footer/phone-showcase-store.webp",
-    href: "/services/build#build-work",
-    faHref: "/services/build#website-types",
-  },
-  {
-    title: "Apps",
-    image: "/brand/portfolio/pooliva/mobile/01.jpg",
-    href: "/services/software",
-    faHref: "/services/software#software-android",
-  },
-];
 
 export default function Moments({ locale }: { locale: Locale }) {
   const fa = locale === "fa";
@@ -100,11 +76,7 @@ export default function Moments({ locale }: { locale: Locale }) {
           </motion.svg>
         </motion.div>
 
-        <div
-          className="moments-phone"
-          role="group"
-          aria-label={fa ? "نمای موبایل رخ‌نما و خدمات رایکد" : "Rokhnama mobile preview and RYCODE services"}
-        >
+        <Link className="moments-phone" href="/work/agnia" hrefLang="fa">
           <span className="moments-side-button moments-side-silent" />
           <span className="moments-side-button moments-side-volume-one" />
           <span className="moments-side-button moments-side-volume-two" />
@@ -126,44 +98,21 @@ export default function Moments({ locale }: { locale: Locale }) {
             <div className="moments-island">
               <span />
             </div>
-            <div className="moments-app">
-              <div className="moments-app-hero">
-                <Image
-                  src="/brand/portfolio/rokhnama/mobile/01.jpg"
-                  alt=""
-                  fill
-                  sizes="(max-width: 432px) 74vw, 320px"
-                />
-              </div>
-              <div className="moments-app-gallery">
-                {phoneShowcase.map(({ title, image, href, faHref }) => (
-                  <Link
-                    className="moments-app-tile"
-                    href={fa && faHref ? faHref : href}
-                    locale={locale}
-                    key={title}
-                  >
-                    <span className="moments-app-tile-art">
-                      <Image
-                        src={image}
-                        alt=""
-                        fill
-                        sizes="(max-width: 432px) 37vw, 145px"
-                      />
-                    </span>
-                    <span className="moments-app-tile-label">
-                      {copyText(title)}
-                      <span aria-hidden="true">
-                        <ArrowRight />
-                      </span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-              <span className="moments-home-indicator" />
+            <div className="moments-preview">
+              <Image
+                src={projectCapture("agnia", true)}
+                alt=""
+                fill
+                sizes="(max-width: 432px) 74vw, 320px"
+              />
             </div>
+            <span className="moments-home-indicator" />
           </div>
-        </div>
+          <span className="moments-project-link">
+            {fa ? "دیدن پروژه آگنیا" : "View Agnia project"}
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </span>
+        </Link>
 
         <motion.div
           className="moments-eyes"

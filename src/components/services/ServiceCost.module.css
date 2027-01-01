@@ -1,0 +1,129 @@
+.costSection {
+  --cost-rule: light-dark(#e2e1ea, #405064);
+  display: grid;
+  padding-block: var(--public-section-space);
+  padding-inline: var(--service-section-inset);
+  border-block-start: 1px solid var(--cost-rule);
+  line-height: 1.9;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+  gap: clamp(28px, 4vw, 60px);
+}
+
+.costSection :is(h2, h3, ul, p) {
+  margin: 0;
+}
+
+.costSection :is(h2, h3) {
+  line-height: 1.32;
+  text-wrap: balance;
+}
+
+.costSection h2 + p {
+  margin-block: 12px 22px;
+}
+
+.costFactors {
+  list-style: none;
+  padding: 0;
+}
+
+.costFactors li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+}
+
+.costFactors li + li {
+  margin-block-start: 16px;
+  border-block-start: 1px solid var(--cost-rule);
+  padding-block-start: 16px;
+}
+
+.costFactors svg {
+  box-sizing: content-box;
+  padding: 10px;
+  border-radius: 13px;
+  background: light-dark(#ebe9fd, #353052);
+  color: light-dark(#6350ae, #c8baff);
+}
+
+.costSection .costFactors p {
+  margin-block-start: 4px;
+  font-size: var(--public-card-copy-size);
+}
+
+.costInquiry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px clamp(18px, 2.5vw, 36px);
+  border: 1px solid light-dark(#dce2f9, #414f71);
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      ellipse at 70% 8%,
+      light-dark(#d6edff, #214469),
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      light-dark(#ece5ff, #30294b),
+      light-dark(#eef5ff, #192738)
+    );
+  text-align: center;
+}
+
+.costInquiry::before {
+  content: "";
+  width: min(100%, 300px);
+  aspect-ratio: 2 / 1;
+  background: url("/brand/website-design/paper-plane.svg") center / contain
+    no-repeat;
+}
+
+.costSection .costInquiry p {
+  max-inline-size: 40ch;
+  color: light-dark(#394665, #dae3fa);
+  text-wrap: pretty;
+}
+
+.costSection .costInquiry a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-block-start: 10px;
+  padding: 10px 20px;
+  min-height: 48px;
+  border-radius: 12px;
+  background: #254bb2;
+  color: #fff;
+  font-size: var(--public-secondary-action-size);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.costSection .costInquiry a:is(:hover, :focus-visible) {
+  background: #173786;
+}
+
+.costInquiry a svg {
+  flex: none;
+}
+
+@media (max-width: 900px) {
+  .costSection {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .costInquiry::before {
+    width: min(100%, 220px);
+  }
+
+  .costSection .costInquiry p {
+    max-inline-size: 52ch;
+  }
+}

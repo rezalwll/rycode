@@ -1,3 +1,4 @@
+import { ServiceCost } from "./ServiceCost";
 import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import {
@@ -21,7 +22,6 @@ import { websiteDesignCopy as copy } from "./website-design-copy";
 import styles from "./WebsiteDesignPage.module.css";
 
 const inquiryHref = "/contact?service=build";
-const costIcons = [Building2, ShoppingBag, CalendarDays];
 const formatNumber = new Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2 });
 const qualityIcons = [
   Smartphone,
@@ -224,38 +224,13 @@ export function WebsiteDesignPage() {
           </ol>
         </DesignSection>
 
-        <section
+        <ServiceCost
           id="website-cost"
-          aria-labelledby="website-cost-title"
-          className={`${styles.designSection} ${styles.costSection}`}
-        >
-          <div>
-            <h2 id="website-cost-title">{copy.cost.title}</h2>
-            <p>{copy.cost.subtitle}</p>
-            <ul className={styles.costFactors}>
-              {copy.cost.factors.map(({ title, body }, index) => {
-                const Icon = costIcons[index];
-                return (
-                  <li key={title}>
-                    <Icon size={22} aria-hidden="true" />
-                    <div>
-                      <h3>{title}</h3>
-                      <p>{body}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          <div className={styles.costInquiry}>
-            <h3>{copy.cost.inquiryTitle}</h3>
-            <p>{copy.cost.inquiryBody}</p>
-            <Link href={`${inquiryHref}&intent=quote#project-inquiry`}>
-              {copy.cost.action}
-              <ArrowLeft size={18} aria-hidden="true" />
-            </Link>
-          </div>
-        </section>
+          className={styles.websiteCost}
+          copy={copy.cost}
+          icons={[Building2, ShoppingBag, CalendarDays]}
+          href={`${inquiryHref}&intent=quote#project-inquiry`}
+        />
 
         <section className={styles.faq} aria-labelledby="website-faq-title">
           <h2 id="website-faq-title">{copy.faq.title}</h2>

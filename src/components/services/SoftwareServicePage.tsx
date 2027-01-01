@@ -1,3 +1,4 @@
+import { ServiceCost } from "./ServiceCost";
 import { ServiceHeroCopy } from "./ServiceHeading";
 import Image from "next/image";
 import { DeviceImage } from "@/components/DeviceImage";
@@ -19,6 +20,7 @@ import {
 } from "lucide-react";
 import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import {
+  softwareCost,
   softwareFaq,
   softwareProcess,
   softwareServices,
@@ -287,20 +289,12 @@ export function SoftwareServicePage() {
           </div>
         </section>
 
-        <section
-          className={styles.estimate}
-          aria-labelledby="software-cost-title"
-        >
-          <div>
-            <h2 id="software-cost-title">هزینه ساخت نرم‌افزار چقدره؟</h2>
-            <p>
-              نوع نرم‌افزار، تعداد امکانات و نقش‌ها، اتصال به ابزارهای دیگر،
-              انتقال داده و نیازهای امنیتی روی هزینه و زمان اثر دارن بعد از
-              مشخص‌شدن محدوده، می‌شه درباره اجرای مرحله‌ای و پرداخت توافق کرد
-            </p>
-          </div>
-          <InquiryLink label="درباره هزینه نرم‌افزارم بپرسم" />
-        </section>
+        <ServiceCost
+          id="software-cost"
+          copy={softwareCost}
+          icons={[LayoutGrid, Users, Workflow]}
+          href={`${inquiryHref}#project-inquiry`}
+        />
 
         <section className={styles.faq} aria-labelledby="software-faq-title">
           <h2 id="software-faq-title">پرسش‌های متداول</h2>

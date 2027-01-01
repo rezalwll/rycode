@@ -1,3 +1,4 @@
+import { ServiceCost } from "./ServiceCost";
 import { ServiceBreadcrumbs } from "./ServiceHeading";
 import { ActionBannerArt } from "@/components/content/ActionBannerArt";
 import {
@@ -22,6 +23,7 @@ import {
   TelegramBotProvider,
 } from "./TelegramBotDemo";
 import {
+  telegramCost,
   telegramBotFaq,
   telegramBotSteps,
   telegramBotTypes,
@@ -218,25 +220,14 @@ export function TelegramBotPage() {
                 </li>
               ))}
             </ol>
-            <div className={styles.estimate}>
-              <article>
-                <h3>هزینه به چی بستگی داره؟</h3>
-                <p>
-                  تعداد مسیرهای گفت‌وگو، پنل مدیریت، اتصال به سرویس‌های دیگه و
-                  حجم استفاده روی برآورد اثر دارن میزبانی و سرویس‌های جانبی
-                  جداگانه مشخص می‌شن
-                </p>
-              </article>
-              <article>
-                <h3>اگر اتصال از کار بیفته چی؟</h3>
-                <p>
-                  برای مسیرهای مهم، ثبت خطا، اعلان به مدیر و جلوگیری از ثبت
-                  تکراری رو در محدوده پروژه بررسی می‌کنیم دسترسی‌ها فقط به
-                  اطلاعات لازم محدود می‌شن
-                </p>
-              </article>
-            </div>
           </section>
+
+          <ServiceCost
+            id="telegram-cost"
+            copy={telegramCost}
+            icons={[Send, SlidersHorizontal, Plug]}
+            href="#telegram-inquiry"
+          />
 
           <section
             className={`${styles.section} ${styles.faq}`}

@@ -1,10 +1,12 @@
+import { ServiceCost } from "./ServiceCost";
 import { ServiceBreadcrumbs } from "./ServiceHeading";
-import { ArrowUpLeft, Clock3, ShieldCheck } from "lucide-react";
+import { ArrowUpLeft, Clock3, Search, ShieldCheck } from "lucide-react";
 import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import { ServicePhoto } from "./ServicePhoto";
 import photoStyles from "./ServicePhoto.module.css";
 import { WordPressRepairFlow } from "./WordPressIssuePicker";
 import {
+  wordpressCost,
   wordpressFaq,
   wordpressServices,
   wordpressSteps,
@@ -100,20 +102,18 @@ export function WordPressRepairPage() {
             </div>
           </section>
 
+          <ServiceCost
+            id="wp-cost"
+            copy={wordpressCost}
+            icons={[Clock3, Search, ShieldCheck]}
+            href="#wp-inquiry"
+          />
+
           <section
             className={`${styles.section} ${styles.faq}`}
             aria-labelledby="wp-faq-title"
           >
-            <div className={styles.faqIntro}>
-              <h2 id="wp-faq-title">هزینه و سوال‌های متداول</h2>
-              <p>
-                شدت خطا، امکان بازتولید، دسترسی‌ها و حجم تغییر روی هزینه اثر
-                دارن بعد از بررسی اولیه، محدوده و برآورد مشخص می‌شه
-              </p>
-              <a data-secondary-action href="#wp-inquiry">
-                درخواست برآورد
-              </a>
-            </div>
+            <h2 id="wp-faq-title">سوال‌های متداول</h2>
             <div className={styles.questions}>
               {wordpressFaq.map(([question, answer]) => (
                 <details key={question} name="wordpress-repair-faq">

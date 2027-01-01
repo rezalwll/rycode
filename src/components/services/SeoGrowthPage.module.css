@@ -124,8 +124,7 @@
   color: var(--blue);
 }
 
-.processImage,
-.estimateImage {
+.processImage {
   position: relative;
   overflow: clip;
   border-radius: 18px;
@@ -145,8 +144,7 @@
   object-fit: cover;
 }
 
-.processImage img,
-.estimateImage img {
+.processImage img {
   object-fit: cover;
 }
 
@@ -222,8 +220,7 @@
 
 .diagnosisCopy,
 .servicesIntro,
-.processCover,
-.pricingCopy {
+.processCover {
   display: grid;
   justify-items: start;
   gap: 15px;
@@ -380,85 +377,9 @@
   margin-block-start: 2px;
 }
 
-.pricing {
-  display: grid;
-  grid-template: "image copy" / minmax(0, 0.5fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(14px, 2.5vw, 32px);
-  padding: clamp(14px, 2vw, 24px);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  margin-inline: var(--service-section-inset);
-}
-
-.estimateImage {
-  grid-area: image;
-  width: min(100%, 330px);
-  aspect-ratio: 1.8;
-  border-radius: 12px;
-}
-
-.estimateImage img {
-  object-position: center 70%;
-}
-
-.pricingCopy {
-  grid-area: copy;
-  gap: 12px;
-}
-
-.pricingNotes {
-  --public-card-title-size: var(--public-lead-size);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.pricingNotes article {
-  padding-inline-start: 10px;
-  border-inline-start: 2px solid light-dark(#c9e4f8, #405064);
-}
-
-.pricingNotes article + article {
-  border-color: light-dark(#d7c8f2, #405064);
-}
-
-.pricingNotes h3 {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.pricingNotes h3 svg {
-  color: var(--purple);
-}
-
-.pricingNotes p {
-  margin-block-start: 4px;
-  font-size: var(--public-card-copy-size);
-  line-height: 1.7;
-}
-
 .faq {
   grid-template-columns: minmax(0, 1fr);
   gap: 18px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .page details[open] > .disclosureBody {
-    animation: enter 240ms ease-out both;
-  }
-}
-
-@keyframes enter {
-  from {
-    opacity: 0;
-    translate: 0 10px;
-  }
-  to {
-    opacity: 1;
-    translate: 0;
-  }
 }
 
 @media (max-width: 760px) {
@@ -480,9 +401,6 @@
   .jumpLinks ul {
     justify-content: start;
   }
-  .pricing {
-    grid-template: "copy" "image" / minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 440px) {
@@ -494,8 +412,5 @@
   }
   .serviceList .disclosureBody {
     padding-inline-start: 0;
-  }
-  .pricingNotes {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

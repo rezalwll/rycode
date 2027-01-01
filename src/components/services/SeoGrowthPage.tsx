@@ -1,3 +1,4 @@
+import { ServiceCost } from "./ServiceCost";
 import { ServiceHeroCopy } from "./ServiceHeading";
 import Image from "next/image";
 import { DeviceImage } from "@/components/DeviceImage";
@@ -15,7 +16,7 @@ import {
 } from "lucide-react";
 import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import type { ReactNode } from "react";
-import { seoGrowthCopy as copy } from "./seo-growth-copy";
+import { seoCost, seoGrowthCopy as copy } from "./seo-growth-copy";
 import styles from "./SeoGrowthPage.module.css";
 
 const inquiryHref = "/contact?service=grow";
@@ -177,43 +178,12 @@ export function SeoGrowthPage() {
           </ol>
         </section>
 
-        <section
-          className={styles.pricing}
+        <ServiceCost
           id="growth-pricing"
-          aria-labelledby="growth-pricing-title"
-        >
-          <div className={styles.pricingCopy}>
-            <h2 id="growth-pricing-title">هزینه و زمان سئو</h2>
-            <div className={styles.pricingNotes}>
-              <article>
-                <h3>هزینه به حجم کار بستگی داره</h3>
-                <p>
-                  اندازه سایت، وضعیت فنی، رقابت و حجم محتوا رو بررسی می‌کنیم تا
-                  بشه هزینه پروژه رو برآورد کرد
-                </p>
-              </article>
-              <article id="growth-timing">
-                <h3>
-                  <Clock3 size={19} aria-hidden="true" /> زمان نتیجه متغیره
-                </h3>
-                <p>
-                  بعد از بررسی سایت، برنامه اجرا و نحوه سنجش تغییرات رو مشخص
-                  می‌کنیم رتبه و زمان نتیجه تضمینی نیست
-                </p>
-              </article>
-            </div>
-            <InquiryLink>برآورد هزینه سئوی سایت</InquiryLink>
-          </div>
-          <div className={styles.estimateImage}>
-            {/* Estimating photograph from the Margin Growth Framer template. */}
-            <DeviceImage
-              src="/brand/seo-growth/project-estimate.webp"
-              alt=""
-              fill
-              sizes="(max-width: 400px) calc(100vw - 68px), 330px"
-            />
-          </div>
-        </section>
+          copy={seoCost}
+          icons={[Search, ChartNoAxesColumnIncreasing, Clock3]}
+          href={`${inquiryHref}#project-inquiry`}
+        />
 
         <section
           className={styles.faq}

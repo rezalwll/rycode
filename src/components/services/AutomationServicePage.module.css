@@ -434,6 +434,12 @@
   color: var(--accent);
 }
 
+.page .cost {
+  width: var(--public-content-width);
+  margin: var(--public-section-space) auto 0;
+  padding-block-end: 0;
+}
+
 .questions {
   display: grid;
   grid-template-columns: minmax(0, 0.48fr) minmax(0, 1fr);

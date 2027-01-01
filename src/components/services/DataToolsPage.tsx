@@ -1,3 +1,4 @@
+import { ServiceCost } from "./ServiceCost";
 import { ServiceHeroCopy } from "./ServiceHeading";
 import Image from "next/image";
 import { DeviceImage } from "@/components/DeviceImage";
@@ -16,6 +17,7 @@ import { DataReportDemo, SalesPreview, SampleTable } from "./DataReportDemo";
 import { ServicePhoto } from "./ServicePhoto";
 import photoStyles from "./ServicePhoto.module.css";
 import {
+  dataCost,
   dataFaq,
   dataProcess,
   dataServices,
@@ -250,44 +252,12 @@ export function DataToolsPage() {
           </aside>
         </section>
 
-        <section
-          className={styles.section}
+        <ServiceCost
           id="data-pricing"
-          aria-labelledby="data-pricing-title"
-        >
-          <div className={styles.heading}>
-            <h2 id="data-pricing-title">هزینه به چه چیزهایی بستگی داره؟</h2>
-            <p>
-              می‌شه از اصلاح یک فایل یا ساخت یک گزارش شروع کرد و بقیه کار رو
-              مرحله‌ای جلو برد
-            </p>
-          </div>
-          <div className={styles.problemGrid}>
-            <article>
-              <h3>وضعیت اطلاعات</h3>
-              <p>
-                حجم فایل‌ها، کیفیت داده و زمانی که برای مرتب‌سازی لازم داریم
-              </p>
-            </article>
-            <article>
-              <h3>محاسبات و گزارش‌ها</h3>
-              <p>
-                تعداد شیت‌ها، پیچیدگی فرمول‌ها، فرمت خروجی و میزان آزمایش لازم
-              </p>
-            </article>
-            <article>
-              <h3>نحوه استفاده</h3>
-              <p>
-                تعداد کاربران، نیاز به دسترسی هم‌زمان، پردازش خودکار و اتصال به
-                ابزارهای دیگه
-              </p>
-            </article>
-          </div>
-          <Link href={inquiryHref} className={styles.textLink}>
-            درباره هزینه پروژه‌ام بپرس{" "}
-            <ArrowUpLeft size={16} aria-hidden="true" />
-          </Link>
-        </section>
+          copy={dataCost}
+          icons={[FileSpreadsheet, ChartNoAxesColumnIncreasing, Layers3]}
+          href={`${inquiryHref}#project-inquiry`}
+        />
 
         <section
           className={styles.section}

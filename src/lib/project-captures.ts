@@ -17,6 +17,9 @@ const desktopCaptureSlugs = new Set([
 ]);
 
 export function projectCapture(slug: string, mobile = false) {
+  if (!mobile && slug === "rokhnama") {
+    return `${portfolio}/desktop-views/rokhnama-fa.webp`;
+  }
   return mobile
     ? `${portfolio}/${slug}/mobile/01.jpg`
     : `${portfolio}/desktop-views/${slug}.webp`;

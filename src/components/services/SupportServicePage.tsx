@@ -1,3 +1,4 @@
+import { ServiceCost } from "./ServiceCost";
 import { ServiceHeroCopy } from "./ServiceHeading";
 import type { ReactNode } from "react";
 import Image from "next/image";
@@ -13,6 +14,7 @@ import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import { supportServiceId } from "@/lib/service-routes";
 import { SupportGallery, SupportScenarios } from "./SupportShowcases";
 import {
+  supportCost,
   supportFaq,
   supportModels,
   supportProcess,
@@ -291,7 +293,6 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
         <Section
           id="support-models"
           title="سه مدل همکاری برای سه نوع نیاز"
-          intro="هزینه به وضعیت پروژه، تعداد درخواست‌ها، سطح پوشش و شرایط پاسخ‌گویی بستگی داره بعد از بررسی، محدوده و هزینه رو مشخص می‌کنیم"
         >
           <div className={styles.models}>
             {supportModels.map(
@@ -321,6 +322,13 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
             )}
           </div>
         </Section>
+
+        <ServiceCost
+          id="support-cost"
+          copy={supportCost}
+          icons={[Wrench, Layers2, CircleAlert]}
+          href={inquiryHref}
+        />
 
         <Section id="support-faq" title="پرسش‌های متداول">
           <div className={styles.faq}>
