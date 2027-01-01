@@ -399,7 +399,7 @@ export async function ServiceDetailPage({
             <div><strong>{fa ? "روی هر صفحه‌نمایش" : "On every screen"}</strong><span>{fa ? "موبایل، تبلت و دسکتاپ" : "Mobile, tablet and desktop"}</span></div>
           </section>
 
-          <div className={styles.buildFullWidth}>
+          <div className={styles.buildWork}>
             <HomeWorkSection placement="website" />
           </div>
 

@@ -34,19 +34,14 @@ type PortfolioProject = {
 };
 
 export function PortfolioProjectsWorkspace({
-  section,
   choices,
   project,
   isAdmin,
 }: {
-  section: "home-projects" | "website-projects";
   choices: ProjectChoice[];
   project: PortfolioProject | null;
   isAdmin: boolean;
 }) {
-  const isWebsite = section === "website-projects";
-  const field = isWebsite ? "WebsiteCard" : "HomeCard";
-  const pageName = isWebsite ? "صفحه طراحی سایت" : "صفحه اصلی";
   const [image, setImage] = useState(project?.cardImage ?? "");
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -57,14 +52,10 @@ export function PortfolioProjectsWorkspace({
   return (
     <>
       <header className={styles.pageHeading}>
-        <h1>
-          {isWebsite ? "بخش پروژه‌های صفحه طراحی سایت" : "پروژه‌های صفحه اصلی"}
-        </h1>
+        <h1>پروژه‌های صفحه اصلی و طراحی سایت</h1>
         <p className={styles.muted}>
-          {isWebsite
-            ? "در هر زبان، حداکثر سه پروژه منتخب و منتشرشده با ترجمه تأییدشده نمایش داده می‌شود"
-            : "در صفحه اصلی حداکثر پنج پروژه منتشرشده نمایش داده می‌شود و پروژه‌های منتخب اول می‌آیند"}{" "}
-          عدد کمتر، اولویت بالاتری دارد
+          هر دو صفحه حداکثر پنج پروژه منتشرشده را با ترتیب یکسان نمایش می‌دهند.
+          پروژه‌های منتخب اول می‌آیند و عدد کمتر، اولویت بالاتری دارد.
         </p>
         <Link className={styles.button} href="/admin/projects">
           مدیریت صفحه پروژه‌ها
@@ -72,7 +63,7 @@ export function PortfolioProjectsWorkspace({
       </header>
       {choices.length ? (
         <form
-          action={"/admin/" + section}
+          action="/admin/home-projects"
           className={styles.panel}
           method="get"
         >
@@ -111,7 +102,7 @@ export function PortfolioProjectsWorkspace({
             setStatus("");
             const featured = form.get("featured") === "on";
             try {
-              await savePortfolioSettings(section, {
+              await savePortfolioSettings("home-projects", {
                 id: project.id,
                 featured,
                 image: image.trim(),
@@ -120,8 +111,8 @@ export function PortfolioProjectsWorkspace({
                   project.translations.map(({ locale }) => [
                     locale,
                     {
-                      title: form.get(locale + field + "Title"),
-                      summary: form.get(locale + field + "Summary"),
+                      title: form.get(locale + "HomeCardTitle"),
+                      summary: form.get(locale + "HomeCardSummary"),
                     },
                   ]),
                 ),
@@ -130,7 +121,7 @@ export function PortfolioProjectsWorkspace({
                 ...previous,
                 [project.id]: featured,
               }));
-              setStatus(`کارت ${pageName} ذخیره شد`);
+              setStatus("کارت برای هر دو صفحه ذخیره شد");
             } catch (error) {
               setStatus((error as Error).message);
             } finally {
@@ -138,7 +129,7 @@ export function PortfolioProjectsWorkspace({
             }
           }}
         >
-          <h2>تنظیم کارت {pageName}</h2>
+          <h2>تنظیم کارت مشترک</h2>
           <Link
             className={styles.button}
             href={"/admin/projects?project=" + project.id}
@@ -171,7 +162,7 @@ export function PortfolioProjectsWorkspace({
                   type="checkbox"
                   defaultChecked={project.featured}
                 />
-                {isWebsite ? "نمایش در صفحه طراحی سایت" : "اولویت در صفحه اصلی"}
+                اولویت در هر دو صفحه
               </label>
               <label>
                 اولویت نمایش
@@ -223,7 +214,6 @@ export function PortfolioProjectsWorkspace({
                     locale={translation.locale}
                     title={translation.cardTitle}
                     summary={translation.cardSummary}
-                    website={isWebsite}
                     image={image.trim() || project.featuredImage || ""}
                     fallbackTitle={translation.title}
                     fallbackSummary={translation.summary}
@@ -235,7 +225,7 @@ export function PortfolioProjectsWorkspace({
           {editable && (
             <div className={styles.actions}>
               <button disabled={busy}>
-                {busy ? "در حال ذخیره…" : `ذخیره کارت ${pageName}`}
+                {busy ? "در حال ذخیره…" : "ذخیره کارت برای هر دو صفحه"}
               </button>
             </div>
           )}

@@ -243,7 +243,7 @@ function ContentEditor({
             className={styles.button}
             href={"/admin/home-projects?project=" + record.id}
           >
-            ویرایش کارت صفحه اصلی
+            ویرایش کارت صفحه اصلی و طراحی سایت
           </Link>
         )}
         {isProject && record.status === "PUBLISHED" && (

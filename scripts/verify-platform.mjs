@@ -303,6 +303,8 @@ try {
         .rows[0].kind,
       kind,
     );
+    // Keep the permission fixture out of the empty portfolio and ordering checks.
+    if (kind === "PROJECT") await client.query('DELETE FROM "Content" WHERE id=$1', [id]);
   }
   const newProject = {
     ...draft,
@@ -432,9 +434,11 @@ try {
   });
   assert.equal(websiteEditor.status, 200);
   const websiteForm = load(await websiteEditor.text());
-  assert.equal(websiteForm("h1").text(), "بخش پروژه‌های صفحه طراحی سایت");
-  assert.equal(websiteForm('input[name="faWebsiteCardTitle"]').length, 1);
-  assert.equal(websiteForm('textarea[name="faWebsiteCardSummary"]').length, 1);
+  assert.equal(new URL(websiteEditor.url).pathname, "/admin/home-projects");
+  assert.equal(new URL(websiteEditor.url).searchParams.get("project"), managedProjectId);
+  assert.equal(websiteForm('input[name="faHomeCardTitle"]').length, 1);
+  assert.equal(websiteForm('textarea[name="faHomeCardSummary"]').length, 1);
+  // Legacy website overrides must not replace the shared homepage cards.
   const websiteCard = {
     ...homeProject,
     position: 4,
@@ -449,15 +453,17 @@ try {
   }, adminCookie)).status, 200);
   const websitePage = load(await (await fetch(base + "/services/build")).text());
   assert.equal(websitePage("#build-work").attr("data-framer-name"), "Work Section");
-  assert.deepEqual(managedPaths(websitePage.html()), [projectPath, "/work/" + other.slug]);
+  assert.deepEqual(managedPaths(websitePage.html()), ["/work/" + other.slug, projectPath]);
+  assert.equal(websitePage('#build-work [data-home-portfolio] > a[href="/work"]').text(), "همه پروژه‌ها");
   const websiteProject = websitePage("#build-work " + projectCardSelector);
-  assert.equal(imageSource(websiteProject.find("img").attr("src")), websiteCard.image);
-  assert.equal(websiteProject.find("h3").text(), websiteCard.copy.fa.title);
-  assert.equal(websiteProject.find("p").text(), websiteCard.copy.fa.summary);
   const untouchedHome = load(await (await fetch(base + "/")).text())(projectCardSelector);
   assert.equal(untouchedHome.find("h3").text(), newProject.translations[0].title);
+  assert.equal(imageSource(websiteProject.find("img").attr("src")), imageSource(untouchedHome.find("img").attr("src")));
+  assert.equal(websiteProject.find("h3").text(), untouchedHome.find("h3").text());
+  assert.equal(websiteProject.find("p").text(), untouchedHome.find("p").text());
   const englishWebsite = load(await (await fetch(base + "/en/services/build")).text());
   assert.equal(englishWebsite("#build-work").attr("data-framer-name"), "Work Section");
+  assert.equal(englishWebsite('#build-work [data-home-portfolio] > a[href="/en/work"]').text(), "View all projects");
   assert.equal(englishWebsite(`#build-work a[href="/en${projectPath}"]`).length, 0);
 
   assert.equal((await post("/api/admin/projects", { ...other, id: otherProjectId, status: "ARCHIVED" }, adminCookie)).status, 200);
@@ -477,7 +483,7 @@ try {
   }
   assert.equal((await post("/api/admin/projects", { ...publishProject, status: "ARCHIVED" }, adminCookie)).status, 200);
   assert.equal((await fetch(base + projectPath)).status, 404);
-  const websiteExamples = { key: "portfolio.websiteExamples", value: false };
+  const websiteExamples = { key: "portfolio.homeExamples", value: false };
   const storedWebsiteExamples = await client.query(
     'SELECT value FROM "SiteSetting" WHERE key = $1', [websiteExamples.key],
   );
@@ -485,8 +491,8 @@ try {
     assert.equal((await post("/api/admin/portfolio-display", websiteExamples, adminCookie)).status, 200);
     const websiteWithoutCards = load(await (await fetch(base + "/services/build")).text());
     assert.equal(websiteWithoutCards("section#build-work").length, 0);
-    const homeWithExamples = load(await (await fetch(base + "/")).text());
-    assert.equal(homeWithExamples('section[id="Work Section"]').length, 1);
+    const homeWithoutCards = load(await (await fetch(base + "/")).text());
+    assert.equal(homeWithoutCards('section[id="Work Section"]').length, 0);
   } finally {
     if (storedWebsiteExamples.rowCount)
       await client.query(
@@ -766,15 +772,16 @@ try {
   assert.equal(projectCards.length, 13);
   assert.equal(projectCards.find("h3").length, 13);
   assert.equal(projectCards.find("[data-work-preview]").length, 13);
-  const homeProjects = load(await (await fetch(base + "/")).text());
-  const homeProjectCards = homeProjects(
-    `[data-home-project-stack] a[href^="/work/${slug}-project-"]`,
-  );
-  assert.deepEqual(
-    homeProjectCards.map((_, card) => homeProjects(card).attr("href")).get(),
-    projectCards.map((_, card) => projects(card).attr("href")).get(),
-    "the homepage includes all published projects outside the featured selection",
-  );
+  const firstFive = projectCards.slice(0, 5).map((_, card) => projects(card).attr("href")).get();
+  for (const path of ["/", "/services/build", "/en", "/en/services/build"]) {
+    const page = load(await (await fetch(base + path)).text());
+    const cards = page("[data-home-project-stack] a");
+    assert.deepEqual(
+      cards.map((_, card) => page(card).attr("href")).get(),
+      firstFive,
+      path + " shows the same five projects, falling back to Persian when needed",
+    );
+  }
   assert.equal(projects("a[href='/work?page=2']").length, 0);
   assert.equal(projects("main a[href='/work/finance-saas-website']").length, 0);
   const secondProjects = load(

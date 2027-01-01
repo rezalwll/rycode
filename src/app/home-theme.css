@@ -22,7 +22,7 @@
   background: var(--home-surface);
   color: var(--home-ink);
 }
-.dark .home-colorful :is([id="Work Section"], [id="Process Section"]) {
+.dark .home-colorful :is([data-framer-name="Work Section"], [id="Process Section"]) {
   --token-9ab422c7-b181-4b92-9e8c-0f4d7eae498e: var(--home-ink);
 }
 .rycode-public .home-colorful .rycode-services-source .features {

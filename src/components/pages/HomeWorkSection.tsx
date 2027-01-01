@@ -55,26 +55,23 @@ export async function HomeWorkSection({
 }) {
   const { t, locale, href } = await getTranslations();
   const isWebsite = placement === "website";
-  const exampleKey = isWebsite
-    ? "portfolio.websiteExamples"
-    : "portfolio.homeExamples";
-  const projectOptions = { projectPlacement: placement };
+  const projectOptions = { projectPlacement: "home" } as const;
   const [projects, settings] = await Promise.all([
     listPublishedContent("PROJECT", locale, projectOptions),
     siteSettings(),
   ]);
   let { items } = projects;
-  if (!isWebsite && !items.length && locale === "en") {
+  if (!items.length && locale === "en") {
     ({ items } = await listPublishedContent("PROJECT", "fa", projectOptions));
   }
-  if (!items.length && settings[exampleKey] === false) {
+  if (!items.length && settings["portfolio.homeExamples"] === false) {
     return isWebsite ? (
       <div id="build-work" className={cardStyles.websiteSection} />
     ) : null;
   }
   const projectCards = items.length
-    ? (isWebsite ? items.slice(0, 3) : items).map((item) => {
-        const card = isWebsite ? item.websiteCard : item.homeCard;
+    ? items.map((item) => {
+        const card = item.homeCard;
         const image = card?.image ?? item.image;
         return {
           slug: item.slug,
@@ -352,7 +349,7 @@ export async function HomeWorkSection({
           </Reveal>
           <div
             className={stackStyles.groups}
-            data-home-portfolio={!isWebsite || undefined}
+            data-home-portfolio
             lang={projectCards[0].locale}
           >
             <HomeProjectStack managed={items.length > 0}>
@@ -374,16 +371,14 @@ export async function HomeWorkSection({
                 </li>
               ))}
             </HomeProjectStack>
-            {!isWebsite && (
-              <Link
-                className={stackStyles.moreProjects}
-                data-secondary-action
-                href={href("/work")}
-                lang={locale}
-              >
-                {t("View all projects")}
-              </Link>
-            )}
+            <Link
+              className={stackStyles.moreProjects}
+              data-secondary-action
+              href={href("/work")}
+              lang={locale}
+            >
+              {t("View all projects")}
+            </Link>
           </div>
         </div>
       </div>

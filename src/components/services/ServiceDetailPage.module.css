@@ -391,6 +391,9 @@
 .buildFullWidth {
   margin-inline: calc(-1 * max(24px, (100vw - 1180px) / 2));
 }
+.buildWork {
+  margin-inline: calc(50% - 50vw);
+}
 @media (max-width: 560px) {
   .buildFullWidth {
     margin-inline: -20px;
