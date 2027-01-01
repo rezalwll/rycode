@@ -1,12 +1,8 @@
 "use client";
 
 import { ArrowRight, BatteryFull, Menu, Signal, Wifi } from "lucide-react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useReducedMotionPreference } from "@/components/useReducedMotionPreference";
 import Image from "next/image";
 import { useRef } from "react";
 
@@ -46,7 +42,7 @@ export default function Moments({ locale }: { locale: Locale }) {
   const copyText = (value: string) =>
     fa ? (referenceCopy[value] ?? value) : value;
   const sectionRef = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionPreference();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],

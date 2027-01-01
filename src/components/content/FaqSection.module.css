@@ -68,7 +68,7 @@
 .number {
   flex: none;
   min-width: 24px;
-  color: light-dark(#99949f, #bdcbd9);
+  color: var(--ui-muted);
   font-size: var(--public-meta-size);
   font-variant-numeric: tabular-nums;
 }

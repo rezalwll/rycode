@@ -2,7 +2,7 @@
 import { BrandText } from "@/components/pages/rycode-services/brand-text";
 
 import { useEffect, useRef } from "react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotionPreference } from "@/components/useReducedMotionPreference";
 import { useReferenceLocale } from "../rycode-services/reference-locale";
 
 const motionPreference = "(prefers-reduced-motion: reduce)";
@@ -10,7 +10,7 @@ const videoSource = "/brand/source-hero/rycode-hero.mp4";
 
 export default function ReferenceHero() {
   const { text, href } = useReferenceLocale();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionPreference();
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {

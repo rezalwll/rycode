@@ -3,7 +3,7 @@
   --muted: light-dark(#586474, #b7c4d3);
   --line: light-dark(#e2e1ea, #405064);
   --panel: light-dark(#f2f2f8, #202833);
-  --primary: var(--brand-blue);
+  --primary: light-dark(#206895, #a4d6ff);
   width: 100%;
   padding-block-end: var(--public-section-space);
   background: light-dark(#faf9fc, #202833);

@@ -561,7 +561,7 @@
   letter-spacing: var(--brand-lockup-tracking);
   line-height: 1;
 }
-.rycode-footer-source .rycode-footer-lockup .brand-code {
+.rycode-footer-source .rycode-footer .brand-code {
   color: light-dark(#263241, #edf5ff) !important;
   -webkit-text-fill-color: currentColor !important;
 }

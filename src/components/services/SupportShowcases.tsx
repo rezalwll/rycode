@@ -28,7 +28,7 @@ export function SupportGallery({
               src={image}
               alt=""
               fill
-              sizes="(max-width: 720px) 92vw, 48vw"
+              sizes="(max-width: 920px) 92vw, 48vw"
             />
           </div>
           <button

@@ -649,6 +649,21 @@
   .qualityGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .gallery {
+    display: grid;
+    min-block-size: 0;
+  }
+  .galleryCard {
+    transition: none;
+  }
+  .galleryCard[data-active="false"] {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-rows: minmax(48px, auto);
+  }
+  .galleryCard[data-active="false"] > button {
+    align-items: center;
+  }
 }
 @media (max-width: 760px) {
   .heroLayout,
@@ -669,21 +684,6 @@
   .scopeNote,
   .faq {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .gallery {
-    display: grid;
-    min-block-size: 0;
-  }
-  .galleryCard {
-    transition: none;
-  }
-  .galleryCard[data-active="false"] {
-    display: grid;
-    grid-template-columns: 64px minmax(0, 1fr);
-    grid-template-rows: minmax(48px, auto);
-  }
-  .galleryCard[data-active="false"] > button {
-    align-items: center;
   }
   .scenarioPhoto {
     min-block-size: clamp(108px, 34vw, 150px);

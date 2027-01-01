@@ -103,7 +103,7 @@ html[lang="fa"] :is(.rycode-slide, .ticker-item) {
   direction: rtl;
 }
 html[lang="fa"] :is(
-  .brand-logo, .brand-wordmark, .rycode-wordmark, .rycode-brand-name,
+  .brand-logo, .brand-wordmark, .rycode-wordmark,
   .feature-card-tag, .framer-N5z0F h5,
   a[href^="tel:"], a[href^="mailto:"],
   input[type="email"], input[type="url"], input[type="tel"]

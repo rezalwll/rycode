@@ -1,4 +1,5 @@
 .scene {
+  --ui-ink: #fff;
   background:
     linear-gradient(#071a3099, #06142ac2 62%, #09172735),
     url('/brand/contact-observatory.webp') center 53% / cover;

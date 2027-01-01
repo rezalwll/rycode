@@ -525,6 +525,10 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .rycode-services-source .features-heading {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   .rycode-services-source .features-expanded .features-ticker {
     transform: none !important;
   }

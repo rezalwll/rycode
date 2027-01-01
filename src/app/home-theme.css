@@ -82,7 +82,7 @@
   border-color: color-mix(in srgb, var(--brand-blue) 32%, var(--ui-line));
 }
 .home-colorful .rycode-services-source .capability-card-label > span:first-child {
-  color: var(--feature-accent);
+  color: color-mix(in srgb, var(--feature-accent) 52%, #182231);
   font-weight: 700;
 }
 .home-colorful .rycode-services-source .feature-card-tag {

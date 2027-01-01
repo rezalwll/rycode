@@ -1862,16 +1862,17 @@
   border-radius: 28px;
 }
 .currentPage .planCardFeatured {
-  background: #ff1a05;
-  border-color: #ff1a05;
+  background: var(--button-primary);
+  border-color: var(--ui-rule);
 }
 .currentPage .planCardFeatured .planLabel {
-  color: #260502;
+  color: var(--ui-ink);
 }
 .currentPage .planCardFeatured h3,
 .currentPage .planCardFeatured p,
+.currentPage .planCardFeatured > a,
 .currentPage .planCardFeatured ul {
-  color: #fff;
+  color: var(--ui-ink);
 }
 .currentPage .softwareArchitecture {
   grid-template-columns: 0.9fr 1.1fr;
@@ -2042,6 +2043,7 @@
 .rescuePage .hero {
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: clamp(16px, 3vw, 42px);
+  margin-block-end: var(--public-section-space);
 }
 .rescuePage .hero h1 {
   max-width: 680px;
@@ -4893,8 +4895,7 @@
     transform 0.35s;
 }
 .continueServiceRows article:hover {
-  background: var(--ink);
-  color: #fff;
+  background: var(--button-hover);
 }
 .continueServiceRows article > span {
   align-self: start;
@@ -4915,10 +4916,6 @@
   color: var(--muted);
   font-size: var(--public-card-copy-size);
   line-height: 1.85;
-}
-.continueServiceRows article:hover h3,
-.continueServiceRows article:hover p {
-  color: #fff;
 }
 .continueServiceRows article > b {
   align-self: start;
@@ -5378,7 +5375,7 @@
   white-space: nowrap;
 }
 .growthQuery small {
-  color: #8d99b2;
+  color: #4b5d79;
   font-size: 8px;
 }
 .growthResult {
@@ -5872,11 +5869,56 @@
 .page > :is(.statement, .specialties, .contentSection) {
   padding-inline: var(--service-section-inset);
 }
+.page:lang(en) :is(.hero h1, .sectionHeader h2, .beforeAfterCopy h2) {
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.page .contentCard,
 .page .contentCard:nth-child(even),
 .page .cta,
 .page .specialty:hover {
   background: var(--ui-surface);
   color: var(--ink);
+}
+.page :is(.buildProof strong, .heroClaim, .breadcrumb a:hover) {
+  color: var(--ui-ink);
+}
+.page :is(
+  .breadcrumb, .breadcrumb a, .summary, .heroMeta, .buildProof span,
+  .sectionHeader > p, .capability p, .processList p, .statement p,
+  .contentAside > p:last-child, .connectProof small, .connectFlowGrid p,
+  .connectServiceGrid p, .connectProcessList p
+) {
+  color: var(--ui-muted);
+}
+.page :is(
+  .statementNumber, .capability > span, .processList li > span,
+  .softwareStats strong, .systemFlow li > span, .moduleCard > span, .planLabel,
+  .planCard > a span, .connectProof > span, .continueServiceRows article > span,
+  .continueServiceRows article > b, .continueStepList li > span,
+  .continueCadenceGrid article > span, .continueCadenceGrid i,
+  .connectFlowGrid article > span, .connectServiceGrid article > span,
+  .connectProcessList li > span
+) {
+  color: light-dark(#59418c, var(--ui-purple));
+}
+/* These panels keep their own dark backgrounds in both themes. */
+.page :is(.softwareArchitecture, .findingCard, .rescueIncident, .dataFeatureAccent, .growthResult)
+  :is(h2, h3) {
+  --ui-ink: #f0f5fb;
+}
+.page :is(.dataBentoMetric, .dataBentoNote) > :is(span, b) {
+  color: var(--ui-ink);
+}
+.page .connectBeforeAfter :is(.beforeAfterHead span:last-child, .beforeAfterRow b) {
+  color: #334626;
+}
+.page :is(.connectFlowGrid, .connectServiceGrid) article:hover {
+  --ui-ink: var(--brand-on-blue);
+  --ui-muted: var(--brand-on-blue);
+}
+.page :is(.connectFlowGrid, .connectServiceGrid) article:hover :is(p, span, i) {
+  color: var(--brand-on-blue);
 }
 .page .specialty:hover p {
   color: var(--muted);
@@ -6095,11 +6137,11 @@
 }
 .growthPage .cta {
   border-radius: 24px;
-  background: var(--ink);
-  color: #fff;
+  background: var(--ui-surface);
+  color: var(--ui-ink);
 }
 .growthPage .cta h2 {
-  color: #fff;
+  color: inherit;
 }
 .growthPage .cta .primary {
   background: var(--cyan);
@@ -6159,9 +6201,9 @@
 :global(.dark) .growthPage .growthQuery small {
   color: #4b5d79;
 }
-:global(.dark) .rescuePage .rescueFinding i,
-:global(.dark) .brutalistPage .connectNodeTrigger :is(span, b, strong, small),
-:global(.dark) .brutalistPage .connectProof b {
+.rescuePage .rescueFinding i,
+.page.brutalistPage .connectNodeTrigger :is(span, b, strong, small),
+.brutalistPage .connectProof b {
   color: var(--brand-on-blue);
 }
 
@@ -6220,4 +6262,10 @@
 }
 :global(.dark) .fintlyPage .dataToolGrid b {
   background: var(--ui-field);
+}
+:global(.dark) .fintlyPage .dataToolGrid article {
+  background: var(--ui-surface);
+}
+:global(.dark) .fintlyPage .dataToolGrid article span {
+  color: var(--ui-muted);
 }

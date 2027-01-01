@@ -49,13 +49,18 @@ export function colorBrandText(node: ReactNode): ReactNode {
       children?: ReactNode;
       className?: string;
       contentEditable?: boolean | string;
+      "data-fill-button"?: boolean | string;
+      "data-secondary-action"?: boolean | string;
     }>(node)
   ) {
     return node;
   }
-  // Do not mutate values, attributes, rich-text editors or already styled brand names.
+  // Splitting an action label would make the brand a separate flex item
+  // and apply the gap reserved for the arrow between words.
   if (
     (typeof node.type === "string" && plainTextElements.has(node.type)) ||
+    node.props["data-fill-button"] != null ||
+    node.props["data-secondary-action"] != null ||
     node.props.contentEditable ||
     node.props.className?.split(/\s+/).includes("rycode-brand-name")
   )

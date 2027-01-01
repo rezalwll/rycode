@@ -124,7 +124,7 @@ export async function HomeWorkSection({
                 <SplitText
                   className="w-full!"
                   style={referenceStyles.s74a84b5217}
-                  as="div"
+                  as="h2"
                   scrollLinked={true}
                   localizedText={
                     locale === "fa"
@@ -200,7 +200,7 @@ export async function HomeWorkSection({
                 <SplitText
                   className="w-full!"
                   style={referenceStyles.s199340d136}
-                  as="div"
+                  as="h2"
                   scrollLinked={true}
                   localizedText={
                     locale === "fa"
@@ -276,7 +276,7 @@ export async function HomeWorkSection({
                 <SplitText
                   className="w-full!"
                   style={referenceStyles.s78db03cecf}
-                  as="div"
+                  as="h2"
                   scrollLinked={true}
                   localizedText={
                     locale === "fa"

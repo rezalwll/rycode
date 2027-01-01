@@ -40,7 +40,7 @@ export async function NotFoundHeroSection() {
             strokeWidth="2.5"
           />
           {stars.map(([x, y]) => (
-            <g key={x} transform={`translate(${x} ${y})`}>
+            <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
               <circle r="8" fill="#70caff" opacity=".24" />
               <path d="M0-10 2-2 10 0 2 2 0 10-2 2-10 0-2-2Z" fill="white" />
             </g>

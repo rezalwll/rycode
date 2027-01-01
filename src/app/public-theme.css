@@ -364,6 +364,10 @@ html.dark:has(.rycode-public) {
 .rycode-public main :is(h1, h2, h3):not(.hero-title) {
   color: var(--ui-ink) !important;
 }
+/* The animated English letters carry inline colors from the original theme. */
+.rycode-public :is([data-work-frame], [data-framer-name="Work Section"]) h2 span {
+  color: inherit !important;
+}
 .rycode-public [data-framer-name="Contact Card"] :is(h1, h2, h3) {
   color: #fff !important;
 }

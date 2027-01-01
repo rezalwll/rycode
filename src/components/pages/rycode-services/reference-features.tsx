@@ -3,7 +3,8 @@
 import { ProgressLink } from "@/components/ProgressLink";
 import { ServiceArtwork } from "@/components/services/ServiceArtwork";
 import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotionPreference } from "@/components/useReducedMotionPreference";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { BrandText } from "./brand-text";
 import { serviceCards } from "@/content/service-cards";
@@ -213,7 +214,7 @@ export function FeatureTicker({
 
 export default function ReferenceFeatures() {
   const { text, href, locale } = useReferenceLocale();
-  const reduceMotion = Boolean(useReducedMotion());
+  const reduceMotion = useReducedMotionPreference();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);

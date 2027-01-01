@@ -331,7 +331,7 @@
 }
 
 .heading {
-  color: #1a1a1a;
+  color: var(--ui-ink);
 }
 
 /* The six project details share this frame, including their responsive layouts. */
