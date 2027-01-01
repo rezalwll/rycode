@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { socialNetworks } from "@/content/social-networks";
 import { ProjectCardArtwork } from "@/components/content/ProjectCardArtwork";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -1195,9 +1196,7 @@ export function AdminWorkspace({
             "contact.email",
             "contact.address.fa",
             "contact.address.en",
-            "social.instagram",
-            "social.telegram",
-            "social.bale",
+            ...socialNetworks.map(({ key }) => key),
           ].map((key) => (
             <form
               key={key + reload}
@@ -1212,7 +1211,9 @@ export function AdminWorkspace({
                   name="value"
                   dir={key.endsWith(".fa") ? "rtl" : "ltr"}
                   defaultValue={String(
-                    rows.find((row) => row.key === key)?.value || "",
+                    rows.find((row) => row.key === key)?.value ||
+                      socialNetworks.find((network) => network.key === key)?.href ||
+                      "",
                   )}
                 />
               </label>

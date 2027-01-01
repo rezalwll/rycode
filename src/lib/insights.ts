@@ -27,6 +27,7 @@ export const sources = [
   "instagram",
   "telegram",
   "bale",
+  "eitaa",
   "other-search",
   "other-social",
   "referral",
@@ -60,6 +61,7 @@ export const contactActions = [
   "instagram",
   "telegram",
   "bale",
+  "eitaa",
 ] as const;
 export const publicEvents = [
   "page_view",

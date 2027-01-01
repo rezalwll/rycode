@@ -65,7 +65,8 @@ function entrySource(tag: string): AnalyticsContext["source"] {
       tag === "bing" ||
       tag === "instagram" ||
       tag === "telegram" ||
-      tag === "bale"
+      tag === "bale" ||
+      tag === "eitaa"
     )
       return tag;
     if (["yahoo", "duckduckgo", "yandex"].includes(tag)) return "other-search";
@@ -95,6 +96,7 @@ function entrySource(tag: string): AnalyticsContext["source"] {
   if (/(?:^|\.)instagram\.com$/.test(host)) return "instagram";
   if (/(?:^|\.)(?:t\.me|telegram\.(?:me|org))$/.test(host)) return "telegram";
   if (/(?:^|\.)ble\.ir$/.test(host)) return "bale";
+  if (/(?:^|\.)eitaa\.com$/.test(host)) return "eitaa";
   if (
     /(?:^|\.)(?:search\.yahoo\.com|duckduckgo\.com|yandex\.(?:ru|com))$/.test(
       host,

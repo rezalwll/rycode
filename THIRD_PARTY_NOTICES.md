@@ -1,5 +1,15 @@
 # Third-party notices
 
+## Social profile icons
+
+The icons in `public/brand/social/` identify the corresponding platforms.
+The marks belong to their respective owners.
+
+- [Bale](https://bale.ai/logo/bale_logo.svg) — symbol from the brand lockup
+- [Instagram](https://commons.wikimedia.org/wiki/File:Instagram_logo_2022.svg)
+- [Telegram](https://commons.wikimedia.org/wiki/File:Telegram_2019_Logo.svg)
+- [Eitaa](https://eitaa.com/favicon.svg)
+
 ## Expanding-circle public buttons
 
 The public call-to-action interaction is adapted from “Button” by cssbuttons-io:

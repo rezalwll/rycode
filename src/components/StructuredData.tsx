@@ -1,6 +1,7 @@
 import { getTranslations } from "@/lib/i18n-server";
 import { absoluteUrl, jsonLd } from "@/lib/seo";
 import { siteSettings } from "@/server/content";
+import { socialProfiles } from "@/content/social-networks";
 export async function StructuredData() {
   const { locale } = await getTranslations();
   const settings = await siteSettings();
@@ -14,9 +15,7 @@ export async function StructuredData() {
         url: absoluteUrl("/"),
         logo: absoluteUrl("/icon.png"),
         telephone: String(settings["contact.phone"] || "09981222022"),
-        sameAs: ["social.instagram", "social.telegram", "social.bale"]
-          .map((key) => settings[key])
-          .filter(Boolean),
+        sameAs: socialProfiles(settings).map(({ href }) => href),
       },
       {
         "@type": "WebSite",

@@ -54,6 +54,7 @@ function contactAction(url: URL) {
   if (/(?:^|\.)(?:t\.me|telegram\.(?:me|org))$/i.test(url.hostname))
     return "telegram";
   if (/(?:^|\.)ble\.ir$/i.test(url.hostname)) return "bale";
+  if (/(?:^|\.)eitaa\.com$/i.test(url.hostname)) return "eitaa";
   return null;
 }
 

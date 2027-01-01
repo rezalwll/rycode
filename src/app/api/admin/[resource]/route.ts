@@ -607,6 +607,7 @@ export async function POST(request: Request, context: Context) {
             "social.instagram",
             "social.telegram",
             "social.bale",
+            "social.eitaa",
           ]),
           value: z.string().trim().max(500),
         })
@@ -616,6 +617,7 @@ export async function POST(request: Request, context: Context) {
           "social.instagram": ["instagram.com", "www.instagram.com"],
           "social.telegram": ["t.me"],
           "social.bale": ["ble.ir"],
+          "social.eitaa": ["eitaa.com"],
         };
         const url = z.url().parse(input.value);
         const parsed = new URL(url);

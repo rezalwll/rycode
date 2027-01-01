@@ -1,13 +1,21 @@
-type SocialNetwork = {
-  name: string;
-  icon: string;
-  href?: string;
-};
+export const socialNetworks = [
+  { name: "Bale", key: "social.bale", href: "https://ble.ir/rycode" },
+  {
+    name: "Instagram",
+    key: "social.instagram",
+    href: "https://www.instagram.com/rycode.ir/",
+  },
+  { name: "Telegram", key: "social.telegram", href: "https://t.me/ry_code" },
+  { name: "Eitaa", key: "social.eitaa", href: "https://eitaa.com/rycode" },
+] as const;
 
-// Account addresses will be supplied later; avoid linking to unrelated profiles
-// or the platforms' generic home pages in the meantime.
-export const socialNetworks: SocialNetwork[] = [
-  { name: "Instagram", icon: "/assets/edd06ce955caf15f.png" },
-  { name: "Telegram", icon: "/brand/social/telegram.svg" },
-  { name: "Bale", icon: "/brand/social/bale.svg" },
-];
+export function socialProfiles(settings: Record<string, unknown>) {
+  return socialNetworks.map(({ name, key, href }) => {
+    const configured = settings[key];
+    return {
+      name,
+      icon: `/brand/social/${name.toLowerCase()}.svg`,
+      href: typeof configured === "string" ? configured.trim() || href : href,
+    };
+  });
+}

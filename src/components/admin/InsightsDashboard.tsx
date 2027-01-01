@@ -65,6 +65,7 @@ const labels: Record<string, string> = {
   instagram: "اینستاگرام",
   telegram: "تلگرام",
   bale: "بله",
+  eitaa: "ایتا",
   other: "سایر",
   "other-search": "سایر موتورهای جست‌وجو",
   "other-social": "سایر شبکه‌های اجتماعی",

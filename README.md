@@ -80,7 +80,7 @@ pages. The locale check also validates translated copy, metadata and links.
 
 The contact form validates on the server and saves each request once in
 PostgreSQL, returning a receipt. Staff handle requests at `/admin/leads`.
-Email/SMS delivery is not configured. Contact details and Instagram/Telegram/Bale
+Email/SMS delivery is not configured. Contact details and Bale, Instagram, Telegram and Eitaa
 destinations are editable in the panel. Staff login is `/admin/login`; there is
 no public account registration. Keep `INDEXABLE=false` until domain/launch approval.
 
