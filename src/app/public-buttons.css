@@ -54,6 +54,8 @@
   :is([data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link) {
   --action-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-7-7 7 7-7 7'/%3E%3C/svg%3E");
   --action-origin: calc(100% - 19px);
+  --action-fill-duration: calc(var(--interaction-duration) * 1.5);
+  --action-on-blue: #030c18;
   --action-label: color-mix(in srgb, var(--brand-blue) 56%, #002852);
   --action-angle: -45deg;
   isolation: isolate;
@@ -86,22 +88,22 @@
   white-space: normal;
   overflow-wrap: anywhere;
   cursor: pointer;
-  transition: color var(--interaction-duration) var(--interaction-ease) !important;
+  /* Keep the dark text until the blue fill has cleared the whole label. */
+  transition: color 0s var(--action-fill-duration) !important;
 
   &:dir(rtl) {
     --action-origin: 19px;
   }
 
-  /* Only the background expands. The label and hit area stay in place. */
+  /* Keep the blue disc behind the arrow even as the fill retracts. */
   &::before {
     content: "" !important;
     position: absolute;
     inset: 0;
     z-index: -1;
     background: var(--brand-blue);
-    clip-path: circle(0 at var(--action-origin) 50%);
-    transition: clip-path calc(var(--interaction-duration) * 1.5)
-      var(--interaction-ease);
+    clip-path: circle(14px at var(--action-origin) 50%);
+    transition: clip-path var(--action-fill-duration) var(--interaction-ease);
     pointer-events: none;
   }
 
@@ -113,12 +115,8 @@
     block-size: 28px !important;
     border: 0;
     border-radius: 50%;
-    background: var(--brand-blue) !important;
-    /* The arrow cutout shows the white or blue layer underneath. */
-    mask:
-      linear-gradient(black, black),
-      var(--action-arrow) center / 17px 17px no-repeat;
-    mask-composite: exclude;
+    background: #fff !important;
+    mask: var(--action-arrow) center / 17px 17px no-repeat;
     rotate: var(--action-angle);
     transition: rotate var(--interaction-duration) var(--interaction-ease);
     transform: none !important;
@@ -131,35 +129,38 @@
     scale: -1 1;
   }
 
-  &:not(:disabled):is(:hover, :focus-visible) {
-    color: var(--action-ink, var(--brand-on-blue)) !important;
+  &:where(:not(:disabled):is(:hover, :focus-visible)) {
+    color: var(--action-on-blue) !important;
+    transition-delay: 0s !important;
 
     &::before {
       clip-path: circle(145% at var(--action-origin) 50%);
     }
 
     &::after {
-      background: var(--action-ink, #fff) !important;
+      mask:
+        linear-gradient(black, black),
+        var(--action-arrow) center / 17px 17px no-repeat;
+      mask-composite: exclude;
       rotate: 0deg;
     }
   }
 }
 
-/* Reserve the warm accent for the final invitation and form submission. */
+/* Use solid brand blue for the final invitation and form submission. */
 #main.rycode-public
   :is([data-closing-banner] [data-fill-button], button[data-fill-button]) {
-  --action-ink: #202c41;
-  --action-label: var(--action-ink);
+  --action-label: var(--action-on-blue);
   padding: 7px 15px !important;
-  border: 2px solid var(--action-ink) !important;
+  border: 2px solid var(--brand-on-blue) !important;
   border-radius: 11px !important;
-  background: #ffce72 !important;
-  box-shadow: 0 3px var(--action-ink) !important;
+  background: var(--brand-blue) !important;
+  box-shadow: 0 3px var(--brand-on-blue) !important;
   transition: box-shadow var(--interaction-duration) var(--interaction-ease) !important;
 
   @media (hover: hover) {
     &:not(:disabled):hover {
-      box-shadow: 0 5px var(--action-ink) !important;
+      box-shadow: 0 5px var(--brand-on-blue) !important;
     }
   }
 
@@ -170,7 +171,7 @@
   &::after {
     inline-size: 18px !important;
     block-size: 18px !important;
-    background: var(--action-ink) !important;
+    background: var(--brand-on-blue) !important;
     mask: var(--action-arrow) center / contain no-repeat;
     rotate: 0deg;
   }
@@ -180,6 +181,7 @@
   :is(.framer-text, .hero-cta-label) {
   position: relative;
   color: inherit !important;
+  transition: none !important;
   -webkit-text-fill-color: currentColor !important;
   font: inherit !important;
   margin: 0 !important;
