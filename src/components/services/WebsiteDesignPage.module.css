@@ -366,6 +366,32 @@
   font-size: var(--public-card-copy-size);
 }
 
+.comparisonGrid .recommended {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--brand-blue) 6%, var(--ui-surface));
+}
+
+.recommendedHeading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.recommendedHeading span {
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--primary);
+  color: light-dark(#fff, #172b3d);
+  font-size: var(--public-caption-size);
+  font-weight: 700;
+}
+
+.recommended a {
+  justify-self: start;
+  margin-block-start: 6px;
+}
+
 .faq {
   padding-block: var(--public-section-space);
   padding-inline: var(--service-section-inset);

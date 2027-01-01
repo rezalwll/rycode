@@ -38,8 +38,8 @@ const websiteArtwork = {
     alt: "نمونه فروشگاه لوازم خانه با کارت‌های محصول و سبد خرید",
   },
   customSite: {
-    src: "/brand/website-design/grayscale-site-preview.webp",
-    alt: "پیش‌نمایش سایت Grayscale با منوی بالا و تصویر کوهستان مه‌آلود",
+    src: "/brand/portfolio/desktop-views/chidar.webp",
+    alt: "صفحه اصلی فروشگاه مبلمان چیدار با نمای چیدمان اتاق نشیمن",
   },
 } satisfies Record<string, Artwork>;
 
@@ -174,28 +174,31 @@ export function WebsiteDesignPage() {
         <DesignSection id="website-platform" title={copy.comparison.title}>
           <p>{copy.comparison.subtitle}</p>
           <div className={styles.comparisonGrid}>
+            <article className={styles.recommended}>
+              <ArtworkPreview
+                artwork={websiteArtwork.customSite}
+                frame={`${styles.comparisonArtwork} ${styles.customSiteArtwork}`}
+                sizes="(max-width: 620px) 90vw, 520px"
+              />
+              <div className={styles.recommendedHeading}>
+                <h3>{copy.comparison.customTitle}</h3>
+                <span>{copy.comparison.recommendation}</span>
+              </div>
+              <p>{copy.comparison.custom}</p>
+              <Link href={inquiryHref} data-fill-button>
+                {copy.comparison.action}
+              </Link>
+            </article>
             <article>
               <ArtworkPreview
                 artwork={websiteArtwork.shop}
                 frame={styles.comparisonArtwork}
                 sizes="(max-width: 620px) 90vw, 520px"
               />
-              <h3>وردپرس و ووکامرس</h3>
+              <h3>{copy.comparison.wordpressTitle}</h3>
               <p>{copy.comparison.wordpress}</p>
             </article>
-            <article>
-              <ArtworkPreview
-                artwork={websiteArtwork.customSite}
-                frame={`${styles.comparisonArtwork} ${styles.customSiteArtwork}`}
-                sizes="(max-width: 620px) 90vw, 520px"
-              />
-              <h3>طراحی اختصاصی</h3>
-              <p>{copy.comparison.custom}</p>
-            </article>
           </div>
-          <Link href={inquiryHref} data-secondary-action>
-            {copy.comparison.action}
-          </Link>
         </DesignSection>
 
         <DesignSection id="website-process" title={copy.process.title}>

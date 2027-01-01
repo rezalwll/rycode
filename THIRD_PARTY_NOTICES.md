@@ -73,7 +73,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## Grayscale website preview
 
-The custom-design comparison card uses the official Grayscale preview by Start Bootstrap.
+The bundled file `public/brand/website-design/grayscale-site-preview.webp` is the official Grayscale preview by Start Bootstrap.
 Source: https://github.com/StartBootstrap/startbootstrap-grayscale#preview
 Image: https://assets.startbootstrap.com/img/screenshots/themes/grayscale.png
 
