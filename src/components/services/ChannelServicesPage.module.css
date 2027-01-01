@@ -4,8 +4,6 @@
   --surface: light-dark(#f2f2f2, #253447);
   --light: #fff;
   --light-muted: #d5deea;
-  --capability-surface: light-dark(#3e4955, #202a37);
-  --capability-active: light-dark(#314864, #293e58);
   --transition: cubic-bezier(0.7, 0, 0.2, 1);
   --hero-size: clamp(49px, 6.3vw, 82px);
   --hero-content-width: var(--public-content-max);
@@ -176,11 +174,83 @@
   padding: 0 var(--outer-inset);
 }
 .capabilityPanel {
+  position: relative;
+  isolation: isolate;
   border-radius: var(--panel-radius);
-  background: light-dark(var(--ink), #202833);
+  background: #07172e;
   color: var(--light);
   padding: var(--public-section-space) 16px;
   overflow: clip;
+}
+.projectBackdrop {
+  --frame: clamp(286px, 23vw, 500px);
+  /* Center each portrait in the space between the panel edge and the rail. */
+  --edge: clamp(
+    3%,
+    (100% - var(--hero-content-width) + 2 * var(--service-section-inset)) / 4,
+    11%
+  );
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.projectBackdrop > div {
+  position: absolute;
+  display: grid;
+  gap: 12px;
+  width: var(--frame);
+  top: 50%;
+  transform: translateY(-50%) rotate(-10deg);
+}
+.projectBackdrop > div:first-child {
+  left: calc(var(--edge) - var(--frame) / 2);
+}
+.projectBackdrop > div:last-child {
+  right: calc(var(--edge) - var(--frame) / 2);
+}
+.projectBackdrop > div:nth-child(2) {
+  inset-inline: calc(var(--edge) + var(--frame) / 2 + 12px);
+  width: auto;
+  top: 4%;
+  grid-template-columns: repeat(3, 1fr);
+  transform: translate(-42px, -50%);
+  gap: 18px;
+}
+.projectBackdrop > div:nth-child(2) > div {
+  transform: rotate(-10deg);
+}
+.projectFrame {
+  position: relative;
+  aspect-ratio: 1.55;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #ffffff38;
+}
+.projectFrame img {
+  object-fit: cover;
+}
+/* Frame the desktop mockup on the left of each promotional spread. */
+.projectFrame .spread {
+  transform: scale(1.68);
+  transform-origin: 12% center;
+}
+.projectBackdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #04132c14, #04132c99 13%, transparent 32%),
+    radial-gradient(ellipse at 35% 100%, #234cb672, transparent 56%),
+    radial-gradient(ellipse at 83% 5%, #007cb143, transparent 54%),
+    linear-gradient(
+      90deg,
+      #04112933,
+      #061635e6 23%,
+      #061635a6 50%,
+      #061635e6 77%,
+      #04112933
+    );
 }
 @media (min-width: 980px) {
   .capabilityPanel .inner {
@@ -191,7 +261,7 @@
   color: var(--light) !important;
 }
 .capabilityPanel .headingNote {
-  color: var(--light-muted);
+  color: #e3efff;
 }
 .capabilities {
   --collapsed-card-width: clamp(44px, 4.5vw, 66px);
@@ -209,9 +279,10 @@
   flex: 0 0 var(--collapsed-card-width);
   min-width: 0;
   min-height: 0;
-  border: 1px solid rgb(255 255 255 / 13%);
+  border: 1px solid rgb(184 223 255 / 24%);
   border-radius: 20px;
-  background: var(--capability-surface);
+  background: linear-gradient(155deg, #589be52e, #457ade0d), #091d43a8;
+  backdrop-filter: blur(16px);
   transition:
     flex-grow var(--card-switch-duration) linear,
     background-color 150ms linear,
@@ -220,11 +291,12 @@
 .capability[data-active="true"] {
   /* A larger grow factor keeps the row full when clicks interrupt a transition. */
   flex-grow: 100;
-  border-color: rgb(168 216 255 / 28%);
-  background: var(--capability-active);
+  border-color: rgb(148 218 255 / 48%);
+  background: linear-gradient(125deg, #2156ae9e, #1547735c), #0a224ce6;
+  box-shadow: 0 18px 42px -20px #0008;
 }
 .capability:hover {
-  border-color: rgb(168 216 255 / 48%);
+  border-color: rgb(168 216 255 / 72%);
 }
 .capabilityControl {
   position: absolute;
@@ -248,7 +320,7 @@
   text-align: center;
 }
 .capabilityNumber > span:first-child {
-  color: var(--brand-blue);
+  color: #91d9ff;
   font-size: var(--public-meta-size);
   font-variant-numeric: tabular-nums;
 }
@@ -312,8 +384,8 @@
 .capabilityBody li {
   padding: 6px 10px;
   border-radius: 8px;
-  background: rgb(196 181 253 / 14%);
-  color: #f1eaff;
+  background: rgb(152 215 255 / 15%);
+  color: #ecf8ff;
   font-size: var(--public-meta-size);
   line-height: 1.55;
 }
@@ -556,7 +628,32 @@
     margin-bottom: 30px;
   }
   .capabilityPanel {
+    --backdrop-height: clamp(100px, 22vw, 164px);
     padding-inline: 14px;
+    padding-top: var(--backdrop-height);
+  }
+  .projectBackdrop {
+    --frame: clamp(120px, 36vw, 340px);
+    --edge: calc(50% - var(--frame) - 10px);
+  }
+  .projectBackdrop > div,
+  .projectBackdrop > div:nth-child(2) {
+    top: calc(var(--backdrop-height) * 0.44);
+  }
+  .projectBackdrop > div:nth-child(2) {
+    inset-inline: 0;
+    margin-inline: auto;
+    width: var(--frame);
+    grid-template-columns: 1fr;
+    transform: translateY(-50%);
+  }
+  .projectFrame:not(:nth-child(2)) {
+    display: none;
+  }
+  .projectBackdrop::after {
+    background:
+      radial-gradient(ellipse at 85% 62%, #1559a66b, transparent 65%),
+      linear-gradient(#04112924, #061635 var(--backdrop-height), #081c42 38%);
   }
   .capabilities {
     flex-direction: column;

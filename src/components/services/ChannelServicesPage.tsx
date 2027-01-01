@@ -13,6 +13,35 @@ import {
 } from "./ChannelServicesMotion";
 import styles from "./ChannelServicesPage.module.css";
 
+// The outer columns frame the service rail. The center row peeks out above it.
+const projectBackdrop = [
+  ["parnian/01.webp", "hero-visuals/mist.avif", "pooliva/01.webp"],
+  ["notava/01.webp", "didman/01.webp", "veloura/01.webp"],
+  ["zarvad/01.webp", "hero-visuals/rokhnama.webp", "chidar/01.webp"],
+];
+
+function ProjectBackdrop() {
+  return (
+    <div className={styles.projectBackdrop} aria-hidden="true" dir="ltr">
+      {projectBackdrop.map((group) => (
+        <div key={group[0]}>
+          {group.map((file) => (
+            <div key={file} className={styles.projectFrame}>
+              <Image
+                src={`/brand/portfolio/${file}`}
+                className={file.endsWith("/01.webp") ? styles.spread : undefined}
+                alt=""
+                fill
+                sizes="(max-width: 700px) 55vw, (max-width: 1200px) 384px, (max-width: 1920px) 32vw, 640px"
+              />
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function SectionHeading({
   title,
   note,
@@ -115,6 +144,7 @@ export function ChannelServicesPage({
             aria-labelledby="channel-capability-title"
           >
             <div className={styles.capabilityPanel}>
+              <ProjectBackdrop />
               <div className={styles.inner}>
                 <SectionHeading
                   title={fa ? "از کجا شروع کنیم؟" : "Where do we start?"}
