@@ -3,10 +3,12 @@ import type { Instrumentation } from "next";
 export async function register() {
   if (
     process.env.NEXT_RUNTIME !== "nodejs" ||
-    process.env.NEXT_PHASE === "phase-production-build" ||
-    !process.env.RYCODE_RELEASE
+    process.env.NEXT_PHASE === "phase-production-build"
   )
     return;
+  const { startBaleWorker } = await import("@/server/bale-notifications");
+  startBaleWorker();
+  if (!process.env.RYCODE_RELEASE) return;
   const { writeOperationalLog } = await import("@/server/operational-log");
   await writeOperationalLog({
     area: "deploy",

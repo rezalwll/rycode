@@ -22,6 +22,7 @@ export const policies: Record<PolicyKind, Record<Locale, PolicyCopy>> = {
           title: "فرم تماس و درخواست همکاری",
           paragraphs: [
             "برای رسیدگی به درخواست، نام، راه ارتباطی واردشده (تلفن یا ایمیل)، متن پیام و در صورت انتخاب، نوع خدمت را ذخیره می‌کنیم زبان فرم، مسیر صفحه و کد پیگیری هم همراه درخواست ثبت می‌شود",
+            "اگر اعلان بله فعال باشد، رایکد برای پیگیری سریع‌تر، همهٔ اطلاعات فرم، زمان و کد پیگیری را از طریق بازوی بله به گفت‌وگوی خصوصی مدیر سایت می‌فرستد. اطلاعات ثبت‌شده دربارهٔ صفحه، زبان، منبع ورود، کمپین، دستگاه و مرورگر هم در این پیام قرار می‌گیرد.",
             "مدیران مجاز رایکد از این اطلاعات برای بررسی نیاز پروژه، پاسخ‌گویی و پیگیری همان درخواست استفاده می‌کنند برای شروع، شرح کوتاهی از کار کافی است رمز عبور، توکن دسترسی، اطلاعات بانکی یا داده محرمانه مشتریانتان را در فرم وارد نکنید",
           ],
         },
@@ -78,6 +79,7 @@ export const policies: Record<PolicyKind, Record<Locale, PolicyCopy>> = {
           title: "Contact and project inquiries",
           paragraphs: [
             "We store your name, the phone number or email you provide, your message and any service you select The inquiry also includes its language, page path and reference code",
+            "When Bale notifications are enabled, RYCODE sends the full form, submission time and reference code to the site administrator in a private chat through a Bale bot. The message includes any recorded page, language, referral, campaign, device and browser details.",
             "Authorized RYCODE administrators use these details to review, respond to and follow up on your inquiry A short project description is enough to get started Keep passwords, access tokens, payment details and confidential customer data out of the form",
           ],
         },

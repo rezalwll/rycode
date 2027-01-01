@@ -3,6 +3,10 @@ import { after } from "next/server";
 import { leadSchema } from "@/lib/content-rules";
 import { analyticsContext } from "@/lib/insights";
 import { database } from "@/server/db";
+import {
+  baleAlertsEnabled,
+  deliverBaleNotification,
+} from "@/server/bale-notifications";
 import { writeOperationalLog } from "@/server/operational-log";
 import {
   assertSameOrigin,
@@ -14,13 +18,15 @@ import {
 export async function POST(request: Request) {
   const started = Date.now();
   function log(code: string, level: "warning" | "error") {
-    after(() => writeOperationalLog({
-      area: "form",
-      code,
-      path: "/api/leads",
-      level,
-      elapsedMs: Date.now() - started,
-    }));
+    after(() =>
+      writeOperationalLog({
+        area: "form",
+        code,
+        path: "/api/leads",
+        level,
+        elapsedMs: Date.now() - started,
+      }),
+    );
   }
   try {
     await assertSameOrigin(request);
@@ -38,7 +44,9 @@ export async function POST(request: Request) {
     }
     const input = parsed.data;
     const attribution = analyticsContext.safeParse(
-      raw && typeof raw === "object" && "attribution" in raw ? raw.attribution : undefined,
+      raw && typeof raw === "object" && "attribution" in raw
+        ? raw.attribution
+        : undefined,
     );
     if (input.website)
       return Response.json({
@@ -55,24 +63,43 @@ export async function POST(request: Request) {
     )
       throw new HttpError(422, "Please refresh the form and try again");
     await consumeLimit(await requestKey("leads"), 8, 900);
-    const lead = await database().lead.upsert({
-      where: { requestKey: input.requestKey },
-      update: {},
-      create: {
-        receipt: "RY-" + randomBytes(6).toString("hex").toUpperCase(),
-        requestKey: input.requestKey,
-        name: input.name,
-        email: input.email || null,
-        phone: input.phone || null,
-        message: input.message,
-        service: input.service || null,
-        sourcePath: input.sourcePath.split(/[?#]/)[0],
-        locale: input.locale,
-        attribution: attribution.success ? attribution.data : undefined,
-      },
-      select: { receipt: true },
-    });
-    return Response.json(lead, { status: 201 });
+    const notify = await baleAlertsEnabled();
+    const lead = await database()
+      .lead.create({
+        data: {
+          receipt: "RY-" + randomBytes(6).toString("hex").toUpperCase(),
+          requestKey: input.requestKey,
+          name: input.name,
+          email: input.email || null,
+          phone: input.phone || null,
+          message: input.message,
+          service: input.service || null,
+          sourcePath: input.sourcePath.split(/[?#]/)[0],
+          locale: input.locale,
+          attribution: attribution.success ? attribution.data : undefined,
+          baleNotification: notify ? { create: {} } : undefined,
+        },
+        select: { id: true, receipt: true },
+      })
+      .catch(async (error: unknown) => {
+        // Another request with this key may have committed since the first lookup.
+        if (
+          error &&
+          typeof error === "object" &&
+          "code" in error &&
+          error.code === "P2002"
+        ) {
+          const saved = await database().lead.findUnique({
+            where: { requestKey: input.requestKey },
+            select: { receipt: true },
+          });
+          if (saved) return saved;
+        }
+        throw error;
+      });
+    if (!("id" in lead)) return Response.json(lead);
+    if (notify) after(() => deliverBaleNotification(lead.id));
+    return Response.json({ receipt: lead.receipt }, { status: 201 });
   } catch (error) {
     const status = error instanceof HttpError ? error.status : 503;
     if (status === 503 || status === 422 || status === 429)

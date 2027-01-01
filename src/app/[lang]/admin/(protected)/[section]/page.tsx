@@ -2,6 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { locales } from "@/lib/content-rules";
 import { database } from "@/server/db";
+import { baleConfigured } from "@/server/bale";
 import { listPublishedContent, siteSettings } from "@/server/content";
 import { PortfolioProjectsWorkspace } from "@/components/admin/PortfolioProjectsWorkspace";
 import { PortfolioDisplayFields } from "@/components/admin/PortfolioDisplayFields";
@@ -203,6 +204,7 @@ export default async function AdminSection({
       initialStatus={status}
       initialItem={initialItem}
       newEntry={newEntry}
+      baleReady={section === "settings" && baleConfigured()}
       workExamplesSetting={
         isProject && isAdmin
             ? Boolean((await siteSettings())["portfolio.workExamples"] ??

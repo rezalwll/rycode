@@ -608,10 +608,13 @@ export async function POST(request: Request, context: Context) {
             "social.telegram",
             "social.bale",
             "social.eitaa",
+            "notifications.bale",
           ]),
           value: z.string().trim().max(500),
         })
         .parse(raw);
+      if (input.key === "notifications.bale")
+        z.enum(["on", "off"]).parse(input.value);
       if (input.key.startsWith("social.") && input.value) {
         const domains: Record<string, string[]> = {
           "social.instagram": ["instagram.com", "www.instagram.com"],

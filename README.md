@@ -61,6 +61,20 @@ Set `VERIFY_URL` to the running server URL when using a different port.
 Both verification scripts cover English and Persian routes, including missing
 pages. The locale check also validates translated copy, metadata and links.
 
+## Bale inquiry alerts
+
+Start a private chat with your bot and verify the recipient's numeric chat ID
+using the bot's getUpdates response. Set `BALE_BOT_TOKEN` and `BALE_CHAT_ID`
+in the server's private runtime environment. Apply `npm run db:migrate` and
+restart the app. Keep both values out of client variables and version control.
+
+With both values configured, new inquiries send the full contact details,
+message and recorded attribution to the administrator. Admin settings can
+disable delivery. Existing inquiries are never backfilled. The running Node
+server retries failed deliveries from PostgreSQL after 1, 5, 15, 60, 240 and
+720 minutes. Inspect the form logs for `bale-sent`, `bale-retry` or
+`bale-delivery-failed`. Removing a lead also cancels its pending job.
+
 ## Branding and source
 
 - `src/components/BrandLogo.tsx` renders the shared uppercase RYCODE STUDIO identity.

@@ -120,10 +120,19 @@ model Lead {
   status LeadStatus @default(NEW)
   attribution Json?
   notes LeadNote[]
+  baleNotification BaleNotification?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@index([status, createdAt])
   @@index([createdAt])
+}
+model BaleNotification {
+  leadId String @id
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  nextAttemptAt DateTime @default(now())
+  attempts Int @default(0)
+  nextPart Int @default(0)
+  @@index([nextAttemptAt])
 }
 model LeadNote {
   id String @id @default(uuid())

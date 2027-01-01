@@ -708,6 +708,7 @@ export function AdminWorkspace({
   initialStatus,
   initialItem,
   newEntry,
+  baleReady,
   workExamplesSetting,
 }: {
   section: string;
@@ -715,6 +716,7 @@ export function AdminWorkspace({
   initialStatus: string;
   initialItem?: string;
   newEntry: boolean;
+  baleReady?: boolean;
   workExamplesSetting?: boolean;
 }) {
   const router = useRouter();
@@ -1191,6 +1193,32 @@ export function AdminWorkspace({
       {section === "media" && <MediaLibrary />}
       {!loading && !listError && section === "settings" && (
         <div className={styles.panel}>
+          <form
+            key={`bale-${reload}`}
+            className={styles.toolbar}
+            onSubmit={(e) => submit(e, (form) => ({
+              key: "notifications.bale",
+              value: form.get("value"),
+            }))}
+          >
+            <label style={{ flex: 1 }}>
+              اعلان درخواست‌های جدید در بله
+              <select
+                name="value"
+                disabled={!baleReady}
+                defaultValue={
+                  !baleReady || rows.find((row) => row.key === "notifications.bale")?.value === "off"
+                    ? "off"
+                    : "on"
+                }
+              >
+                <option value="on">ارسال اطلاعات کامل درخواست</option>
+                <option value="off">خاموش</option>
+              </select>
+              {!baleReady && <small>اتصال بازوی بله روی سرور تنظیم نشده است.</small>}
+            </label>
+            <button disabled={!baleReady}>ذخیره</button>
+          </form>
           {[
             "contact.phone",
             "contact.email",
