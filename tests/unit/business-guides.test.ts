@@ -12,7 +12,7 @@ describe("Business journal publication content", () => {
     for (const guide of businessGuides) {
       await access(
         new URL(
-          "../../public/brand/journal/business/" + guide.cover + ".png",
+          "../../public/brand/journal/business/" + guide.cover + ".webp",
           import.meta.url,
         ),
       );
@@ -32,7 +32,7 @@ describe("Business journal publication content", () => {
             slug: guide.slug,
             status: "PUBLISHED",
             serviceId: guide.serviceId,
-            featuredImage: "/brand/journal/business/" + guide.cover + ".png",
+            featuredImage: "/brand/journal/business/" + guide.cover + ".webp",
             translations: (["fa", "en"] as const).map((language) => ({
               locale: language,
               approved: true,

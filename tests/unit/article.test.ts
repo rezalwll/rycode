@@ -81,7 +81,7 @@ describe("Developer article documents", () => {
           kind: "ARTICLE",
           slug: sample.slug,
           status: "PUBLISHED",
-          featuredImage: "/brand/journal/" + sample.cover + ".svg",
+          featuredImage: "/brand/og-card.png",
           sample: true,
           featured: true,
           translations: [

@@ -123,31 +123,12 @@
   transform-origin: center top;
   will-change: transform;
 }
-
-/* Both the resting caption and alternate hover preview sit on photography. */
-.rycode-public main .framer-7wCKM .framer-text {
-  color: #fff !important;
-  --framer-text-color: #fff;
-  text-shadow: 0 2px 14px rgb(0 0 0 / 35%);
-}
-.rycode-public main .framer-7wCKM .framer-10vim37 {
-  background: linear-gradient(
-    180deg,
-    rgb(0 0 0 / 15%),
-    rgb(0 0 0 / 12%) 40%,
-    rgb(0 0 0 / 70%)
-  );
-}
 .rycode-public .framer-nc16a8 .framer-u10ewl {
   opacity: 0.14;
   pointer-events: none;
 }
 .rycode-public .framer-nc16a8 .framer-u10ewl img {
   filter: hue-rotate(68deg) saturate(1.35);
-}
-.rycode-public .services-overview .watermark {
-  color: #8c5cff;
-  opacity: 0.16;
 }
 
 .rycode-public .framer-obWCA .framer-14jkp0r .framer-text {
@@ -228,16 +209,6 @@
   }
 }
 .rycode-public .framer-obWCA:not(.framer-v-18sfddm) .framer-1oado6a {
-  background-color: var(--button-hover) !important;
-}
-/* Article-card labels remain readable on their white surface during hover. */
-.rycode-public main a:is(:hover, :focus-visible) .framer-wqubC .framer-text {
-  color: var(--ui-ink) !important;
-}
-.rycode-public .framer-obWCA.framer-v-18sfddm {
-  transition: background-color 480ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.rycode-public .framer-obWCA.framer-v-18sfddm:is(:hover, :focus-visible) {
   background-color: var(--button-hover) !important;
 }
 

@@ -9,7 +9,6 @@
     "start": "next start --hostname 127.0.0.1 --port 3014",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint src --max-warnings 0",
-    "reference": "node scripts/capture-reference.mjs",
     "postinstall": "prisma generate",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate deploy",

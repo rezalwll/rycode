@@ -84,13 +84,11 @@ export function ScrollEffects() {
     window.addEventListener("popstate", stopInertia, true);
 
     let frame = 0;
-    const hero = document.querySelector<HTMLElement>(".framer-15gz4dg");
     const intro = document.querySelector<HTMLElement>(".home-intro");
     const videoHero = intro?.querySelector<HTMLElement>(".rycode-hero-source");
     const videoFrame = videoHero?.querySelector<HTMLElement>(".hero-frame");
     let introTop = 0;
     let heroHeight = 1;
-    let parallaxOffset: number | undefined;
     let lastProgress = -1;
     const measure = () => {
       introTop = intro ? intro.getBoundingClientRect().top + window.scrollY : 0;
@@ -101,18 +99,10 @@ export function ScrollEffects() {
     if (videoHero) resize.observe(videoHero);
     const tick = (time: number) => {
       scroll.raf(time);
-      const offset = hero || videoFrame ? window.scrollY : 0;
-      if (hero) {
-        const nextOffset = -Math.min(offset, innerHeight * 2) * 0.2;
-        if (nextOffset !== parallaxOffset) {
-          hero.style.transform = `translateY(${nextOffset}px)`;
-          parallaxOffset = nextOffset;
-        }
-      }
       if (videoFrame) {
         const progress = Math.max(
           0,
-          Math.min(1, (offset - introTop) / (heroHeight * 0.9)),
+          Math.min(1, (window.scrollY - introTop) / (heroHeight * 0.9)),
         );
         if (Math.abs(progress - lastProgress) > 0.0001) {
           videoFrame.style.transform = progress
@@ -131,7 +121,6 @@ export function ScrollEffects() {
       removeClickListener();
       window.removeEventListener("keydown", stopInertia, true);
       window.removeEventListener("popstate", stopInertia, true);
-      if (hero) hero.style.transform = "none";
       if (videoFrame) videoFrame.style.transform = "none";
     };
   }, [pathname]);

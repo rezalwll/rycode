@@ -1,7 +1,6 @@
 /* Home backgrounds follow the supplied RYCODE reference page. */
 .home-colorful {
   --home-canvas: var(--ui-surface-muted);
-  --home-dark: #1a1a1a;
   --home-surface: var(--ui-surface);
   --home-ink: var(--ui-ink);
   --home-muted: var(--ui-muted);
@@ -176,8 +175,4 @@
 .rycode-public .home-colorful #blog-preview,
 .rycode-public .home-colorful #home-faq > section {
   background: var(--home-canvas);
-}
-.rycode-public .home-colorful .framer-g3n3eu,
-.rycode-public .home-colorful .framer-y8np0u {
-  background: var(--home-dark);
 }

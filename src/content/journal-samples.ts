@@ -38,7 +38,6 @@ type Sample = {
   tags: string[];
   title: string;
   summary: string;
-  cover: string;
   body: RichNode;
 };
 export const journalSamples: Sample[] = [
@@ -49,7 +48,6 @@ export const journalSamples: Sample[] = [
     title: "کدهای غیرهم‌زمان، بدون سردرگمی",
     summary:
       "با یک درخواست ساده شروع می‌کنیم و قدم‌به‌قدم به مدیریت خطا، اجرای موازی و خواناتر کردن async/await می‌رسیم",
-    cover: "javascript",
     body: {
       type: "doc",
       content: [
@@ -126,7 +124,6 @@ export const journalSamples: Sample[] = [
     title: "State را ساده نگه داریم؛ کامپوننت‌های قابل‌فهم‌تر",
     summary:
       "چه داده‌ای واقعاً باید state باشد؟ یک نمونه کوچک برای جدا کردن داده اصلی از مقدارهای قابل محاسبه",
-    cover: "react",
     body: {
       type: "doc",
       content: [
@@ -168,7 +165,6 @@ export const journalSamples: Sample[] = [
     title: "مرز سرور و کلاینت در یک صفحه واقعی",
     summary:
       "ساختار یک صفحه را طوری بچینیم که دریافت داده روی سرور بماند و فقط تعامل لازم به مرورگر برسد",
-    cover: "nextjs",
     body: {
       type: "doc",
       content: [
@@ -206,7 +202,6 @@ export const journalSamples: Sample[] = [
     title: "کار با فایل‌ها، خواناتر با pathlib",
     summary:
       "مسیرها را به جای رشته‌های پراکنده، به شکل شیء مدیریت کنیم و ورودی و خروجی فایل را روشن‌تر بنویسیم",
-    cover: "python",
     body: {
       type: "doc",
       content: [
@@ -243,7 +238,6 @@ export const journalSamples: Sample[] = [
     title: "فرم‌هایی که با کیبورد هم خوب کار می‌کنند",
     summary:
       "از label واقعی و پیام خطای روشن تا فوکوس قابل‌دیدن؛ چند جزئیات کوچک که فرم را قابل‌استفاده‌تر می‌کنند",
-    cover: "frontend",
     body: {
       type: "doc",
       content: [
@@ -279,7 +273,6 @@ export const journalSamples: Sample[] = [
     title: "مرز API؛ جایی که داده باید بررسی شود",
     summary:
       "یک قرارداد کوچک برای اعتبارسنجی ورودی و پاسخ خطای قابل فهم در مسیرهای سمت سرور",
-    cover: "backend",
     body: {
       type: "doc",
       content: [
@@ -318,7 +311,6 @@ export const journalSamples: Sample[] = [
     title: "قبل از کامیت، تغییرات را واقعاً ببینیم",
     summary:
       "یک گردش کار کوتاه برای بررسی diff، اجرای بررسی‌های مرتبط و ساختن کامیت‌های روشن و قابل مرور",
-    cover: "tools",
     body: {
       type: "doc",
       content: [
@@ -356,7 +348,6 @@ export const journalSamples: Sample[] = [
     title: "کد تولیدشده با AI را چطور مرور کنیم؟",
     summary:
       "از بررسی فرض‌ها و ورودی‌های مرزی تا آزمایش رفتار واقعی؛ یک چک‌لیست کوتاه برای مرور کد",
-    cover: "ai",
     body: {
       type: "doc",
       content: [

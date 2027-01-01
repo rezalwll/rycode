@@ -6,16 +6,6 @@ import styles from "./ServiceArtwork.module.css";
 type Bounds = [left: number, top: number, width: number, height: number];
 
 // Frame the screen inside each mockup. The source art remains usable elsewhere.
-const channelCrops: Record<string, Bounds> = {
-  build: [177, 219, 544, 343],
-  connect: [158, 236, 582, 311],
-  continue: [251, 247, 398, 307],
-  data: [220, 219, 455, 344],
-  grow: [154, 240, 543, 287],
-  rescue: [246, 280, 409, 224],
-  software: [253, 247, 393, 309],
-};
-
 const homeCrops: Record<string, Bounds> = {
   "custom-excel": [90, 66, 710, 378],
   "reporting-dashboard": [55, 58, 841, 434],
@@ -25,7 +15,6 @@ const homeCrops: Record<string, Bounds> = {
   "workflow-automation": [253, 54, 396, 391],
 };
 
-const channelPrefix = "/brand/channel-services/capabilities/";
 const homePrefix = "/brand/home-service-cards/";
 
 export function ServiceArtwork({
@@ -39,12 +28,10 @@ export function ServiceArtwork({
   sizes: string;
   framing?: "screen" | "card";
 }) {
-  const isChannel = src.startsWith(channelPrefix);
   const isHome = src.startsWith(homePrefix);
   const file = src.slice(src.lastIndexOf("/") + 1).replace(/\.webp$/, "");
-  const crops = isChannel ? channelCrops : homeCrops;
   const bounds =
-    framing === "screen" && (isChannel || isHome) ? crops[file] : undefined;
+    framing === "screen" && isHome ? homeCrops[file] : undefined;
   const frameClass = `${styles.frame} ${className}`;
 
   if (!bounds) {
@@ -65,7 +52,7 @@ export function ServiceArtwork({
   }
 
   const [left, top, width, height] = bounds;
-  const [sourceWidth, sourceHeight] = isChannel ? [900, 760] : [896, 504];
+  const [sourceWidth, sourceHeight] = [896, 504];
   const cropStyle = {
     "--crop-ratio": width / height,
     "--source-width": `${(sourceWidth / width) * 100}%`,

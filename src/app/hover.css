@@ -30,52 +30,14 @@
   text-decoration-line: none !important;
 }
 
-.framer-fR17n .framer-zvnvf1,
-.framer-ez4Wr .framer-tnk03u,
-.framer-Asbdw .framer-cnaow8,
-.framer-rlCr3 .framer-1x99mq8 {
-  display: none;
-}
-
-.framer-ez4Wr.framer-v-c40k20:is(:hover, :focus-visible) .framer-g86u4c {
-  --szd5nr: #fff !important;
-}
-
 .framer-obWCA:is(.framer-v-1fa7o3w, .framer-v-2zyqfl):is(:hover, :focus-visible) {
   background-color: var(--brand-blue) !important;
 }
 /* Color feedback for captured components. */
-.framer-hFcgW,
-.framer-hFcgW .framer-text,
-.framer-ez4Wr,
-.framer-n76Tz .framer-text,
-.framer-fR17n .framer-text,
-.framer-rlt6y .framer-text,
-.framer-16cun4g .framer-text {
+.framer-n76Tz .framer-text {
   transition:
     background-color 0.4s linear,
     color 0.4s linear;
-}
-
-.framer-hFcgW:is(:hover, :focus-visible) {
-  background-color: #fff !important;
-}
-.framer-hFcgW:is(:hover, :focus-visible) .framer-text {
-  color: #1b1b1b !important;
-}
-.framer-obWCA:is(.framer-v-1fa7o3w, .framer-v-ymklat, .framer-v-1d5fd42)
-  .framer-1glyh7l {
-  /* Keep the icon fill within the button. */
-  aspect-ratio: auto;
-  left: auto;
-  right: auto;
-  inset-inline-start: calc(100% - 44px);
-  inset-inline-end: 4px;
-  width: auto;
-}
-.framer-obWCA:is(.framer-v-ymklat, .framer-v-1d5fd42) .framer-1glyh7l {
-  inset-inline-start: calc(100% - 42px);
-  inset-inline-end: 2px;
 }
 .framer-obWCA:is(.framer-v-5x2t3t, .framer-v-2zyqfl) .framer-1glyh7l {
   aspect-ratio: auto;
@@ -98,71 +60,8 @@
 .framer-obWCA .framer-14jkp0r .framer-text {
   transition: color 0.4s linear;
 }
-.framer-ez4Wr.framer-v-c40k20:is(:hover, :focus-visible) {
-  background-color: #000 !important;
-}
-.framer-ez4Wr.framer-v-12429e3:is(:hover, :focus-visible) {
-  background-color: #fff !important;
-}
-.framer-fR17n:is(:hover, :focus-visible) .framer-text,
-.framer-rlt6y:is(:hover, :focus-visible) .framer-text {
-  color: var(--brand-blue) !important;
-}
-a:has(.framer-16cun4g):is(:hover, :focus-visible) .framer-text {
-  color: var(--brand-blue) !important;
-}
 .framer-n76Tz:is(:hover, :focus-visible) .framer-text {
   color: rgb(255 255 255 / 80%) !important;
-}
-.framer-rlt6y .framer-text,
-.framer-16cun4g .framer-text {
-  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-/* Featured article titles and dates share the reference's muted-white hover. */
-.framer-wqubC :is(.framer-qawdxa, .framer-16c1a6a) .framer-text {
-  transition: color 0.4s linear;
-}
-a:is(:hover, :focus-visible)
-  .framer-wqubC
-  :is(.framer-qawdxa, .framer-16c1a6a)
-  .framer-text {
-  color: rgb(255 255 255 / 80%) !important;
-}
-
-/* Desktop work cards blur behind the alternate project preview. */
-.framer-7wCKM .framer-hrddsa {
-  pointer-events: none;
-  bottom: auto;
-  top: 17.608%;
-}
-.framer-7wCKM
-  :is(
-    .framer-1qqezkx,
-    .framer-10vim37,
-    .framer-1oq7wyn,
-    .framer-hrddsa,
-    .framer-6aujbd
-  ) {
-  transition:
-    opacity 360ms var(--interaction-ease),
-    backdrop-filter 360ms var(--interaction-ease),
-    background-color 360ms var(--interaction-ease);
-}
-
-@media (min-width: 1200px) {
-  a:is(:hover, :focus-visible) .framer-7wCKM.framer-v-1f3fcye .framer-10vim37 {
-    backdrop-filter: blur(17px) !important;
-  }
-  a:is(:hover, :focus-visible) .framer-7wCKM.framer-v-1f3fcye .framer-1oq7wyn {
-    opacity: 0 !important;
-  }
-  a:is(:hover, :focus-visible) .framer-7wCKM.framer-v-1f3fcye .framer-hrddsa {
-    opacity: 1 !important;
-  }
-  a:is(:hover, :focus-visible) .framer-7wCKM.framer-v-1f3fcye .framer-6aujbd {
-    background-color: rgb(0 0 0 / 30%) !important;
-  }
 }
 
 /* Article previews use their own captured variants. They are nested in Links,
@@ -201,10 +100,7 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .framer-obWCA *,
   .framer-Irrnf *,
-  .framer-7wCKM *,
-  .framer-X0SPq *,
-  .framer-wqubC *,
-  .framer-fR17n * {
+  .framer-X0SPq * {
     transition: none !important;
   }
 }

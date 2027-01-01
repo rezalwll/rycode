@@ -23,6 +23,12 @@ const publicRoutes = [
 const routes = new Set(publicRoutes.flatMap((route) =>
   ["fa", "en"].map((locale) => localizedHref(route, locale)),
 ));
+// Include current CMS pages alongside the fixed routes and expected 404s.
+const sitemap = await fetch(base + "/sitemap.xml");
+if (!sitemap.ok) throw new Error(`Sitemap: HTTP ${sitemap.status}`);
+const xml = load(await sitemap.text(), { xml: true });
+for (const loc of xml("loc").toArray())
+  routes.add(new URL(xml(loc).text()).pathname);
 const unavailableEnglish = new Set(specialtyServices
   .filter(({ slug }) => slug !== "windows-software-development")
   .map(({ slug }) => localizedHref("/services/" + slug, "en")));
@@ -64,12 +70,13 @@ for (const route of routes) {
     errors.push(`${route}: non-local runtime`);
   $("a[href]").each((_, e) => {
     const href = $(e).attr("href");
-    if (href.startsWith("/")) links.add(href);
+    if (/^\/(assets|brand|fonts)\//.test(href)) assets.add(href);
+    else if (href.startsWith("/")) links.add(href);
   });
-  $("[src]").each((_, e) => {
-    const src = $(e).attr("src");
-    if (src.startsWith("/assets/")) assets.add(src);
-  });
+  for (const match of html.replaceAll(/%2f/gi, "/").matchAll(
+    /\/(?:assets|brand|fonts)\/[\w./-]+\.(?:avif|png|jpe?g|webp|svg|mp4|woff2|ttf)/g,
+  ))
+    assets.add(match[0]);
   documents.set(route, $);
   results.push({
     route,
@@ -122,7 +129,7 @@ for (const path of await files("src")) {
     path === "src/components/blog/CodeBlock.tsx" &&
     source.includes("hljs.highlight(code,");
   const safeLayoutBootstraps =
-    path === "src/app/layout.tsx" &&
+    ["src/app/layout.tsx", "src/app/global-not-found.tsx"].includes(path) &&
     source.includes('import { initializeTheme } from "@/lib/theme-preference";') &&
     !source
       .replace('<script dangerouslySetInnerHTML={{ __html: initializeTheme }} />', "")

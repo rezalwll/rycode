@@ -37,7 +37,6 @@ export default async function Page({
       <div className={styles.workFrame}>
         <WorkHeroSection />
         <PublishedListing
-          kind="PROJECT"
           searchParams={query}
           emptyProjects={examples !== false ? <WorkWorkSection /> : null}
         />

@@ -98,6 +98,5 @@ Email/SMS delivery is not configured. Contact details and Bale, Instagram, Teleg
 destinations are editable in the panel. Staff login is `/admin/login`; there is
 no public account registration. Keep `INDEXABLE=false` until domain/launch approval.
 
-Layout and reference capture tooling originated from the
-[Covix Framer template](https://covix.framer.website/). Historical capture scripts
-in `scripts/` are development utilities and are not loaded in production.
+The original layout was based on the
+[Covix Framer template](https://covix.framer.website/).

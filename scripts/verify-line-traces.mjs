@@ -7,18 +7,15 @@ const routes = JSON.parse(await readFile(".reference/routes.json", "utf8"));
 let documents = 0;
 let traces = 0;
 
-for (const prefix of ["", "/fa"]) {
+for (const prefix of ["", "/en"]) {
   for (const route of routes) {
     const path = prefix + (prefix && route === "/" ? "" : route);
     const response = await fetch(base + path);
-    assert.equal(response.status, route === "/404" ? 404 : 200, path);
+    const retired = route.startsWith("/blog/");
+    assert.equal(response.status, route === "/404" || retired ? 404 : 200, path);
     const $ = load(await response.text());
     const segments = $("[data-line-trace]");
-    const expected = ["/blog", "/404"].includes(route)
-      ? 0
-      : route === "/contact"
-        ? 5
-        : 4;
+    const expected = route === "/contact" ? 5 : /^\/work(?:\/|$)/.test(route) ? 4 : 0;
     assert.equal(segments.length, expected, `${path}: reference line coverage`);
 
     segments.each((_, element) => {
@@ -30,11 +27,13 @@ for (const prefix of ["", "/fa"]) {
         '[data-framer-name^="Line"], [data-framer-name="Layer"]',
       );
       assert.equal(track.length, 1, `${path}: existing reference track`);
-      assert.match(
-        segment.attr("style"),
-        /--trace-desktop:\d+px/,
-        `${path}: loop travel configured`,
-      );
+      // The listing and contact page size their tracks with container CSS.
+      if (route === "/work")
+        assert.equal(segment.closest("[data-work-frame-line]").length, 1, path);
+      else if (route === "/contact")
+        assert.equal(segment.closest(".framer-UUxDN").length, 1, path);
+      else
+        assert.match(segment.attr("style"), /--trace-desktop:\d+px/, path);
       assert.ok(
         !/opacity:0|transform:none/.test(segment.attr("style")),
         `${path}: no frozen capture style`,

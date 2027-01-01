@@ -18,40 +18,6 @@
   font-style: normal;
   font-display: block;
 }
-.language-switch {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  flex: none;
-  min-height: 38px;
-  padding: 8px 12px;
-  border: 1px solid rgb(255 255 255 / 40%);
-  border-radius: 47px;
-  color: #fff;
-  background: transparent;
-  text-decoration: none;
-  font:
-    500 13px/1.2 Arial,
-    sans-serif;
-  transition:
-    color 0.4s linear,
-    background-color 0.4s linear;
-}
-.language-switch:lang(fa) {
-  font-family: "IRANYekan", Tahoma, sans-serif;
-}
-.language-switch:is(:hover, :focus-visible) {
-  color: #1b1b1b;
-  background: #fff;
-}
-.language-switch:focus-visible {
-  outline: 2px solid var(--brand-blue);
-  outline-offset: 4px;
-}
-.framer-ATxvc .framer-uk7nae {
-  gap: 12px;
-}
 html[lang="en"] body,
 html[lang="en"] body * {
   font-family: var(--font-english) !important;
@@ -99,27 +65,17 @@ html[lang="fa"] input[type="email"] {
 [aria-roledescription="carousel"] {
   direction: ltr;
 }
-html[lang="fa"] :is(.rycode-slide, .ticker-item) {
-  direction: rtl;
-}
 html[lang="fa"] :is(
-  .brand-logo, .brand-wordmark, .rycode-wordmark,
+  .brand-logo, .rycode-wordmark,
   .feature-card-tag, .framer-N5z0F h5,
   a[href^="tel:"], a[href^="mailto:"],
   input[type="email"], input[type="url"], input[type="tel"]
 ),
-html[lang="fa"] :is(.brand-logo, .brand-wordmark, .rycode-wordmark, .framer-N5z0F h5) * {
+html[lang="fa"] :is(.brand-logo, .rycode-wordmark, .framer-N5z0F h5) * {
   font-family: var(--font-english) !important;
 }
-html[lang="fa"] .brand-wordmark {
-  direction: ltr;
-  text-align: right;
-}
-html[lang="fa"] .framer-7wCKM .framer-text {
-  text-align: start;
-}
 /* Keep Latin identities and contact values independent of surrounding Persian. */
-:is(.brand-logo, .brand-wordmark, .language-switch),
+.brand-logo,
 a:is([href^="tel:"], [href^="mailto:"]),
 .framer-form-input:is([type="email"], [type="url"], [type="tel"]) {
   unicode-bidi: isolate;
@@ -127,60 +83,18 @@ a:is([href^="tel:"], [href^="mailto:"]),
 html[lang="fa"] a:is([href^="tel:"], [href^="mailto:"]) {
   direction: ltr;
 }
-/* The label starts on the right; the icon and expanding fill finish on the left. */
-html[lang="fa"] .framer-obWCA.framer-v-1fa7o3w {
-  padding-inline: 16px 4px;
-}
-html[lang="fa"] .framer-obWCA:is(.framer-v-ymklat, .framer-v-1d5fd42) {
-  padding-inline: 22px 2px;
-}
 html[lang="fa"] .framer-Irrnf.framer-v-1wjqi8p {
   padding-inline: 24px 4px;
 }
 html[lang="fa"]
   :is(
     .framer-obWCA .framer-vweyvw,
-    .framer-Irrnf .framer-1akqox4,
-    .framer-ez4Wr
+    .framer-Irrnf .framer-1akqox4
   ) {
   scale: -1 1;
 }
-html[lang="fa"] .framer-cc7aC::after {
-  transform-origin: right;
-}
-html[lang="fa"] .framer-nc16a8 .framer-5vpldf {
-  column-gap: 24px;
-}
 html[lang="fa"] .framer-nc16a8 [data-localized-split] {
   text-align: start !important;
-}
-/* Persian navigation and legal labels are wider than their English originals. */
-html[lang="fa"] .framer-CoplX :is(.framer-ysjwqo, .framer-18f0cg1) {
-  width: max-content;
-  max-width: none;
-}
-html[lang="fa"] .framer-CoplX :is(.framer-15h5s5j, .framer-1yeaahq) {
-  width: max-content;
-}
-html[lang="fa"] .framer-CoplX .framer-1kx7ns8 {
-  flex: 0 1 auto;
-  width: auto;
-  max-width: none;
-  padding-inline: 0;
-  flex-wrap: wrap;
-  row-gap: 12px;
-}
-html[lang="fa"] .framer-HujZo .framer-swkk2m {
-  white-space: normal;
-  min-width: 0;
-  flex: 1;
-  width: auto;
-}
-@media (max-width: 767px) {
-  html[lang="fa"] .framer-CoplX .framer-1kx7ns8 {
-    max-width: 100%;
-    column-gap: 16px;
-  }
 }
 html[lang="fa"]
   .framer-KWZQu
@@ -202,30 +116,4 @@ html[lang="fa"]
    Persian label independently of the number's writing direction. */
 html[lang="fa"] .framer-KWZQu .framer-dw2jep .framer-text {
   text-align: right;
-}
-/* The reference service cards use these compact vertical metrics. The global
-   Persian line-height remains generous elsewhere for readable RTL copy. */
-html[lang="fa"] .framer-y8np0u .framer-d34t68 .framer-text {
-  line-height: 100px !important;
-}
-html[lang="fa"] .framer-y8np0u .framer-146p3zs .framer-text {
-  line-height: 35.2px !important;
-}
-html[lang="fa"] .framer-y8np0u .framer-1e1h34l .framer-text {
-  line-height: 19.6px !important;
-}
-html[lang="fa"] .framer-y8np0u .framer-1ggwkfr .framer-text {
-  line-height: 31.2px !important;
-}
-html[lang="fa"] .framer-y8np0u .framer-14jkp0r .framer-text {
-  line-height: 24px !important;
-}
-@media (max-width: 767px) {
-  .framer-ATxvc .framer-uk7nae {
-    gap: 10px;
-  }
-  .language-switch {
-    min-height: 36px;
-    padding: 7px 10px;
-  }
 }

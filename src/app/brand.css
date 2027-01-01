@@ -93,30 +93,12 @@
   font-size: 12.4cqw;
   justify-content: center;
 }
-.framer-CoplX .framer-157dvl2 {
-  container-type: inline-size;
-}
 .brand-logo--footer .brand-logo__emblem {
   height: 1.2em;
   width: 0.85em;
 }
-.framer-N5z0F h5 {
-  font-family: var(--font-english) !important;
-  direction: ltr;
-  unicode-bidi: isolate;
-}
-
-@media (min-width: 768px) {
-  .framer-HujZo .framer-1nayp60 h1 {
-    font-size: clamp(70px, 8.8vw, 126px);
-    white-space: nowrap;
-  }
-}
 
 @media (max-width: 767px) {
-  .framer-N5z0F h5 {
-    font-size: clamp(12px, 4vw, 20px);
-  }
   .brand-logo--ticker {
     font-size: 31px;
   }

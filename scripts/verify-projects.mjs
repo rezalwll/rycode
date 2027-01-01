@@ -30,18 +30,14 @@ for (const prefix of ["", "/en"]) {
       project.images.map((image) => image.local),
       `${path}: the four reference gallery images in source order`,
     );
-    assert.equal(
-      $("[data-tone]").attr("data-tone"),
-      "dark",
-      `${path}: dark project ticker`,
-    );
+    assert.equal($("footer#site-footer nav.rycode-footer-nav").length, 1, `${path}: footer navigation`);
     assert.equal(
       section
         .find("a")
         .filter((_, e) =>
           $(e)
             .text()
-            .includes(prefix ? "View All Work" : "همه پروژه‌ها"),
+            .includes(prefix ? "View all projects" : "همه پروژه‌ها"),
         )
         .attr("href"),
       `${prefix}/work`,
@@ -79,12 +75,17 @@ for (const prefix of ["", "/en"]) {
   const links = $('[data-framer-name="Work Section"] > div a[href]')
     .toArray()
     .map((e) => $(e).attr("href"));
-  assert.deepEqual(
-    links,
-    projects.map((p) => prefix + p.route),
-    `${prefix}/work: six project destinations`,
-  );
-  assert.equal($("[data-tone]").attr("data-tone"), "dark");
+  if ($("[data-project-cards]").length) {
+    assert.ok(links.length, "Published project cards");
+    assert.equal(new Set(links).size, links.length, "Unique project destinations");
+    for (const href of links) {
+      assert.match(href, /^\/(?:en\/)?work\/[^/]+$/);
+      assert.equal((await fetch(base + href)).status, 200, href);
+    }
+  } else {
+    assert.deepEqual(links, projects.map((p) => prefix + p.route), "Fallback projects");
+  }
+  assert.equal($("footer#site-footer nav.rycode-footer-nav").length, 1);
   documents++;
 }
 console.log(
