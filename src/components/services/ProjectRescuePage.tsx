@@ -40,19 +40,9 @@ const sectionLinks = [
 const serviceImageSizes =
   "(max-width: 760px) 28vw, 160px";
 
-function InquiryLink({
-  children,
-  urgent = false,
-}: {
-  children: ReactNode;
-  urgent?: boolean;
-}) {
+function InquiryLink({ children }: { children: ReactNode }) {
   return (
-    <Link
-      data-fill-button
-      className={urgent ? styles.urgentAction : undefined}
-      href={inquiryHref}
-    >
+    <Link data-fill-button href={inquiryHref}>
       {children}
       <ArrowUpLeft size={17} aria-hidden="true" />
     </Link>
@@ -289,7 +279,9 @@ export async function ProjectRescuePage() {
                     );
                   })}
                 </dl>
-                <InquiryLink>{action}</InquiryLink>
+                <Link href={inquiryHref} data-secondary-action>
+                  {action}
+                </Link>
               </article>
             ))}
           </div>
@@ -302,6 +294,9 @@ export async function ProjectRescuePage() {
                 <h3>{copy.rebuild.title}</h3>
                 <p>{copy.rebuild.summary}</p>
               </div>
+              <Link href={inquiryHref} data-secondary-action>
+                {copy.rebuild.action}
+              </Link>
             </article>
             <article
               className={`${styles.inquiryNote} ${styles.inquiryUrgent}`}
@@ -314,7 +309,9 @@ export async function ProjectRescuePage() {
                 <h3>{copy.urgent.title}</h3>
                 <p>{copy.urgent.summary}</p>
               </div>
-              <InquiryLink urgent>{copy.urgent.action}</InquiryLink>
+              <Link href={inquiryHref} data-secondary-action>
+                {copy.urgent.action}
+              </Link>
             </article>
           </div>
         </section>
