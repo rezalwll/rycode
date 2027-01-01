@@ -18,7 +18,7 @@
 
 .links img {
   display: block;
-  inline-size: min(32px, 100%);
+  inline-size: min(26px, 100%);
   block-size: auto;
   aspect-ratio: 1;
 }
