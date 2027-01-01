@@ -91,9 +91,6 @@
 
 .visual img {
   object-fit: cover;
-  object-position: right 55%;
-  transform: scale(1.29);
-  transform-origin: right 56%;
 }
 
 :global(.dark) .visual img {
@@ -135,14 +132,6 @@
       "features"
       / minmax(0, 1fr);
     row-gap: 20px;
-  }
-
-  .visual {
-    aspect-ratio: 1.55;
-  }
-
-  .visual img {
-    transform: scale(1.14);
   }
 
   .features {

@@ -50,10 +50,10 @@ export function WebsiteDesignHero({
         </div>
         <div className={styles.visual} aria-hidden="true">
           <Image
-            src="/brand/website-design/hero-background.webp"
+            src="/brand/website-design/hero-portfolio.webp"
             alt=""
             fill
-            sizes="(max-width: 720px) 100vw, (max-width: 899px) 710px, 680px"
+            sizes="(max-width: 660px) calc(100vw - 40px), (max-width: 899px) 620px, (max-width: 1200px) 46vw, 544px"
             fetchPriority="high"
             loading="eager"
           />
