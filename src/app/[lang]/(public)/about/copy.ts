@@ -55,7 +55,7 @@ export const aboutCopy = {
       "فکر، دقت و تصمیم‌های درست هم هست ما توی رایکد اول مسئله رو می‌فهمیم، راه مناسب رو پیدا می‌کنیم و چیزی می‌سازیم که واقعاً به کار بیاد",
     photoAlts: [
       "میز کار چوبی و صندلی سبز در فضای روشن کنار پنجره",
-      "لپ‌تاپ با صفحه کدنویسی روی میز کار",
+      "سایت نوتاوا روی لپ‌تاپ",
     ],
     photoNote: "اول مسئله، بعد راه‌حل",
     contact: "بیا درباره پروژه‌ات حرف بزنیم",
@@ -180,7 +180,7 @@ export const aboutCopy = {
       "It takes thought, care, and good decisions At RYCODE, we start by understanding the problem, find the right approach, and build something people can use",
     photoAlts: [
       "A wooden desk and green chair in a sunlit workspace",
-      "A laptop showing code on a wooden desk",
+      "The Notava website on a laptop",
     ],
     photoNote: "Start with the problem",
     contact: "Let’s talk about your project",

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import { BrandBanner } from "@/components/content/BrandBanner";
 import {
@@ -64,9 +65,9 @@ export function SeoGrowthPage() {
             </div>
           </div>
           <div className={styles.heroImage}>
-            <Image
+            <DeviceImage
               src="/brand/seo-growth/search-analysis.webp"
-              alt="لپ‌تاپ با تحلیل جست‌وجو کنار نقشه صفحات سایت"
+              alt="سایت رشدآهنگ روی لپ‌تاپ کنار نقشه صفحات سایت"
               fill
               unoptimized
               preload
@@ -215,7 +216,7 @@ export function SeoGrowthPage() {
           </div>
           <div className={styles.estimateImage}>
             {/* Estimating photograph from the Margin Growth Framer template. */}
-            <Image
+            <DeviceImage
               src="/brand/seo-growth/project-estimate.webp"
               alt=""
               fill

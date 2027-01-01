@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import { ActionBannerArt } from "@/components/content/ActionBannerArt";
 import { serviceCards } from "@/content/service-cards";
@@ -127,7 +128,7 @@ export function ChannelServicesPage({
             </div>
           </div>
           <div className={styles.heroArt}>
-            <Image
+            <DeviceImage
               src="/brand/channel-services/hero-workspace.webp"
               alt=""
               fill

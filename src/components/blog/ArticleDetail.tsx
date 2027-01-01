@@ -1,3 +1,4 @@
+import { JournalImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import { Clock3, CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import type { PublicContent } from "@/server/content";
@@ -143,7 +144,8 @@ export async function ArticleDetail({
       </header>
       {content.image && (
         <figure className={styles.articleCover}>
-          <img
+          <JournalImage
+            locale={locale}
             src={content.image}
             alt={content.imageAlt || content.title}
             width={1200}

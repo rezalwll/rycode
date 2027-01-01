@@ -1,0 +1,70 @@
+.frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: var(--scene-ratio);
+}
+
+.frame.fill,
+.viewport,
+.layer {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+.viewport {
+  container-type: size;
+  pointer-events: none;
+}
+
+/* Crop the photo and its displays together, including in narrow card layouts. */
+.photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100cqw, calc(100cqh * var(--scene-ratio)));
+  aspect-ratio: var(--scene-ratio);
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.photo[data-contain] {
+  width: min(100cqw, calc(100cqh * var(--scene-ratio)));
+}
+
+.frame .photo > img,
+.frame .screen > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  border-radius: 0;
+}
+
+.screen {
+  position: absolute;
+  width: 100%;
+  transform-origin: left top;
+  background-color: #152131;
+  overflow: hidden;
+}
+
+.screen[data-screen="mobile"] {
+  border-radius: 12% / 6%;
+}
+
+.layer[data-soft-focus] {
+  filter: blur(0.9cqw) brightness(0.65);
+  opacity: 0.8;
+}
+
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, #fff2, transparent 47%, #091d3912);
+}

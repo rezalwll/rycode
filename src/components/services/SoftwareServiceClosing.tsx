@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import styles from "./SoftwareServiceClosing.module.css";
 
@@ -27,7 +27,7 @@ export function SoftwareServiceClosing({
           </Link>
         </div>
         <div className={styles.art} aria-hidden="true">
-          <Image
+          <DeviceImage
             src="/brand/project-rescue/hero-code-desk.webp"
             alt=""
             fill

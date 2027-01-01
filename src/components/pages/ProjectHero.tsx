@@ -6,22 +6,6 @@ import type { PublicContent } from "@/server/content";
 import styles from "./ProjectDetail.module.css";
 
 const portfolio = "/brand/portfolio";
-const desktopCaptureSlugs = new Set([
-  "agnia",
-  "ara",
-  "chidar",
-  "didman",
-  "mist",
-  "notava",
-  "parnian",
-  "pooliva",
-  "rokhnama",
-  "roshdahang",
-  "sabina",
-  "tabara",
-  "veloura",
-  "zarvad",
-]);
 
 export function ProjectHero({
   content,
@@ -38,14 +22,8 @@ export function ProjectHero({
 }) {
   const fa = locale === "fa";
   const dir = fa ? "rtl" : "ltr";
-  const { slug, title, category, image, imageAlt, project } = content;
-  const firstDesktop = desktop[0];
-  // Use the dedicated capture for the shipped gallery. Honor CMS replacements.
-  const desktopImage =
-    desktopCaptureSlugs.has(slug) &&
-    firstDesktop === `${portfolio}/${slug}/01.webp`
-      ? `${portfolio}/desktop-views/${slug}.webp`
-      : firstDesktop;
+  const { title, category, image, imageAlt, project } = content;
+  const desktopImage = desktop[0];
   const primaryImage = desktopImage || image;
   const featuredMobile = `${portfolio}/sabina/mobile/03.jpg`;
   const hasFeaturedMobile =

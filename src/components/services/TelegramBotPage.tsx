@@ -118,7 +118,7 @@ export function TelegramBotPage() {
               </div>
               <ServicePhoto
                 src="/brand/service-editorial/telegram-order-workflow.webp"
-                alt="نمونه ثبت سفارش در گفت‌وگوی موبایل و بررسی همان سفارش در پنل لپ‌تاپ"
+                alt="نمای موبایل و دسکتاپ فروشگاه چیدار"
               />
             </div>
             <div className={styles.panelPair}>

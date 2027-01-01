@@ -11,6 +11,7 @@ import {
   Workflow,
 } from "lucide-react";
 import Image from "next/image";
+import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import { ProjectInvite } from "@/components/content/ProjectInvite";
 import { DisclosureIcon } from "@/components/content/DisclosureIcon";
@@ -124,7 +125,7 @@ export default async function AboutPage() {
           </div>
           <div className={styles.detailFrame}>
             <div className={`${styles.photo} ${styles.detailPhoto}`}>
-              <Image
+              <DeviceImage
                 src="/brand/project-rescue/code-workspace.webp"
                 alt={copy.photoAlts[1]}
                 fill

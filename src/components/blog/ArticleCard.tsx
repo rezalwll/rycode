@@ -1,3 +1,4 @@
+import { JournalImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -39,7 +40,8 @@ export function ArticleCard({
       >
         <div className={styles.cardImage}>
           {article.image ? (
-            <img
+            <JournalImage
+              locale={locale}
               src={article.image}
               alt={article.imageAlt || article.title}
               width={960}

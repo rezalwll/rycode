@@ -608,21 +608,6 @@
   mask-image: linear-gradient(to right, #000 72%, transparent 100%);
 }
 
-.closingArt img {
-  object-fit: cover;
-  object-position: center;
-}
-
-.closingArt::after {
-  position: absolute;
-  inset: -72% 11% 10% -25%;
-  border: 1px solid rgb(248 251 255 / 78%);
-  border-radius: 50%;
-  mask-image: linear-gradient(to right, transparent 67%, #000 89%);
-  pointer-events: none;
-  content: "";
-}
-
 @media (max-width: 1023px) {
   .steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -640,7 +625,11 @@
   }
 
   .closingArt {
-    opacity: 0.24;
+    position: relative;
+    grid-row: 1;
+    inline-size: 100%;
+    aspect-ratio: 2 / 1;
+    mask-image: linear-gradient(to bottom, #000 87%, transparent);
   }
 
   .closingCopy {

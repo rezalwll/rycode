@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import {
   ArrowUpLeft,
@@ -106,7 +107,7 @@ export function SoftwareServicePage() {
             </div>
           </div>
           <figure className={styles.heroVisual}>
-            <Image
+            <DeviceImage
               className={styles.heroPhoto}
               src="/brand/software-service/desktop-workspace.webp"
               alt="مانیتور و میز کار در نور پنجره"
@@ -282,7 +283,7 @@ export function SoftwareServicePage() {
           className={styles.examples}
           aria-labelledby="software-examples-title"
         >
-          <Image
+          <DeviceImage
             className={styles.photo}
             src="/brand/software-service/phone-and-notebook.webp"
             alt="گوشی و دفترچه روی میز کار"

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -39,7 +39,7 @@ type Artwork = {
 const websiteArtwork = {
   shop: {
     src: "/brand/home-service-cards/online-store.webp",
-    alt: "نمونه فروشگاه لوازم خانه با کارت‌های محصول و سبد خرید",
+    alt: "نمای فروشگاه پوشاک سابینا",
   },
   customSite: {
     src: "/brand/portfolio/desktop-views/chidar.webp",
@@ -103,7 +103,7 @@ function ArtworkPreview({
 }) {
   return (
     <figure className={`${styles.artwork} ${frame}`}>
-      <Image
+      <DeviceImage
         src={artwork.src}
         alt={artwork.alt}
         fill
@@ -295,11 +295,11 @@ export function WebsiteDesignPage() {
           </div>
         </div>
         <div className={styles.closingArt}>
-          <Image
+          <DeviceImage
             src="/brand/website-design/closing-laptop.webp"
-            alt="پیش‌نمایش یک وب‌سایت معماری روی لپ‌تاپ"
+            alt="سایت معماری دیدمان روی لپ‌تاپ"
             fill
-            sizes="(max-width: 840px) 50vw, 490px"
+            sizes="(max-width: 840px) calc(100vw - 40px), 490px"
           />
         </div>
       </section>

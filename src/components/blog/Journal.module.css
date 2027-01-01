@@ -354,7 +354,7 @@
   overflow: hidden;
   background: var(--journal-panel);
 }
-.cardImage > img {
+.cardImage > :is(img, [data-device-scene]) {
   display: block;
   width: 100%;
   height: 100%;
@@ -448,7 +448,7 @@
   grid-area: media;
   aspect-ratio: auto;
 }
-.featureCard .cardImage > :is(img, .coverFallback) {
+.featureCard .cardImage > :is(img, [data-device-scene], .coverFallback) {
   position: absolute;
   inset: 0;
 }
@@ -572,7 +572,7 @@
 .rowCard .cardImage {
   aspect-ratio: auto;
 }
-.rowCard .cardImage > :is(img, .coverFallback) {
+.rowCard .cardImage > :is(img, [data-device-scene], .coverFallback) {
   position: absolute;
   inset: 0;
 }
@@ -668,7 +668,7 @@
 .readingList a:hover {
   color: var(--journal-accent);
 }
-.readingList img,
+.readingList a > :is(img, [data-device-scene]),
 .readingIcon {
   flex: none;
   width: 52px;
@@ -915,7 +915,7 @@
   max-width: 880px;
   margin: clamp(20px, 3vw, 30px) auto var(--public-section-space);
 }
-.articleCover img {
+.articleCover > :is(img, [data-device-scene]) {
   display: block;
   aspect-ratio: 2.1 / 1;
   object-fit: cover;
@@ -1160,7 +1160,7 @@
   .articleCover {
     margin: 28px auto;
   }
-  .articleCover img {
+  .articleCover > :is(img, [data-device-scene]) {
     aspect-ratio: 16 / 10;
   }
   .articleEnd {

@@ -1,3 +1,4 @@
+import { DeviceImage } from "@/components/DeviceImage";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import styles from "./ServiceArtwork.module.css";
@@ -16,11 +17,7 @@ const channelCrops: Record<string, Bounds> = {
 };
 
 const homeCrops: Record<string, Bounds> = {
-  "business-site": [65, 100, 606, 312],
-  "content-work": [65, 88, 764, 333],
   "custom-excel": [90, 66, 710, 378],
-  "landing-redesign": [50, 4, 794, 442],
-  "online-store": [91, 104, 665, 319],
   "reporting-dashboard": [55, 58, 841, 434],
   "stalled-project": [206, 35, 497, 420],
   "technical-seo": [124, 72, 632, 354],
@@ -55,7 +52,7 @@ export function ServiceArtwork({
       <div
         className={framing === "card" ? `${frameClass} ${styles.card}` : frameClass}
       >
-        <Image
+        <DeviceImage
           src={src}
           alt=""
           fill

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { DeviceImage } from "@/components/DeviceImage";
 import { ActionBannerArt } from "@/components/content/ActionBannerArt";
 import { ServicePhoto } from "./ServicePhoto";
 import photoStyles from "./ServicePhoto.module.css";
@@ -65,9 +65,9 @@ export function CorporateWebsitePage() {
           </div>
           <figure className={styles.heroFigure}>
             <div className={styles.heroImage}>
-              <Image
+              <DeviceImage
                 src={corporateWebsiteMeta.image}
-                alt="نمای دسکتاپ و موبایل یک سایت شرکتی صنعتی"
+                alt="نمای دسکتاپ و موبایل سایت معماری دیدمان"
                 fill
                 loading="eager"
                 sizes="(max-width: 760px) min(calc(100vw - 40px), 288px), 416px"

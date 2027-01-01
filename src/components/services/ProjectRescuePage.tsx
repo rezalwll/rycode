@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import { ActionBannerArt } from "@/components/content/ActionBannerArt";
 import type { ReactNode } from "react";
@@ -112,10 +113,10 @@ export async function ProjectRescuePage() {
               </div>
             </div>
             <div className={styles.heroVisual}>
-              <Image
+              <DeviceImage
                 className={styles.heroPhoto}
                 src="/brand/project-rescue/hero-code-desk.webp"
-                alt="لپ‌تاپ با ویرایشگر کد روی میز کار"
+                alt="سایت رخ‌نما روی لپ‌تاپ"
                 fill
                 sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1200px) 44vw, 495px"
                 fetchPriority="high"
@@ -172,7 +173,7 @@ export async function ProjectRescuePage() {
               ({ id, title, summary, highlights, image }) => (
                 <article className={styles.service} key={id} id={id}>
                   <div className={styles.cardImage}>
-                    <Image src={image} alt="" fill sizes={serviceImageSizes} />
+                    <DeviceImage src={image} alt="" fill sizes={serviceImageSizes} />
                   </div>
                   <div className={styles.serviceBody}>
                     <div className={styles.serviceCopy}>
@@ -206,7 +207,7 @@ export async function ProjectRescuePage() {
         <Section id="rescue-incident" title={copy.process.title}>
           <div className={styles.processFeature}>
             <div className={styles.photoBanner}>
-              <Image
+              <DeviceImage
                 src="/brand/project-rescue/process-workspace.webp"
                 alt="فضای کار روشن با میزهای مجهز به مانیتور کنار پنجره"
                 fill

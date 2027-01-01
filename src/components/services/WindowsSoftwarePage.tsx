@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import { ActionBannerArt } from "@/components/content/ActionBannerArt";
 import {
@@ -588,7 +588,7 @@ export async function WindowsSoftwarePage() {
             </Link>
           </div>
           <div className={styles.existingPhoto}>
-            <Image
+            <DeviceImage
               src="/brand/software-service/desktop-workspace.webp"
               alt=""
               fill

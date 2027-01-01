@@ -1,10 +1,10 @@
-import Image from "next/image";
+import { DeviceImage } from "@/components/DeviceImage";
 import styles from "./ServicePhoto.module.css";
 
 export function ServicePhoto({ src, alt }: { src: string; alt: string }) {
   return (
     <div className={styles.photo}>
-      <Image
+      <DeviceImage
         src={src}
         alt={alt}
         fill

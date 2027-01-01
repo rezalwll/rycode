@@ -1,3 +1,4 @@
+import { JournalImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { getTranslations } from "@/lib/i18n-server";
@@ -57,7 +58,7 @@ export async function HomeBlogPreview() {
                     data-article-id={article.id}
                   >
                     <div className={styles.media}>
-                      <img
+                      <JournalImage
                         src={article.image || "/brand/og-card.png"}
                         srcSet={articleImageSources(article.image)}
                         sizes={

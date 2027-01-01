@@ -62,7 +62,7 @@ export function WordPressRepairPage() {
               </div>
               <ServicePhoto
                 src="/brand/service-editorial/wordpress-diagnostics.webp"
-                alt="نمای فروشگاه و ابزارهای عیب‌یابی مرورگر روی صفحه لپ‌تاپ"
+                alt="نمای فروشگاه زرواد روی لپ‌تاپ"
               />
             </div>
             <ol className={styles.steps}>

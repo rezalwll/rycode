@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { DeviceImage } from "@/components/DeviceImage";
 import { ArrowLeft, Check } from "lucide-react";
 import {
   corporateJourneys,
@@ -43,7 +43,7 @@ export function CorporateSiteTypes() {
       <div id="corporate-type-preview" aria-live="polite">
         <article className={styles.typePreview} key={type.title}>
           <figure className={styles.typeImage}>
-            <Image
+            <DeviceImage
               src={type.image}
               alt=""
               fill

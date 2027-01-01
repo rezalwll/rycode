@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { DeviceImage } from "@/components/DeviceImage";
 import { ArrowUpLeft } from "lucide-react";
 import { supportScenarios, supportServices } from "./support-copy";
 import styles from "./SupportServicePage.module.css";
@@ -24,7 +24,7 @@ export function SupportGallery({
           data-active={id === active}
         >
           <div className={styles.galleryImage}>
-            <Image
+            <DeviceImage
               src={image}
               alt=""
               fill
@@ -88,7 +88,7 @@ export function SupportScenarios() {
       >
         <div className={styles.scenarioInner} key={scenario.title}>
           <div className={styles.scenarioPhoto}>
-            <Image
+            <DeviceImage
               src={scenario.image}
               fill
               alt=""

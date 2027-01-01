@@ -52,7 +52,7 @@ export const supportServices = [
     description:
       "وضعیت به‌روزرسانی، دسترسی‌ها و نسخه‌های پشتیبان رو بررسی می‌کنیم دوره نگهداری و روش بازیابی بر اساس پروژه مشخص می‌شن",
     points: ["کنترل دسترسی", "نسخه پشتیبان", "آزمایش بازیابی"],
-    image: "/brand/journal/business/support.png",
+    image: "/brand/journal/business/support.webp",
   },
   {
     id: "development",

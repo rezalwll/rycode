@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, BatteryFull, Menu, Signal, Wifi } from "lucide-react";
+import { ArrowRight, BatteryFull, Signal, Wifi } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useReducedMotionPreference } from "@/components/useReducedMotionPreference";
 import Image from "next/image";
@@ -8,9 +8,7 @@ import { useRef } from "react";
 
 import type { Locale } from "@/lib/i18n";
 import { Link } from "./link";
-import { LogoMark } from "./logo";
 import { referenceCopy } from "./reference-copy";
-import { LogoWordmark } from "./wordmark";
 
 const phoneShowcase = [
   {
@@ -31,7 +29,7 @@ const phoneShowcase = [
   },
   {
     title: "Apps",
-    image: "/brand/source-footer/phone-showcase-app.webp",
+    image: "/brand/portfolio/pooliva/mobile/01.jpg",
     href: "/services/software",
     faHref: "/services/software#software-android",
   },
@@ -105,9 +103,7 @@ export default function Moments({ locale }: { locale: Locale }) {
         <div
           className="moments-phone"
           role="group"
-          aria-label={copyText(
-            "Mobile preview of RYCODE with web design, automation, stores and apps.",
-          )}
+          aria-label={fa ? "نمای موبایل رخ‌نما و خدمات رایکد" : "Rokhnama mobile preview and RYCODE services"}
         >
           <span className="moments-side-button moments-side-silent" />
           <span className="moments-side-button moments-side-volume-one" />
@@ -131,30 +127,9 @@ export default function Moments({ locale }: { locale: Locale }) {
               <span />
             </div>
             <div className="moments-app">
-              <div className="moments-app-header" aria-hidden="true">
-                <div className="moments-app-brand" dir="ltr">
-                  <LogoMark alt="" />
-                  <LogoWordmark />
-                </div>
-                <span className="moments-app-menu">
-                  <Menu />
-                </span>
-              </div>
-              <div className="moments-app-intro" aria-hidden="true">
-                <p className="moments-app-title">
-                  <span>{copyText("From idea,")}</span>
-                  <br />
-                  {copyText("to product")}
-                </p>
-                <p className="moments-app-note">
-                  {copyText(
-                    "The right solution for every challenge. From design and development to automation and growth, we’re with you.",
-                  )}
-                </p>
-              </div>
               <div className="moments-app-hero">
                 <Image
-                  src="/brand/channel-services/hero-workspace.webp"
+                  src="/brand/portfolio/rokhnama/mobile/01.jpg"
                   alt=""
                   fill
                   sizes="(max-width: 432px) 74vw, 320px"

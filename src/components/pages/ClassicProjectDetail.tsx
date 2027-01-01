@@ -1,6 +1,7 @@
 import { ArrowDownLeft, AudioLines } from "lucide-react";
 import { ProgressLink } from "@/components/ProgressLink";
 import { RichContent } from "@/components/content/RichContent";
+import { projectDesktopViews } from "@/lib/project-captures";
 import { articleHeadings } from "@/lib/article";
 import { localizedHref, type Locale } from "@/lib/i18n";
 import { absoluteUrl, jsonLd } from "@/lib/seo";
@@ -22,7 +23,7 @@ export function ClassicProjectDetail({
   const fa = locale === "fa";
   const { title, project, summary, image, body } = content;
   const href = (path: string) => localizedHref(path, locale);
-  const desktop = [...new Set(project?.gallery)];
+  const desktop = projectDesktopViews(content.slug, project?.gallery);
   const gallery = desktop.filter((src) => src !== image);
   const mobile = [...new Set(project?.mobileGallery)];
   const headings = articleHeadings(body).filter(

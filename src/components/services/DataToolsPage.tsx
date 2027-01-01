@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -72,9 +73,10 @@ export function DataToolsPage() {
             </div>
           </div>
           <div className={styles.heroArt}>
-            <Image
+            <DeviceImage
+              contain
               src="/brand/data-tools/excel-workspace.webp"
-              alt="لپ‌تاپ با صفحه اکسل و نمودارهای گزارش"
+              alt="سایت پولیوا روی لپ‌تاپ کنار نمودارهای گزارش"
               fill
               sizes="(max-width: 760px) min(calc(100vw - 40px), 288px), 416px"
               preload
@@ -195,7 +197,7 @@ export function DataToolsPage() {
             </div>
             <ServicePhoto
               src="/brand/capabilities/reporting-dashboard.webp"
-              alt="نمودارهای یک داشبورد گزارش‌گیری روی تبلت در کنار گزارش‌های چاپی"
+              alt="سایت پولیوا روی تبلت کنار گزارش‌های چاپی"
             />
           </div>
           <div className={styles.compareGrid}>

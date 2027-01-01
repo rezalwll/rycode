@@ -1,3 +1,4 @@
+import { JournalImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
@@ -125,7 +126,7 @@ export async function Journal({
           </form>
         </div>
         <figure className={styles.heroVisual}>
-          <img
+          <JournalImage
             src="/brand/channel-services/hero-workspace.webp"
             alt=""
             width={1440}
@@ -312,7 +313,7 @@ export async function Journal({
                   <li key={article.id}>
                     <Link href={href("/blog/" + article.slug)}>
                       {article.image ? (
-                        <img
+                        <JournalImage
                           src={article.image}
                           width={52}
                           height={46}
