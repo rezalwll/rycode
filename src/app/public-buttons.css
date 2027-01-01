@@ -1,10 +1,4 @@
 /* Shared public actions and legacy button markup. See THIRD_PARTY_NOTICES.md. */
-@property --rycode-fill-radius {
-  syntax: "<length-percentage>";
-  inherits: false;
-  initial-value: 14px;
-}
-
 #main.rycode-public
   :is(
     [data-fill-button],
@@ -59,8 +53,10 @@
 #main.rycode-public
   :is([data-fill-button], a.framer-obWCA, .hero-cta, .features-about-link) {
   --action-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-7-7 7 7-7 7'/%3E%3C/svg%3E");
-  --action-origin: calc(100% - 19px);
-  --rycode-fill-radius: 14px;
+  --action-side: right;
+  --action-sweep: ellipse 40% 50% at var(--action-side) 19px top 50%;
+  --action-duration: calc(var(--interaction-duration) * 1.25);
+  --action-ease: cubic-bezier(0.33, 0, 0.2, 1);
   --action-blue: color-mix(in srgb, var(--brand-blue) 72%, #002852);
   --action-on-blue: #fff;
   --action-label: color-mix(in srgb, var(--brand-blue) 56%, #002852);
@@ -82,26 +78,29 @@
   padding-inline: 16px 5px !important;
   border: 1.5px solid var(--action-blue) !important;
   border-radius: 999px !important;
-  /* Match the text and fill edges so each letter stays legible mid-sweep. */
+  /* The same sweep reveals white lettering and the blue surface. */
   background:
+    radial-gradient(var(--action-sweep), #fff 98%, transparent 100%) text,
+    linear-gradient(var(--action-label), var(--action-label)) text,
     radial-gradient(
-        circle at var(--action-origin) 50%,
-        var(--action-on-blue) var(--rycode-fill-radius),
-        var(--action-label) var(--rycode-fill-radius)
+        var(--action-sweep),
+        var(--action-blue) 98%,
+        transparent 100%
       )
-      text,
-    radial-gradient(
-        circle at var(--action-origin) 50%,
-        var(--action-blue) var(--rycode-fill-radius),
-        #fff var(--rycode-fill-radius)
-      )
-      padding-box !important;
+      padding-box,
+    #fff !important;
+  background-repeat: no-repeat !important;
+  background-position: var(--action-side) center !important;
+  background-size:
+    35px 28px,
+    100% 100%,
+    35px 28px !important;
   -webkit-text-fill-color: transparent;
   color: var(--action-label) !important;
   box-shadow: none !important;
   font-family: inherit;
   font-size: 0.875rem !important;
-  font-weight: 600 !important;
+  font-weight: 400 !important;
   line-height: 1.5 !important;
   letter-spacing: normal !important;
   text-align: center;
@@ -109,11 +108,10 @@
   white-space: normal;
   overflow-wrap: anywhere;
   cursor: pointer;
-  transition: --rycode-fill-radius calc(var(--interaction-duration) * 1.5)
-    var(--interaction-ease) !important;
+  transition: background-size var(--action-duration) var(--action-ease) !important;
 
   &:dir(rtl) {
-    --action-origin: 19px;
+    --action-side: left;
   }
 
   &::before {
@@ -129,9 +127,16 @@
     border: 0;
     border-radius: 50%;
     background: #fff !important;
-    mask: var(--action-arrow) center / 17px 17px no-repeat;
+    /* Grow the disc continuously instead of swapping masks on pointer entry. */
+    mask:
+      radial-gradient(circle closest-side, #000 96%, transparent) center / 0 0
+        no-repeat,
+      var(--action-arrow) center / 17px 17px no-repeat;
+    mask-composite: exclude;
     rotate: var(--action-angle);
-    transition: rotate var(--interaction-duration) var(--interaction-ease);
+    transition:
+      rotate var(--action-duration) var(--action-ease),
+      mask-size var(--interaction-duration) var(--action-ease);
     transform: none !important;
     pointer-events: none;
   }
@@ -143,14 +148,16 @@
   }
 
   &:where(:not(:disabled):is(:hover, :focus-visible)) {
-    --rycode-fill-radius: 100%;
+    background-size:
+      250% 700%,
+      100% 100%,
+      250% 700% !important;
     color: var(--action-on-blue) !important;
 
     &::after {
-      mask:
-        linear-gradient(black, black),
-        var(--action-arrow) center / 17px 17px no-repeat;
-      mask-composite: exclude;
+      mask-size:
+        28px 28px,
+        17px 17px;
       rotate: 0deg;
     }
   }
@@ -180,6 +187,7 @@
     background: var(--action-on-blue) !important;
     mask: var(--action-arrow) center / contain no-repeat;
     rotate: 0deg;
+    transition: none;
   }
 }
 #main.rycode-public
