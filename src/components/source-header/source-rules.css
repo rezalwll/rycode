@@ -208,12 +208,6 @@
   background: var(--submenu-wash);
   border-color: var(--submenu-edge);
 }
-.rycode-source-header .rycode-submenu-link[aria-current] {
-  box-shadow: inset -2px 0 var(--submenu-accent);
-}
-.rycode-source-header .rycode-submenu-link:dir(ltr)[aria-current] {
-  box-shadow: inset 2px 0 var(--submenu-accent);
-}
 .rycode-source-header
   .rycode-submenu-link:is(:hover, :focus-visible)
   .rycode-submenu-arrow {
