@@ -376,15 +376,12 @@
 
 .processFeature {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: center;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(12px, 2.2vw, 26px);
 }
 
 .photoBanner {
   position: relative;
-  width: min(100%, 440px);
-  aspect-ratio: 1.85;
   overflow: hidden;
   border-radius: 15px;
 }
@@ -395,30 +392,63 @@
 
 .timeline {
   display: grid;
-  align-content: center;
-  gap: 7px;
+  container-type: inline-size;
+  grid-auto-rows: 1fr;
+  gap: 10px;
   padding: 0;
   list-style: none;
 }
 
 .timeline li {
+  --public-card-title-size: clamp(1rem, 5.5cqi, 1.25rem);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: 9px;
-  padding: 10px 12px;
+  gap: 10px;
+  padding: 14px 16px;
   border: 1px solid var(--rescue-line);
   border-radius: 14px;
   background: light-dark(#f7fbfe, #202833);
 }
 
+.timeline .situationIcon {
+  align-self: center;
+}
+
 .timeline h3 {
-  margin-block-end: 2px;
+  margin-block-end: 4px;
 }
 
 .timeline p {
   font-size: var(--public-card-copy-size);
   line-height: 1.65;
+  text-wrap: balance;
+}
+
+@container (width < 22rem) {
+  .timeline li {
+    --public-card-title-size: clamp(0.9375rem, 5.75cqi, 1.125rem);
+    align-items: center;
+    gap: 6px;
+    padding: 12px 8px;
+  }
+  .timeline .situationIcon {
+    width: 26px;
+    height: 26px;
+  }
+  .timeline .situationIcon svg {
+    width: 17px;
+    height: 17px;
+  }
+  .timeline li > div {
+    display: contents;
+  }
+  .timeline h3 {
+    margin-block-end: 0;
+  }
+  .timeline p {
+    grid-column: 1 / -1;
+  }
 }
 
 .estimate {
@@ -677,6 +707,10 @@
 
   .heroVisual {
     aspect-ratio: 2.1;
+  }
+
+  .photoBanner {
+    aspect-ratio: 1.85;
   }
 
   .heroNav a {

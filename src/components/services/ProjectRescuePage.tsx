@@ -203,7 +203,7 @@ export async function ProjectRescuePage() {
                 src="/brand/project-rescue/process-workspace.webp"
                 alt="فضای کار روشن با میزهای مجهز به مانیتور کنار پنجره"
                 fill
-                sizes="(max-width: 480px) calc(100vw - 40px), 440px"
+                sizes="(max-width: 760px) calc(100vw - 66px), (max-width: 1200px) 40vw, 440px"
               />
             </div>
             <ol className={styles.timeline} role="list">
