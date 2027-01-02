@@ -133,7 +133,7 @@ export function ChannelServicesPage({
           <div className={styles.heroArt}>
             <DeviceImage
               src="/brand/channel-services/hero-workspace.webp"
-              screenProject="ara"
+              screenProject="agnia"
               alt=""
               fill
               sizes="(max-width: 700px) min(82vw, 288px), (max-width: 760px) 288px, 416px"
