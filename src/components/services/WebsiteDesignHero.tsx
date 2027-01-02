@@ -1,5 +1,5 @@
 import { ServiceHeroCopy } from "./ServiceHeading";
-import Image from "next/image";
+import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import { MonitorSmartphone, Rocket, ShieldCheck } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
@@ -43,10 +43,11 @@ export function WebsiteDesignHero({
           </ServiceHeroCopy>
         </div>
         <div className={styles.visual} aria-hidden="true">
-          <Image
+          <DeviceImage
             src="/brand/website-design/hero-mist-agnia.webp"
             alt=""
             fill
+            contain
             sizes="(max-width: 660px) calc(100vw - 40px), (max-width: 899px) 620px, (max-width: 1200px) 46vw, 544px"
             fetchPriority="high"
             loading="eager"

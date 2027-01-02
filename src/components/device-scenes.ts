@@ -18,6 +18,16 @@ type Scene = {
 };
 
 export const deviceScenes: Record<string, Scene> = {
+  "/brand/website-design/hero-mist-agnia.webp": {
+    ratio: 1402 / 1122,
+    screens: [
+      {
+        project: "mist",
+        mobile: true,
+        corners: [390.5, 133, 481.1, 127.7, 471.1, 322.8, 377.3, 319.2],
+      },
+    ],
+  },
   "/brand/website-design/closing-laptop.webp": {
     ratio: 3 / 2,
     screens: [{ project: "didman", corners: [115, 82, 379, 82, 381, 242, 114, 242] }],
