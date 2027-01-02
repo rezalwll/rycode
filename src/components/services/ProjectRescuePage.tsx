@@ -1,4 +1,4 @@
-import { DisclosureIcon } from "@/components/content/DisclosureIcon";
+import { FaqList, PublicFaq } from "@/components/content/PublicFaq";
 import { ServiceHeroCopy } from "./ServiceHeading";
 import Image from "next/image";
 import { DeviceImage } from "@/components/DeviceImage";
@@ -316,19 +316,14 @@ export async function ProjectRescuePage() {
           </div>
         </section>
 
-        <Section id="rescue-faq" title={copy.faq.title}>
-          <div className={styles.faq} data-public-faq>
-            {copy.faq.items.map(({ question, answer }) => (
-              <details key={question} name="rescue-faq">
-                <summary>
-                  {question}
-                  <DisclosureIcon />
-                </summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div>
-        </Section>
+        <PublicFaq
+          className={styles.section}
+          id="rescue-faq"
+          titleId="rescue-faq-title"
+          title={copy.faq.title}
+        >
+          <FaqList name="rescue-faq" items={copy.faq.items} />
+        </PublicFaq>
 
         <section
           className={styles.closing}

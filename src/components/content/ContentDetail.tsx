@@ -4,7 +4,7 @@ import { ActionBannerArt } from "./ActionBannerArt";
 import { RichContent } from "./RichContent";
 import { ContentCards } from "./ContentCards";
 import { ContentToc } from "./ContentToc";
-import { DisclosureIcon } from "./DisclosureIcon";
+import { FaqList, PublicFaq } from "@/components/content/PublicFaq";
 import {
   contentSegments,
   relatedContent,
@@ -324,20 +324,13 @@ export async function ContentDetail({
         </aside>
       </div>
       {faqs.length > 0 && (
-        <section aria-labelledby="faq">
-          <h2 id="faq">
-            {fa ? "پرسش‌های متداول" : "Frequently asked questions"}
-          </h2>
-          {faqs.map((faq) => (
-            <details key={faq.id} className={styles.faq} data-public-faq>
-              <summary>
-                {faq.question}
-                <DisclosureIcon />
-              </summary>
-              <p>{faq.answer}</p>
-            </details>
-          ))}
-        </section>
+        <PublicFaq
+          className={styles.faq}
+          titleId="faq"
+          title={fa ? "پرسش‌های متداول" : "Frequently asked questions"}
+        >
+          <FaqList locale={locale} name="content-faq" items={faqs} />
+        </PublicFaq>
       )}
       {related.length > 0 && (
         <section>

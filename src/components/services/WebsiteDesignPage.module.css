@@ -319,56 +319,9 @@
   border-block-end: 1px solid var(--line);
 }
 
-.faqGrid summary {
-  display: grid;
-  align-items: center;
-  gap: 14px;
-  min-height: 54px;
-  list-style: none;
-  color: var(--ink);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.faqGrid summary::-webkit-details-marker {
-  display: none;
-}
-
-.faqGrid summary:hover {
-  color: var(--primary);
-}
-
 .page .websiteCost {
   border-block-start: 0;
   border-block-end: 1px solid var(--line);
-}
-
-.faqGrid {
-  display: grid;
-  gap: 12px;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  margin-block-start: clamp(20px, 3vw, 32px);
-}
-
-.faqGrid details {
-  border: 1px solid transparent;
-  border-radius: 12px;
-  background: var(--panel);
-}
-
-.faqGrid details[open] {
-  border-color: var(--line);
-}
-
-.faqGrid summary {
-  grid-template-columns: minmax(0, 1fr) auto;
-  padding: 14px 20px;
-}
-
-.faqGrid p {
-  padding: 0 20px 18px;
-  font-size: var(--public-answer-size);
 }
 
 .closing {

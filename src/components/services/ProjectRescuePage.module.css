@@ -587,30 +587,6 @@
   }
 }
 
-.faq {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  column-gap: var(--public-card-padding);
-}
-.faq details {
-  border-block-start: 1px solid var(--rescue-line);
-}
-.faq summary {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-block: 12px;
-  list-style: none;
-  cursor: pointer;
-}
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-.faq p {
-  padding-block-end: 12px;
-}
-
 .closing {
   position: relative;
   isolation: isolate;
@@ -657,7 +633,6 @@
 @media (max-width: 760px) {
   .hero,
   .closing,
-  .faq,
   .inquiryGrid,
   .inquiryNotes,
   .processFeature {

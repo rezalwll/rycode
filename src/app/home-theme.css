@@ -172,7 +172,6 @@
    bands, with white reserved for cards and controls. */
 .rycode-public .home-colorful > .home-intro,
 .rycode-public .home-colorful .framer-nc16a8,
-.rycode-public .home-colorful #blog-preview,
-.rycode-public .home-colorful #home-faq > section {
+.rycode-public .home-colorful #blog-preview {
   background: var(--home-canvas);
 }

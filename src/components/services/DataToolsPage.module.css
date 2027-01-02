@@ -543,31 +543,6 @@
 .privacy svg {
   flex: none;
 }
-.faq {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-.faq details {
-  border-block-start: 1px solid var(--data-line);
-}
-.faq summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  list-style: none;
-  cursor: pointer;
-  font-size: var(--public-question-size);
-  font-weight: 720;
-  padding: 12px 0;
-}
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-.faq details p {
-  padding-block-end: 13px;
-  font-size: var(--public-answer-size);
-}
 .closing {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -684,8 +659,7 @@
   .problemGrid,
   .compareGrid,
   .process,
-  .service,
-  .faq {
+  .service {
     grid-template-columns: minmax(0, 1fr);
   }
   .service:nth-child(even) .sample {

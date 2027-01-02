@@ -23,7 +23,7 @@ import {
   Sparkles,
   Target,
 } from "lucide-react";
-import { DisclosureIcon } from "@/components/content/DisclosureIcon";
+import { FaqList, PublicFaq } from "@/components/content/PublicFaq";
 import { Fragment, type ReactNode } from "react";
 import { HomeWorkSection } from "@/components/pages/HomeWorkSection";
 import { WebsiteDesignHero } from "./WebsiteDesignHero";
@@ -297,22 +297,19 @@ export function WebsiteDesignPage() {
           href={`${inquiryHref}&intent=quote#project-inquiry`}
         />
 
-        <section className={styles.faq} aria-labelledby="website-faq-title">
-          <h2 id="website-faq-title">{copy.faq.title}</h2>
-          <div className={styles.faqGrid}>
-            {copy.faq.items.map((item) => (
-              <details key={item.question} name="website-faq">
-                <summary>
-                  {item.question}
-                  <DisclosureIcon />
-                </summary>
-                <p>
-                  <InlineCopy text={item.answer} />
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <PublicFaq
+          className={styles.faq}
+          titleId="website-faq-title"
+          title={copy.faq.title}
+        >
+          <FaqList
+            name="website-faq"
+            items={copy.faq.items.map(({ question, answer }) => ({
+              question,
+              answer: <InlineCopy text={answer} />,
+            }))}
+          />
+        </PublicFaq>
       </div>
 
       <section

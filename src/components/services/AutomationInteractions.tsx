@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowLeft, Play, Zap } from "lucide-react";
-import { DisclosureIcon } from "@/components/content/DisclosureIcon";
+import { FaqList } from "@/components/content/PublicFaq";
 import { automationFaqGroups, automationScenarios } from "./automation-copy";
 import styles from "./AutomationServicePage.module.css";
 
@@ -88,22 +88,12 @@ export function AutomationQuestions() {
           </button>
         ))}
       </div>
-      <div
-        className={styles.faq}
-        id="automation-faq-list"
+      <FaqList
         key={active}
-        data-public-faq
-      >
-        {group.questions.map(([question, answer]) => (
-          <details key={question} name="automation-faq">
-            <summary>
-              {question}
-              <DisclosureIcon />
-            </summary>
-            <p>{answer}</p>
-          </details>
-        ))}
-      </div>
+        id="automation-faq-list"
+        name="automation-faq"
+        items={group.questions}
+      />
     </>
   );
 }

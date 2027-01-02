@@ -10,7 +10,7 @@ import {
   Rocket,
   Wrench,
 } from "lucide-react";
-import { DisclosureIcon } from "@/components/content/DisclosureIcon";
+import { FaqList, PublicFaq } from "@/components/content/PublicFaq";
 import { supportServiceId } from "@/lib/service-routes";
 import { SupportGallery, SupportScenarios } from "./SupportShowcases";
 import {
@@ -330,19 +330,14 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
           href={inquiryHref}
         />
 
-        <Section id="support-faq" title="پرسش‌های متداول">
-          <div className={styles.faq}>
-            {supportFaq.map(([question, answer]) => (
-              <details name="support-faq" key={question}>
-                <summary>
-                  {question}
-                  <DisclosureIcon />
-                </summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div>
-        </Section>
+        <PublicFaq
+          className={styles.section}
+          id="support-faq"
+          titleId="support-faq-title"
+          title="پرسش‌های متداول"
+        >
+          <FaqList name="support-faq" items={supportFaq} />
+        </PublicFaq>
       </div>
     </main>
   );

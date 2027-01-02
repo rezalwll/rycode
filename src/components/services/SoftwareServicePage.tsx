@@ -18,7 +18,7 @@ import {
   Workflow,
   type LucideIcon,
 } from "lucide-react";
-import { DisclosureIcon } from "@/components/content/DisclosureIcon";
+import { FaqList, PublicFaq } from "@/components/content/PublicFaq";
 import {
   softwareCost,
   softwareFaq,
@@ -296,30 +296,29 @@ export function SoftwareServicePage() {
           href={`${inquiryHref}#project-inquiry`}
         />
 
-        <section className={styles.faq} aria-labelledby="software-faq-title">
-          <h2 id="software-faq-title">پرسش‌های متداول</h2>
-          <div className={styles.questions}>
-            {softwareFaq.map((item) => (
-              <details key={item.question} name="software-questions">
-                <summary>
-                  {item.question}
-                  <DisclosureIcon />
-                </summary>
-                <p>
+        <PublicFaq
+          className={styles.faq}
+          titleId="software-faq-title"
+          title="پرسش‌های متداول"
+        >
+          <FaqList
+            name="software-questions"
+            items={softwareFaq.map((item) => ({
+              question: item.question,
+              answer: (
+                <>
                   {item.answer}
                   {item.href && (
                     <>
                       {" "}
-                      <Link className={styles.inlineLink} href={item.href}>
-                        {item.link}
-                      </Link>
+                      <Link href={item.href}>{item.link}</Link>
                     </>
                   )}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
+                </>
+              ),
+            }))}
+          />
+        </PublicFaq>
       </div>
       <SoftwareServiceClosing inquiryHref={inquiryHref} />
     </main>

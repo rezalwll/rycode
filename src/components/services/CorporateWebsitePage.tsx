@@ -5,7 +5,7 @@ import { ServicePhoto } from "./ServicePhoto";
 import photoStyles from "./ServicePhoto.module.css";
 import Link from "next/link";
 import { ArrowUpLeft } from "lucide-react";
-import { DisclosureIcon } from "@/components/content/DisclosureIcon";
+import { FaqList, PublicFaq } from "@/components/content/PublicFaq";
 import { ContactForm, FormField, FormSubmit } from "@/components/ContactForm";
 import {
   CorporateCustomerJourney,
@@ -241,26 +241,14 @@ export function CorporateWebsitePage() {
           <ActionBannerArt />
         </div>
 
-        <section
-          className={`${styles.section} ${styles.faqSection}`}
-          aria-labelledby="corporate-faq-title"
+        <PublicFaq
+          className={styles.section}
+          titleId="corporate-faq-title"
+          title="سوال‌های پرتکرار"
+          intro={<p>درباره هزینه، مدیریت محتوا و راه‌اندازی سایت</p>}
         >
-          <div className={styles.sectionIntro}>
-            <h2 id="corporate-faq-title">سوال‌های پرتکرار</h2>
-            <p>درباره هزینه، مدیریت محتوا و راه‌اندازی سایت</p>
-          </div>
-          <div className={styles.faqs}>
-            {corporateFaqs.map(([question, answer]) => (
-              <details key={question} name="corporate-faq">
-                <summary>
-                  {question}
-                  <DisclosureIcon />
-                </summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+          <FaqList name="corporate-faq" items={corporateFaqs} />
+        </PublicFaq>
 
         <section
           className={styles.contact}

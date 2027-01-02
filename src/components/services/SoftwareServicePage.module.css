@@ -347,26 +347,6 @@
   font-size: var(--public-secondary-action-size);
 }
 
-.page summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  color: var(--blue);
-  font-size: var(--public-question-size);
-  font-weight: 700;
-  list-style: none;
-  cursor: pointer;
-}
-.page summary::-webkit-details-marker {
-  display: none;
-}
-.page summary:is(:hover, :focus-visible),
-.page details[open] summary {
-  color: var(--blue);
-  background: var(--button-hover);
-}
-
 .quality,
 .examples,
 .decisions {
@@ -461,39 +441,10 @@
   }
 }
 
-.faq {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-}
-.questions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  column-gap: clamp(16px, 3vw, 32px);
-  border-block-start: 1px solid var(--line);
-}
-.questions details {
-  border-block-end: 1px solid var(--line);
-}
-.questions summary {
-  min-block-size: 44px;
-  padding-block: 8px;
-  color: var(--ink);
-  font-size: var(--public-question-size);
-}
-.questions details > p {
-  padding-block-end: 9px;
-}
-.questions .inlineLink {
-  display: inline;
-}
-
 @media (max-width: 760px) {
   .heroGrid,
   .quality,
-  .examples,
-  .questions {
+  .examples {
     grid-template-columns: minmax(0, 1fr);
   }
   .timeline {

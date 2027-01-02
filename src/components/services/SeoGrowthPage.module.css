@@ -264,17 +264,16 @@
   gap: 8px;
 }
 
-.serviceList,
-.questions {
+.serviceList {
   min-width: 0;
   border-block-start: 1px solid var(--line);
 }
 
-.page details {
+.serviceList details {
   border-block-end: 1px solid var(--line);
 }
 
-.page summary {
+.serviceList summary {
   display: flex;
   align-items: center;
   gap: 13px;
@@ -287,12 +286,12 @@
   transition: color 200ms ease;
 }
 
-.page summary::-webkit-details-marker {
+.serviceList summary::-webkit-details-marker {
   display: none;
 }
 
-.page summary:is(:hover, :focus-visible),
-.page details[open] > summary {
+.serviceList summary:is(:hover, :focus-visible),
+.serviceList details[open] > summary {
   color: var(--blue);
 }
 
@@ -377,17 +376,11 @@
   margin-block-start: 2px;
 }
 
-.faq {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-}
-
 @media (max-width: 760px) {
   .hero,
   .diagnosis,
   .services,
-  .process,
-  .faq {
+  .process {
     grid-template-columns: minmax(0, 1fr);
   }
   .hero {
@@ -407,7 +400,7 @@
   .jumpLinks ul {
     gap: 7px;
   }
-  .page summary {
+  .serviceList summary {
     gap: 9px;
   }
   .serviceList .disclosureBody {

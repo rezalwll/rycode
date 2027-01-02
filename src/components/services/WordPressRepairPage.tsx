@@ -1,7 +1,7 @@
 import { ServiceCost } from "./ServiceCost";
 import { ServiceBreadcrumbs } from "./ServiceHeading";
 import { ArrowUpLeft, Clock3, Search, ShieldCheck } from "lucide-react";
-import { DisclosureIcon } from "@/components/content/DisclosureIcon";
+import { FaqList, PublicFaq } from "@/components/content/PublicFaq";
 import { ServicePhoto } from "./ServicePhoto";
 import photoStyles from "./ServicePhoto.module.css";
 import { WordPressRepairFlow } from "./WordPressIssuePicker";
@@ -109,23 +109,13 @@ export function WordPressRepairPage() {
             href="#wp-inquiry"
           />
 
-          <section
-            className={`${styles.section} ${styles.faq}`}
-            aria-labelledby="wp-faq-title"
+          <PublicFaq
+            className={styles.section}
+            titleId="wp-faq-title"
+            title="سوال‌های متداول"
           >
-            <h2 id="wp-faq-title">سوال‌های متداول</h2>
-            <div className={styles.questions}>
-              {wordpressFaq.map(([question, answer]) => (
-                <details key={question} name="wordpress-repair-faq">
-                  <summary>
-                    <span>{question}</span>
-                    <DisclosureIcon />
-                  </summary>
-                  <p>{answer}</p>
-                </details>
-              ))}
-            </div>
-          </section>
+            <FaqList name="wordpress-repair-faq" items={wordpressFaq} />
+          </PublicFaq>
         </WordPressRepairFlow>
       </div>
     </main>

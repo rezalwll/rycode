@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BrandBanner } from "./BrandBanner";
-import { DisclosureIcon } from "./DisclosureIcon";
+import { FaqList, PublicFaq } from "@/components/content/PublicFaq";
 import { getTranslations } from "@/lib/i18n-server";
 import styles from "./FaqSection.module.css";
 
@@ -17,45 +17,21 @@ export async function FaqSection({
   const { locale, href } = await getTranslations();
   const fa = locale === "fa";
   return (
-    <section
-      className={styles.section}
-      aria-labelledby="faq-title"
-      dir={fa ? "rtl" : "ltr"}
-    >
+    <div className={styles.section} dir={fa ? "rtl" : "ltr"}>
       <div className={styles.layout}>
-        <div className={styles.intro}>
-          <h2 id="faq-title">
-            {fa ? "سوال از شما، پاسخ از ما" : "Your questions, answered"}
-          </h2>
-          <p className={styles.description}>
-            {fa
-              ? "هر چیزی که پیش از شروع همکاری خوب است بدانید"
-              : "Everything worth knowing before we build together"}
-          </p>
-        </div>
-        <div className={styles.questions}>
-          {entries.map((entry, index) => (
-            <details
-              className={styles.item}
-              name="public-faq"
-              key={entry.question}
-              open={index === 0}
-            >
-              <summary>
-                <span className={styles.number}>
-                  {new Intl.NumberFormat(fa ? "fa" : "en", {
-                    minimumIntegerDigits: 2,
-                  }).format(index + 1)}
-                </span>
-                <span className={styles.question}>{entry.question}</span>
-                <DisclosureIcon />
-              </summary>
-              <div className={styles.answer}>
-                <p>{entry.answer}</p>
-              </div>
-            </details>
-          ))}
-        </div>
+        <PublicFaq
+          titleId="faq-title"
+          title={fa ? "سوال از شما، پاسخ از ما" : "Your questions, answered"}
+          intro={
+            <p>
+              {fa
+                ? "هر چیزی که پیش از شروع همکاری خوب است بدانید"
+                : "Everything worth knowing before we build together"}
+            </p>
+          }
+        >
+          <FaqList name="public-faq" items={entries} locale={locale} />
+        </PublicFaq>
         {home ? (
           <BrandBanner
             id="home-project-invite"
@@ -99,6 +75,6 @@ export async function FaqSection({
           </BrandBanner>
         )}
       </div>
-    </section>
+    </div>
   );
 }

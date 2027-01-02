@@ -15,6 +15,7 @@ import {
   Search,
 } from "lucide-react";
 import { DisclosureIcon } from "@/components/content/DisclosureIcon";
+import { FaqList, PublicFaq } from "@/components/content/PublicFaq";
 import type { ReactNode } from "react";
 import { seoCost, seoGrowthCopy as copy } from "./seo-growth-copy";
 import styles from "./SeoGrowthPage.module.css";
@@ -185,26 +186,20 @@ export function SeoGrowthPage() {
           href={`${inquiryHref}#project-inquiry`}
         />
 
-        <section
+        <PublicFaq
           className={styles.faq}
           id="growth-faq"
-          aria-labelledby="growth-faq-title"
+          titleId="growth-faq-title"
+          title="پرسش‌های متداول"
         >
-          <h2 id="growth-faq-title">پرسش‌های متداول</h2>
-          <div className={styles.questions}>
-            {copy.faq.map((item) => (
-              <details key={item.title} name="growth-questions">
-                <summary>
-                  {item.title}
-                  <DisclosureIcon />
-                </summary>
-                <div className={styles.disclosureBody}>
-                  <p>{item.answer}</p>
-                </div>
-              </details>
-            ))}
-          </div>
-        </section>
+          <FaqList
+            name="growth-questions"
+            items={copy.faq.map(({ title, answer }) => ({
+              question: title,
+              answer,
+            }))}
+          />
+        </PublicFaq>
 
         <BrandBanner
           id="growth-contact"

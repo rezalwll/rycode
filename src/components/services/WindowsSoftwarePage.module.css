@@ -455,41 +455,6 @@
   margin-block-start: 4px;
   font-size: var(--public-card-copy-size);
 }
-.faq {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-}
-.faq > div {
-  border-block-start: 1px solid var(--line);
-}
-.faq details {
-  border-block-end: 1px solid var(--line);
-}
-.faq summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 53px;
-  padding: 10px 4px;
-  color: var(--ink);
-  font-size: var(--public-question-size);
-  font-weight: 730;
-  list-style: none;
-  cursor: pointer;
-}
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-.faq summary:hover {
-  color: var(--blue);
-}
-.faq details p {
-  max-width: 66ch;
-  padding: 0 4px 14px;
-  font-size: var(--public-answer-size);
-}
 .closing {
   display: flex;
   flex-wrap: wrap;
@@ -519,7 +484,6 @@
 }
 @media (max-width: 740px) {
   .sectionHeader,
-  .faq,
   .existing {
     grid-template-columns: minmax(0, 1fr);
   }

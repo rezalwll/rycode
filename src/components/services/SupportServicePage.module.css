@@ -571,34 +571,6 @@
   border-block-start: 1px solid var(--support-line);
   padding-block-start: 9px;
 }
-.faq {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  column-gap: clamp(16px, 3vw, 32px);
-}
-.faq details {
-  border-block-start: 1px solid var(--support-line);
-}
-.faq summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  min-block-size: 44px;
-  padding-block: 7px;
-  cursor: pointer;
-  list-style: none;
-  font-weight: 720;
-  font-size: var(--public-question-size);
-}
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-.faq details > p {
-  font-size: var(--public-answer-size);
-  padding-block-end: 10px;
-}
 
 @keyframes rise {
   from {
@@ -656,8 +628,7 @@
   .scopeGrid,
   .models,
   .scenarioInner,
-  .scopeNote,
-  .faq {
+  .scopeNote {
     grid-template-columns: minmax(0, 1fr);
   }
   .scenarioPhoto {

@@ -398,41 +398,6 @@
   margin-block-start: 5px;
   color: var(--muted);
 }
-.faqSection {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-}
-.faqSection .sectionIntro {
-  display: block;
-  margin-block-end: 0;
-}
-.faqSection .sectionIntro p {
-  margin-block-start: 8px;
-}
-.faqs {
-  border-block-start: 1px solid var(--line);
-}
-.faqs details {
-  border-block-end: 1px solid var(--line);
-}
-.faqs summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-block: 13px;
-  cursor: pointer;
-  list-style: none;
-}
-.faqs summary::-webkit-details-marker {
-  display: none;
-}
-.faqs details p {
-  padding-block-end: 13px;
-  color: var(--muted);
-  font-size: var(--public-answer-size);
-}
 .contact {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
@@ -512,8 +477,7 @@
   .sectionIntro,
   .types,
   .typePreview,
-  .contact,
-  .faqSection {
+  .contact {
     grid-template-columns: 1fr;
   }
   .features,

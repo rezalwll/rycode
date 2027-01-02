@@ -148,13 +148,13 @@
 #main.rycode-public main :is(.framer-1ucgqp2, .framer-4ent3p) h2 + p {
   font-size: var(--public-lead-size);
 }
-#main.rycode-public main :is(details[name$="-faq"], details[name$="-questions"], [data-public-faq]) :is(summary, h3) {
+#main.rycode-public main [data-public-faq] summary {
   font-size: var(--public-question-size);
   font-weight: 700;
   line-height: 1.7;
   min-block-size: 44px;
 }
-#main.rycode-public main :is(details[name$="-faq"], details[name$="-questions"], [data-public-faq]) p {
+#main.rycode-public main [data-public-faq] p {
   font-size: var(--public-answer-size);
   line-height: 1.9;
 }

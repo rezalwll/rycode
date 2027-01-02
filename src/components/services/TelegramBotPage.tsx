@@ -14,7 +14,7 @@ import {
   SlidersHorizontal,
   Users,
 } from "lucide-react";
-import { DisclosureIcon } from "@/components/content/DisclosureIcon";
+import { FaqList, PublicFaq } from "@/components/content/PublicFaq";
 import { ServicePhoto } from "./ServicePhoto";
 import photoStyles from "./ServicePhoto.module.css";
 import {
@@ -229,12 +229,11 @@ export function TelegramBotPage() {
             href="#telegram-inquiry"
           />
 
-          <section
-            className={`${styles.section} ${styles.faq}`}
-            aria-labelledby="telegram-faq-title"
-          >
-            <div>
-              <h2 id="telegram-faq-title">سوال‌های متداول</h2>
+          <PublicFaq
+            className={styles.section}
+            titleId="telegram-faq-title"
+            title="سوال‌های متداول"
+            intro={
               <div className={styles.docs}>
                 <a href="https://core.telegram.org/bots/features">
                   امکانات رسمی ربات‌های تلگرام
@@ -243,19 +242,10 @@ export function TelegramBotPage() {
                   قواعد پرداخت برای کالاهای دیجیتال
                 </a>
               </div>
-            </div>
-            <div className={styles.faqList}>
-              {telegramBotFaq.map(([q, a]) => (
-                <details key={q} name="telegram-faq">
-                  <summary>
-                    {q}
-                    <DisclosureIcon />
-                  </summary>
-                  <p>{a}</p>
-                </details>
-              ))}
-            </div>
-          </section>
+            }
+          >
+            <FaqList name="telegram-faq" items={telegramBotFaq} />
+          </PublicFaq>
 
           <section
             id="telegram-inquiry"

@@ -105,7 +105,7 @@ export const telegramBotFaq = [
     "بعد از تحویل هم پشتیبانی دارید؟",
     "با توافق می‌تونیم نگهداری، بررسی خطا، به‌روزرسانی اتصال‌ها یا اضافه کردن امکانات جدید رو ادامه بدیم",
   ],
-];
+] as const;
 
 type DemoStep = { prompt: string; options: readonly string[] };
 type DemoScenario = {

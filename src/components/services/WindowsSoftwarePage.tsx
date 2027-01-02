@@ -20,7 +20,7 @@ import {
   Printer,
   Wrench,
 } from "lucide-react";
-import { DisclosureIcon } from "@/components/content/DisclosureIcon";
+import { FaqList, PublicFaq } from "@/components/content/PublicFaq";
 import { specialtyServices } from "@/content/specialty-services";
 import { getTranslations } from "@/lib/i18n-server";
 import styles from "./WindowsSoftwarePage.module.css";
@@ -629,22 +629,13 @@ export async function WindowsSoftwarePage() {
           </ol>
         </section>
 
-        <section className={styles.faq} aria-labelledby="windows-faq-title">
-          <h2 id="windows-faq-title">
-            {text("سوال‌های متداول", "Frequently asked questions")}
-          </h2>
-          <div>
-            {faq[locale].map(([question, answer]) => (
-              <details key={question} name="windows-faq">
-                <summary>
-                  {question}
-                  <DisclosureIcon />
-                </summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <PublicFaq
+          className={styles.faq}
+          titleId="windows-faq-title"
+          title={text("سوال‌های متداول", "Frequently asked questions")}
+        >
+          <FaqList name="windows-faq" items={faq[locale]} locale={locale} />
+        </PublicFaq>
 
         <section
           className={styles.closing}

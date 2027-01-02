@@ -11,7 +11,7 @@ import {
   Layers3,
   ShieldCheck,
 } from "lucide-react";
-import { DisclosureIcon } from "@/components/content/DisclosureIcon";
+import { FaqList, PublicFaq } from "@/components/content/PublicFaq";
 import { dataServiceId } from "@/lib/service-routes";
 import { DataReportDemo, SalesPreview, SampleTable } from "./DataReportDemo";
 import { ServicePhoto } from "./ServicePhoto";
@@ -259,26 +259,14 @@ export function DataToolsPage() {
           href={`${inquiryHref}#project-inquiry`}
         />
 
-        <section
+        <PublicFaq
           className={styles.section}
           id="data-faq"
-          aria-labelledby="data-faq-title"
+          titleId="data-faq-title"
+          title="پرسش‌های متداول"
         >
-          <div className={styles.heading}>
-            <h2 id="data-faq-title">پرسش‌های متداول</h2>
-          </div>
-          <div className={styles.faq}>
-            {dataFaq.map(([question, answer]) => (
-              <details name="data-tools-faq" key={question}>
-                <summary>
-                  {question}
-                  <DisclosureIcon />
-                </summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+          <FaqList name="data-tools-faq" items={dataFaq} />
+        </PublicFaq>
         <section
           className={styles.closing}
           aria-labelledby="data-closing-title"

@@ -1,3 +1,4 @@
+import { PublicFaq } from "@/components/content/PublicFaq";
 import { ServiceCost } from "./ServiceCost";
 import { ServiceHeroCopy } from "./ServiceHeading";
 import {
@@ -247,18 +248,14 @@ export function AutomationServicePage() {
         href="#automation-inquiry"
       />
 
-      <section
+      <PublicFaq
+        className={styles.section}
         id="automation-questions"
-        className={`${styles.section} ${styles.questions}`}
-        aria-labelledby="automation-questions-title"
+        titleId="automation-questions-title"
+        title="سوال‌های متداول"
       >
-        <header className={styles.sectionHeading}>
-          <h2 id="automation-questions-title">سوال‌های متداول</h2>
-        </header>
-        <div className={styles.questionBody}>
-          <AutomationQuestions />
-        </div>
-      </section>
+        <AutomationQuestions />
+      </PublicFaq>
 
       <section
         id="automation-inquiry"
