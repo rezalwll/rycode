@@ -17,7 +17,7 @@ export function SupportGallery({
 
   return (
     <div className={styles.gallery} role="group" aria-label={label}>
-      {items.map(({ id, title, description, points, image }) => (
+      {items.map(({ id, title, description, points, image, screenProject }) => (
         <article
           key={id}
           className={styles.galleryCard}
@@ -26,6 +26,7 @@ export function SupportGallery({
           <div className={styles.galleryImage}>
             <DeviceImage
               src={image}
+              screenProject={screenProject}
               alt=""
               fill
               sizes="(max-width: 920px) 92vw, 48vw"

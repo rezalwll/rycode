@@ -18,7 +18,7 @@ import styles from "./ChannelServicesPage.module.css";
 const projectBackdrop = [
   ["parnian/01.webp", "hero-visuals/mist.avif", "pooliva/01.webp"],
   ["notava/01.webp", "didman/01.webp", "veloura/01.webp"],
-  ["zarvad/01.webp", "hero-visuals/rokhnama.webp", "chidar/01.webp"],
+  ["zarvad/01.webp", "desktop-views/tabara.webp", "chidar/01.webp"],
 ];
 
 function ProjectBackdrop() {
@@ -130,6 +130,7 @@ export function ChannelServicesPage({
           <div className={styles.heroArt}>
             <DeviceImage
               src="/brand/channel-services/hero-workspace.webp"
+              screenProject="ara"
               alt=""
               fill
               sizes="(max-width: 700px) min(82vw, 288px), (max-width: 760px) 288px, 416px"

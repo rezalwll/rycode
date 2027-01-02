@@ -43,9 +43,18 @@ type FrameProps = {
   className?: string;
   fill?: boolean;
   contain?: boolean;
+  screenProject?: string;
 };
 
-function Frame({ src, scene, children, className, fill, contain }: FrameProps) {
+function Frame({
+  src,
+  scene,
+  children,
+  className,
+  fill,
+  contain,
+  screenProject,
+}: FrameProps) {
   const { ratio, screens } = scene;
   const left = (x: number) => `${(100 * x) / referenceWidth}%`;
   const top = (y: number) => `${(100 * y * ratio) / referenceWidth}%`;
@@ -63,7 +72,11 @@ function Frame({ src, scene, children, className, fill, contain }: FrameProps) {
               { project, corners, mobile, visible, softFocus, cropRatio },
               index,
             ) => {
-              const capture = projectCapture(project, mobile);
+              // Reuse single-display photos without repeating the same project.
+              const capture = projectCapture(
+                screens.length === 1 ? screenProject ?? project : project,
+                mobile,
+              );
               const aspect = cropRatio ?? (mobile ? 0.47 : 1.65);
               const mask = visible?.map(([x, y]) => `${left(x)} ${top(y)}`);
               const width = Math.hypot(
@@ -117,10 +130,11 @@ function Frame({ src, scene, children, className, fill, contain }: FrameProps) {
 
 export function DeviceImage({
   contain,
+  screenProject,
   className,
   alt,
   ...props
-}: ImageProps & { contain?: boolean }) {
+}: ImageProps & Pick<FrameProps, "contain" | "screenProject">) {
   const src = typeof props.src === "string" ? props.src : "";
   const scene = deviceScenes[src];
   if (!scene) {
@@ -133,6 +147,7 @@ export function DeviceImage({
       fill={props.fill}
       className={className}
       contain={contain}
+      screenProject={screenProject}
     >
       <Image {...props} alt={alt} />
     </Frame>
@@ -146,14 +161,12 @@ export function JournalImage({
   const src = typeof props.src === "string" ? props.src : "";
   const scene = deviceScenes[src];
   if (!scene) return <img {...props} alt={props.alt ?? ""} />;
+  const alt = props.alt ?? "";
   return (
     <Frame src={src} scene={scene}>
       <img
         {...props}
-        alt={props.alt ?? ""}
-        aria-label={
-          locale && props.alt ? scene.journalLabel?.[locale] : undefined
-        }
+        alt={locale && alt ? scene.journalLabel?.[locale] ?? alt : alt}
       />
     </Frame>
   );

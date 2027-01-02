@@ -44,7 +44,7 @@ export const deviceScenes: Record<string, Scene> = {
   },
   "/brand/channel-services/hero-workspace.webp": {
     ratio: 3 / 2,
-    screens: [{ project: "rokhnama", corners: [80, 89, 254, 104, 279, 212, 103, 226] }],
+    screens: [{ project: "parnian", corners: [80, 89, 254, 104, 279, 212, 103, 226] }],
   },
   "/brand/data-tools/excel-workspace.webp": {
     ratio: 3 / 2,
@@ -181,7 +181,7 @@ export const deviceScenes: Record<string, Scene> = {
   },
   "/brand/home-service-cards/landing-redesign.webp": {
     ratio: 16 / 9,
-    screens: [{ project: "rokhnama", corners: [26, 0, 473, 0, 473, 252, 26, 252] }],
+    screens: [{ project: "roshdahang", corners: [26, 0, 473, 0, 473, 252, 26, 252] }],
   },
   "/brand/home-service-cards/online-store.webp": {
     ratio: 16 / 9,
@@ -239,7 +239,7 @@ export const deviceScenes: Record<string, Scene> = {
   },
   "/brand/project-rescue/hero-code-desk.webp": {
     ratio: 1100 / 853,
-    screens: [{ project: "rokhnama", corners: [72, 110, 298, 103, 321, 249, 94, 280] }],
+    screens: [{ project: "veloura", corners: [72, 110, 298, 103, 321, 249, 94, 280] }],
   },
   "/brand/project-rescue/process-workspace.webp": {
     ratio: 3 / 2,
@@ -318,10 +318,10 @@ export const deviceScenes: Record<string, Scene> = {
   },
   "/brand/journal/business/support.webp": {
     journalLabel: {
-      fa: "سایت رخ‌نما روی لپ‌تاپ در فضای کار با نور آبی",
-      en: "The Rokhnama site on a laptop in a blue-lit workspace",
+      fa: "فروشگاه طلای زرواد روی لپ‌تاپ در فضای کار با نور آبی",
+      en: "The Zarvad jewelry store on a laptop in a blue-lit workspace",
     },
     ratio: 1.6,
-    screens: [{ project: "rokhnama", corners: [155, 60, 390, 60, 391, 208, 155, 208] }],
+    screens: [{ project: "zarvad", corners: [155, 60, 390, 60, 391, 208, 155, 208] }],
   },
 };

@@ -29,6 +29,7 @@ export function SoftwareServiceClosing({
         <div className={styles.art} aria-hidden="true">
           <DeviceImage
             src="/brand/project-rescue/hero-code-desk.webp"
+            screenProject="notava"
             alt=""
             fill
             sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1000px) 43vw, 415px"

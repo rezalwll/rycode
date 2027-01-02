@@ -98,7 +98,7 @@ export async function ProjectRescuePage() {
               <DeviceImage
                 className={styles.heroPhoto}
                 src="/brand/project-rescue/hero-code-desk.webp"
-                alt="سایت رخ‌نما روی لپ‌تاپ"
+                alt="فروشگاه عطر ولورا روی لپ‌تاپ"
                 fill
                 sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1200px) 44vw, 495px"
                 fetchPriority="high"
