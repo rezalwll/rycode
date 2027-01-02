@@ -35,9 +35,19 @@
   object-fit: contain;
 }
 
+.anchor {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
 .typePicker {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(236px, 0.92fr) minmax(0, 2.2fr);
+  grid-template-columns: var(--choice-width, minmax(236px, 0.92fr)) minmax(
+      0,
+      2.2fr
+    );
   gap: var(--space);
   column-gap: clamp(24px, 3.2vw, 42px);
 }
@@ -145,6 +155,15 @@
   gap: var(--space);
   font-size: var(--public-card-copy-size);
   line-height: 1.8;
+}
+
+.typePanel:has(> svg) {
+  grid-template-rows: auto auto auto;
+  align-content: center;
+}
+
+.typePicker:has(.anchor) .typeChoice {
+  text-wrap: balance;
 }
 
 /* The longest panel reserves the desktop height so the next section stays put. */

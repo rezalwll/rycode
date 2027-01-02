@@ -6,6 +6,19 @@ import Link from "next/link";
 import { BrandBanner } from "@/components/content/BrandBanner";
 import {
   ArrowUpLeft,
+  ArrowLeft,
+  ChartSpline,
+  ClipboardList,
+  FilePenLine,
+  FileSearch,
+  Gauge,
+  MapPin,
+  MessagesSquare,
+  RefreshCcw,
+  Route,
+  ShoppingBag,
+  TextSearch,
+  Wrench,
   CalendarDays,
   ChartNoAxesColumnIncreasing,
   Check,
@@ -14,7 +27,8 @@ import {
   Handshake,
   Search,
 } from "lucide-react";
-import { DisclosureIcon } from "@/components/content/DisclosureIcon";
+import { ServicePicker } from "./ServicePicker";
+import picker from "./ServicePicker.module.css";
 import { FaqList, PublicFaq } from "@/components/content/PublicFaq";
 import type { ReactNode } from "react";
 import { seoCost, seoGrowthCopy as copy } from "./seo-growth-copy";
@@ -22,6 +36,18 @@ import styles from "./SeoGrowthPage.module.css";
 
 const inquiryHref = "/contact?service=grow";
 const formatNumber = new Intl.NumberFormat("fa", { minimumIntegerDigits: 2 });
+const serviceChoices = {
+  audit: [FileSearch, "عیب‌یابی سئو"],
+  keywords: [TextSearch, "کلمات کلیدی"],
+  technical: [Gauge, "سئو تکنیکال"],
+  content: [FilePenLine, "صفحات و محتوا"],
+  ecommerce: [ShoppingBag, "سئو فروشگاه"],
+  local: [MapPin, "سئو محلی"],
+  migration: [Route, "انتقال سایت"],
+  ongoing: [RefreshCcw, "بهبود مستمر"],
+} as const;
+const stepIcons = [MessagesSquare, Search, ClipboardList, Wrench, ChartSpline];
+
 const pageLinks = [
   ["growth-diagnosis", "بررسی سایت", Search],
   ["growth-services", "خدمات سئو", ChartNoAxesColumnIncreasing],
@@ -95,10 +121,22 @@ export function SeoGrowthPage() {
             </p>
           </div>
           <ul className={styles.signals}>
-            {copy.diagnosis.map((text) => (
-              <li key={text}>
-                <Check size={18} aria-hidden="true" />
-                {text}
+            {copy.diagnosis.map(({ text, link, service }) => (
+              <li key={service}>
+                <a href={`#growth-${service}`}>
+                  <svg
+                    className={styles.signalArt}
+                    viewBox="0 0 140 116"
+                    aria-hidden="true"
+                  >
+                    <use href={`/brand/seo-growth/signals.svg#${service}`} />
+                  </svg>
+                  <strong>{text}</strong>
+                  <span>
+                    {link}
+                    <ArrowLeft size={17} aria-hidden />
+                  </span>
+                </a>
               </li>
             ))}
           </ul>
@@ -110,38 +148,53 @@ export function SeoGrowthPage() {
           aria-labelledby="growth-services-title"
         >
           <div className={styles.servicesIntro}>
-            <h2 id="growth-services-title">برای رشد سایت چه کار می‌کنیم؟</h2>
-            <p>
-              بسته به وضعیت سایت، می‌تونیم از یک بررسی کوتاه، اصلاح چند صفحه یا
-              یک برنامه مستمر شروع کنیم
-            </p>
+            <div>
+              <h2 id="growth-services-title">برای رشد سایت چه کار می‌کنیم؟</h2>
+              <p>
+                بسته به وضعیت سایت، می‌تونیم از یک بررسی کوتاه، اصلاح چند صفحه
+                یا یک برنامه مستمر شروع کنیم
+              </p>
+            </div>
             <InquiryLink>می‌خوام سایتم بررسی بشه</InquiryLink>
           </div>
-          <div className={styles.serviceList}>
-            {copy.services.map((service, index) => (
-              <details
-                id={`growth-${service.id}`}
-                key={service.id}
-                name="growth-services"
-              >
-                <summary>
-                  <span className={styles.number} aria-hidden="true">
-                    {formatNumber.format(index + 1)}
-                  </span>
-                  <span>{service.title}</span>
-                  <DisclosureIcon />
-                </summary>
-                <div className={styles.disclosureBody}>
-                  <p>{service.summary}</p>
-                  <ul className={styles.taskList}>
+          <ServicePicker
+            legend="خدمات سئو"
+            anchorPrefix="growth-"
+            items={copy.services.map((service) => {
+              const [Icon, shortLabel] = serviceChoices[service.id];
+              return {
+                id: service.id,
+                title: service.title,
+                label: service.title,
+                shortLabel,
+                icon: <Icon size={20} aria-hidden />,
+                preview: (
+                  <svg
+                    className={styles.preview}
+                    viewBox="0 0 400 160"
+                    aria-hidden="true"
+                  >
+                    <use
+                      href={`/brand/seo-growth/services.svg#${service.id}`}
+                    />
+                  </svg>
+                ),
+                summary: <p>{service.summary}</p>,
+                details: (
+                  <ul className={picker.features}>
                     {service.tasks.map((task) => (
-                      <li key={task}>{task}</li>
+                      <li key={task}>
+                        <span>
+                          <Check size={15} strokeWidth={2.5} aria-hidden />
+                        </span>
+                        {task}
+                      </li>
                     ))}
                   </ul>
-                </div>
-              </details>
-            ))}
-          </div>
+                ),
+              };
+            })}
+          />
         </section>
 
         <section
@@ -150,7 +203,7 @@ export function SeoGrowthPage() {
           aria-labelledby="growth-process-title"
         >
           <div className={styles.processCover}>
-            <div className={styles.processHeading}>
+            <div>
               <h2 id="growth-process-title">روند همکاری</h2>
               <p>از شناخت سایت تا گزارش تغییرات</p>
             </div>
@@ -160,22 +213,26 @@ export function SeoGrowthPage() {
                 src="/brand/seo-growth/planning-session.webp"
                 alt=""
                 fill
-                sizes="(max-width: 470px) calc(100vw - 40px), 440px"
+                sizes="(max-width: 760px) 90vw, (max-width: 1200px) 42vw, 460px"
               />
             </div>
           </div>
           <ol className={styles.timeline}>
-            {copy.process.map((step, index) => (
-              <li key={step.title}>
-                <span className={styles.number} aria-hidden="true">
-                  {formatNumber.format(index + 1)}
-                </span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              </li>
-            ))}
+            {copy.process.map((step, index) => {
+              const Icon = stepIcons[index];
+              return (
+                <li key={step.title}>
+                  <span className={styles.marker} aria-hidden="true">
+                    <Icon size={24} />
+                    <span>{formatNumber.format(index + 1)}</span>
+                  </span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </section>
 

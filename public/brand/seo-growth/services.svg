@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="sky" x2=".28" y2="1">
+      <stop stop-color="#c5f0ff"/><stop offset=".35" stop-color="#8aceff"/><stop offset=".88" stop-color="#5498ee"/><stop offset="1" stop-color="#3672c5"/>
+    </linearGradient>
+    <linearGradient id="iris" x2=".24" y2="1">
+      <stop stop-color="#ebe1ff"/><stop offset=".28" stop-color="#c5afff"/><stop offset=".85" stop-color="#9176e5"/><stop offset="1" stop-color="#7054c7"/>
+    </linearGradient>
+    <linearGradient id="peach" x2=".25" y2="1">
+      <stop stop-color="#fff5da"/><stop offset=".35" stop-color="#ffcd91"/><stop offset=".86" stop-color="#ff9a5c"/><stop offset="1" stop-color="#e77a52"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".3" y2="1">
+      <stop stop-color="#fff"/><stop offset=".85" stop-color="#e5eaff"/><stop offset="1" stop-color="#c8d4fa"/>
+    </linearGradient>
+    <filter id="lift" x="-60%" y="-60%" width="220%" height="230%">
+      <feDropShadow dx="1" dy="4" stdDeviation="3" flood-color="#46427f" flood-opacity=".23"/>
+    </filter>
+    <filter id="bump" x="-60%" y="-80%" width="230%" height="280%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#41417b" flood-opacity=".28"/>
+    </filter>
+    <path id="star" d="M0-11Q2-2 10 0Q2 2 0 11Q-2 2-10 0Q-2-2 0-11Z"/>
+    <g id="browser">
+      <path d="M37 99C4 70 106-2 209 23S378 41 362 92 197 170 99 129 25 73 43 47" stroke="#a9c5fc" stroke-width="1.5" opacity=".6" stroke-dasharray="4 6"/>
+      <use href="#star" x="48" y="46" fill="#ffb16c"/>
+      <use href="#star" x="330" y="31" fill="#b9a2ff"/>
+      <circle cx="359" cy="58" r="4" fill="#8dcaff"/>
+      <circle cx="57" cy="125" r="4" fill="#c6a9ff"/>
+      <g filter="url(#lift)">
+        <rect x="83" y="14" width="234" height="128" rx="18" fill="#b2c7ee"/>
+        <rect x="83" y="10" width="234" height="128" rx="18" fill="url(#paper)" stroke="#d4dfff" stroke-width="1.5"/>
+        <path d="M83 38V28Q83 10 101 10H299Q317 10 317 28V38Z" fill="url(#sky)"/>
+        <path d="M100 25h.1m11 0h.1m11 0h.1" stroke="white" stroke-width="6" stroke-linecap="round"/>
+        <rect x="150" y="20" width="140" height="9" rx="4.5" fill="#fff" opacity=".7"/>
+        <rect x="93" y="45" width="214" height="83" rx="11" fill="white"/>
+      </g>
+    </g>
+    <g id="graph">
+      <path d="M106 63h183M106 83h183M106 103h183" stroke="#e1e9fa" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <path d="M106 102 132 81 158 90 184 74 203 89 228 66 247 73 283 56V117H106Z" fill="url(#sky)" opacity=".14"/>
+      <path d="M106 102 132 81 158 90 184 74 203 89 228 66 247 73 283 56" stroke="#6baff6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M108 112 139 98 157 105 183 94 204 101 228 82 247 89 283 73" stroke="#b09af8" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <g id="lens" filter="url(#lift)">
+      <rect x="310" y="96" width="19" height="54" rx="9" transform="rotate(-44 319 123)" fill="url(#iris)"/>
+      <circle cx="282" cy="85" r="37" fill="#e1f4ff" fill-opacity=".72" stroke="url(#sky)" stroke-width="12"/>
+      <path d="M262 78q4-11 16-14" stroke="white" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g id="done" filter="url(#lift)">
+      <circle cx="83" cy="93" r="22" fill="url(#iris)"/>
+      <path d="m73 93 7 7 13-15" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="lines" stroke="#becff0" stroke-width="5" stroke-linecap="round">
+      <path d="M0 0h68M0 12h52"/>
+    </g>
+    <g id="metrics" filter="url(#lift)">
+      <rect x="40" y="65" width="79" height="51" rx="11" fill="url(#paper)" stroke="#d5ddfb"/>
+      <g fill="url(#iris)">
+        <rect x="52" y="87" width="10" height="18" rx="4"/>
+        <rect x="67" y="81" width="10" height="24" rx="4"/>
+        <rect x="82" y="86" width="10" height="19" rx="4"/>
+        <rect x="97" y="75" width="10" height="30" rx="4"/>
+      </g>
+    </g>
+  </defs>
+  <symbol id="audit" viewBox="0 0 400 160">
+    <use href="#browser"/>
+    <use href="#graph"/>
+    <use href="#metrics"/>
+    <use href="#lens"/>
+  </symbol>
+  <symbol id="keywords" viewBox="0 0 400 160">
+    <use href="#browser"/>
+    <rect x="112" y="55" width="170" height="23" rx="11" stroke="#88bffa" stroke-width="2"/>
+    <circle cx="127" cy="65" r="5" stroke="#80b1f5" stroke-width="2.5"/>
+    <path d="m131 69 4 4" stroke="#80b1f5" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="143" y="63" width="83" height="7" rx="3.5" fill="#cfdeff"/>
+    <path d="M122 91h96m-96 12h69m-69 12h87" stroke="#c3ccf7" stroke-width="5" stroke-linecap="round"/>
+    <use href="#done"/>
+    <g transform="rotate(42 285 92)" filter="url(#lift)">
+      <rect x="277" y="78" width="17" height="76" rx="7" fill="url(#peach)"/>
+      <path d="M290 130h15m-15 14h12" stroke="#ffae6e" stroke-linecap="round" stroke-width="10"/>
+      <circle cx="285" cy="63" r="25" stroke="url(#peach)" stroke-width="18"/>
+    </g>
+  </symbol>
+  <symbol id="technical" viewBox="0 0 400 160">
+    <use href="#browser"/>
+    <g stroke="#c7cfee" stroke-width="3">
+      <path d="M169 69V99M120 100V86H218V100"/>
+    </g>
+    <rect x="145" y="54" width="48" height="19" rx="6" fill="url(#iris)"/>
+    <g fill="url(#sky)">
+      <rect x="104" y="99" width="33" height="18" rx="6"/>
+      <rect x="153" y="99" width="33" height="18" rx="6"/>
+      <rect x="202" y="99" width="33" height="18" rx="6"/>
+    </g>
+    <g filter="url(#lift)">
+      <circle cx="296" cy="94" r="49" fill="url(#iris)"/>
+      <circle cx="296" cy="94" r="42" fill="url(#paper)"/>
+      <path d="M266 99A31 31 0 0 1 311 67" stroke="url(#sky)" stroke-width="9" stroke-linecap="round"/>
+      <path d="M321 76Q328 85 327 99" stroke="#ffac6f" stroke-width="9" stroke-linecap="round"/>
+      <path d="M289 91 319 74 302 101Z" fill="#7964cd"/>
+      <circle cx="296" cy="95" r="9" fill="url(#iris)"/>
+      <rect x="281" y="115" width="30" height="6" rx="3" fill="#b7c3eb"/>
+    </g>
+  </symbol>
+  <symbol id="content" viewBox="0 0 400 160">
+    <use href="#browser"/>
+    <rect x="109" y="57" width="72" height="58" rx="10" fill="url(#sky)"/>
+    <circle cx="128" cy="74" r="7" fill="white"/>
+    <path d="M114 105 133 87 144 98 160 76 176 105Z" fill="white" opacity=".8"/>
+    <rect x="193" y="60" width="58" height="10" rx="5" fill="url(#iris)"/>
+    <use href="#lines" x="195" y="83"/>
+    <path d="M195 108h60" stroke="#becff0" stroke-width="5" stroke-linecap="round"/>
+    <g transform="rotate(39 298 89)" filter="url(#lift)">
+      <rect x="283" y="29" width="30" height="96" rx="10" fill="url(#peach)"/>
+      <path d="M283 115h30l-12 30q-3 5-6 0Z" fill="#ffdeb4"/>
+      <path d="M291 135h14l-4 10q-3 5-6 0Z" fill="#7364ba"/>
+      <rect x="283" y="29" width="30" height="23" rx="9" fill="url(#iris)"/>
+      <rect x="282" y="47" width="32" height="10" rx="3" fill="url(#paper)"/>
+      <path d="M290 64v41" stroke="white" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+    </g>
+  </symbol>
+  <symbol id="ecommerce" viewBox="0 0 400 160">
+    <use href="#browser"/>
+    <rect x="108" y="58" width="55" height="38" rx="8" fill="url(#iris)"/>
+    <rect x="175" y="58" width="55" height="38" rx="8" fill="url(#sky)"/>
+    <path d="M111 104h46m-46 9h30m37-9h46m-46 9h30" stroke="#bccbf2" stroke-width="5" stroke-linecap="round"/>
+    <g filter="url(#lift)">
+      <path d="M276 73V55a18 18 0 0 1 36 0V73" stroke="url(#iris)" stroke-width="9"/>
+      <path d="M251 71Q252 60 264 60H325Q336 60 337 71L345 124Q346 139 331 139H257Q242 139 243 124Z" fill="url(#peach)"/>
+      <path d="M276 77a18 18 0 1 0 36 0" stroke="white" stroke-width="8" stroke-linecap="round" filter="url(#bump)"/>
+    </g>
+  </symbol>
+  <symbol id="local" viewBox="0 0 400 160">
+    <use href="#browser"/>
+    <rect x="102" y="52" width="198" height="70" rx="9" fill="#e1edff"/>
+    <path d="M125 54 150 102 105 122M153 115 205 87 226 121M282 55 222 85 194 51" stroke="white" stroke-width="7"/>
+    <path d="M110 109 173 73 197 99 255 74 280 96" stroke="#7eaaf4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+    <circle cx="110" cy="109" r="7" fill="url(#sky)"/>
+    <ellipse cx="282" cy="121" rx="29" ry="7" fill="#554fa4" opacity=".17"/>
+    <g filter="url(#lift)">
+      <path d="M282 120C275 114 242 80 242 61a40 40 0 1 1 80 0c0 19-33 53-40 59" fill="url(#iris)"/>
+      <circle cx="282" cy="61" r="19" fill="url(#paper)"/>
+      <circle cx="282" cy="61" r="13" fill="white"/>
+    </g>
+  </symbol>
+  <symbol id="migration" viewBox="0 0 400 160">
+    <use href="#browser"/>
+    <rect x="112" y="59" width="78" height="11" rx="5" fill="url(#iris)"/>
+    <use href="#lines" x="115" y="84"/>
+    <g transform="translate(210 63) scale(.5)" filter="url(#lift)">
+      <rect width="243" height="153" rx="24" fill="url(#paper)" stroke="#bbc7ef" stroke-width="3"/>
+      <path d="M0 39V24Q0 0 24 0H219Q243 0 243 24V39Z" fill="url(#iris)"/>
+      <path d="M20 21h.1m15 0h.1m15 0h.1" stroke="white" stroke-width="8" stroke-linecap="round"/>
+      <rect x="22" y="56" width="85" height="76" rx="11" fill="url(#sky)"/>
+      <use href="#lines" x="130" y="76"/>
+      <use href="#lines" x="130" y="105"/>
+    </g>
+    <path d="M141 118q37 44 99 8m-11-16 15 15-12 18" stroke="url(#peach)" stroke-linejoin="round" stroke-linecap="round" stroke-width="12" filter="url(#bump)"/>
+  </symbol>
+  <symbol id="ongoing" viewBox="0 0 400 160">
+    <use href="#browser"/>
+    <use href="#graph"/>
+    <use href="#done"/>
+    <g filter="url(#lift)">
+      <circle cx="299" cy="93" r="47" fill="url(#paper)" stroke="#ccdafc" stroke-width="2"/>
+      <path d="M269 95a30 30 0 0 1 55-18m-15 2 17 2 2-17" stroke="url(#iris)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M329 93a30 30 0 0 1-55 18m15-2-17-2-2 17" stroke="url(#sky)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+</svg>

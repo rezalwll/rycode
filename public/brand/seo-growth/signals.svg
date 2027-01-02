@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="sky" x2=".28" y2="1">
+      <stop stop-color="#c5f0ff"/><stop offset=".35" stop-color="#8aceff"/><stop offset=".88" stop-color="#5498ee"/><stop offset="1" stop-color="#3672c5"/>
+    </linearGradient>
+    <linearGradient id="iris" x2=".24" y2="1">
+      <stop stop-color="#ebe1ff"/><stop offset=".28" stop-color="#c5afff"/><stop offset=".85" stop-color="#9176e5"/><stop offset="1" stop-color="#7054c7"/>
+    </linearGradient>
+    <linearGradient id="peach" x2=".25" y2="1">
+      <stop stop-color="#fff5da"/><stop offset=".35" stop-color="#ffcd91"/><stop offset=".86" stop-color="#ff9a5c"/><stop offset="1" stop-color="#e77a52"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".3" y2="1">
+      <stop stop-color="#fff"/><stop offset=".85" stop-color="#e5eaff"/><stop offset="1" stop-color="#c8d4fa"/>
+    </linearGradient>
+    <filter id="lift" x="-60%" y="-60%" width="220%" height="230%">
+      <feDropShadow dx="1" dy="4" stdDeviation="3" flood-color="#46427f" flood-opacity=".23"/>
+    </filter>
+    <filter id="bump" x="-60%" y="-80%" width="230%" height="280%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#41417b" flood-opacity=".28"/>
+    </filter>
+    <path id="star" d="M0-11Q2-2 10 0Q2 2 0 11Q-2 2-10 0Q-2-2 0-11Z"/>
+    <g id="window" filter="url(#lift)">
+      <rect x="14" y="19" width="92" height="74" rx="14" fill="#a5b4ef"/>
+      <rect x="15" y="17" width="90" height="72" rx="13" fill="url(#paper)" stroke="#d4d7ff" stroke-width="2"/>
+      <path d="M14 37V30Q14 16 28 16H92Q106 16 106 30V37Z" fill="url(#sky)"/>
+      <path d="M26 27h.1m9 0h.1m9 0h.1" stroke="white" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <symbol id="technical" viewBox="0 0 140 116">
+    <g transform="rotate(-7 60 55)">
+      <use href="#window"/>
+      <rect x="25" y="46" width="35" height="8" rx="4" fill="url(#iris)"/>
+      <path d="M28 64h40M28 74h25" stroke="#b3c5ed" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g filter="url(#lift)">
+      <rect x="106" y="72" width="15" height="34" rx="7" transform="rotate(-42 113 89)" fill="url(#iris)"/>
+      <circle cx="92" cy="65" r="26" fill="#ecf8ff" fill-opacity=".92" stroke="url(#sky)" stroke-width="10"/>
+      <path d="M80 61Q82 53 89 52" stroke="white" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <use href="#star" x="118" y="23" fill="#ffb16c"/>
+  </symbol>
+  <symbol id="audit" viewBox="0 0 140 116">
+    <g transform="rotate(5 70 60)" filter="url(#lift)">
+      <rect x="20" y="16" width="99" height="77" rx="16" fill="url(#paper)" stroke="#d4d7ff" stroke-width="2"/>
+      <g fill="url(#iris)">
+        <rect x="32" y="42" width="15" height="39" rx="6"/>
+        <rect x="52" y="55" width="15" height="26" rx="6"/>
+        <rect x="72" y="50" width="15" height="31" rx="6"/>
+        <rect x="92" y="64" width="15" height="17" rx="6"/>
+      </g>
+    </g>
+    <path d="M22 18 58 40 77 30 115 56M96 55l20 2-2-19" stroke="url(#peach)" stroke-linejoin="round" stroke-linecap="round" stroke-width="9" filter="url(#bump)"/>
+    <use href="#star" x="112" y="12" fill="#8ccaff"/>
+  </symbol>
+  <symbol id="migration" viewBox="0 0 140 116">
+    <g transform="translate(3 5) rotate(-8 44 43) scale(.8)">
+      <use href="#window"/>
+      <rect x="26" y="48" width="25" height="28" rx="6" fill="url(#sky)"/>
+      <path d="M61 52h31m-31 13h20" stroke="#b3c5ed" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(43 24) rotate(8 50 54) scale(.84)">
+      <use href="#window"/>
+      <path d="M14 37V30Q14 16 28 16H92Q106 16 106 30V37Z" fill="url(#iris)"/>
+      <path d="M26 27h.1m9 0h.1m9 0h.1" stroke="white" stroke-width="5" stroke-linecap="round"/>
+      <rect x="27" y="48" width="26" height="27" rx="6" fill="url(#peach)"/>
+      <path d="M63 53h29M63 66h18" stroke="#b8b8ec" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <path d="M18 77q5 21 32 19m-9-11 11 11-13 9" stroke="url(#iris)" stroke-linecap="round" stroke-linejoin="round" stroke-width="8" filter="url(#bump)"/>
+    <use href="#star" x="104" y="20" fill="#ffb16c"/>
+  </symbol>
+</svg>

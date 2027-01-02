@@ -3,7 +3,7 @@ import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import Image from "next/image";
 import { projectCapture } from "@/lib/project-captures";
-import picker from "./WebsiteTypePicker.module.css";
+import picker from "./ServicePicker.module.css";
 import {
   ArrowLeft,
   BriefcaseBusiness,
@@ -27,7 +27,7 @@ import { FaqList, PublicFaq } from "@/components/content/PublicFaq";
 import { Fragment, type ReactNode } from "react";
 import { HomeWorkSection } from "@/components/pages/HomeWorkSection";
 import { WebsiteDesignHero } from "./WebsiteDesignHero";
-import { WebsiteTypePicker } from "./WebsiteTypePicker";
+import { ServicePicker } from "./ServicePicker";
 import { websiteDesignCopy as copy } from "./website-design-copy";
 import styles from "./WebsiteDesignPage.module.css";
 
@@ -146,7 +146,8 @@ export function WebsiteDesignPage() {
               className={picker.art}
             />
           </header>
-          <WebsiteTypePicker
+          <ServicePicker
+            legend="نوع سایت"
             items={copy.types.items.map((item) => {
               const Icon = typeIcons[item.id];
               return {
