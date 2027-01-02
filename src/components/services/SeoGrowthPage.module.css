@@ -281,6 +281,21 @@
   gap: 18px;
 }
 
+/* Firefox can paint the text-clipped gradient across the whole button. */
+@supports (-moz-appearance: none) {
+  :global(#main.rycode-public) .servicesIntro a[data-fill-button] {
+    background: radial-gradient(
+      circle at var(--action-origin) 50%,
+      var(--action-blue) 14px,
+      white 15px
+    ) !important;
+    -webkit-text-fill-color: currentColor;
+  }
+  :global(#main.rycode-public) .servicesIntro a[data-fill-button]:is(:hover, :focus-visible) {
+    background: var(--action-blue) !important;
+  }
+}
+
 .preview {
   display: block;
   width: min(100%, 490px);
