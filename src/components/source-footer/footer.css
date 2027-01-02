@@ -254,14 +254,18 @@
 }
 .rycode-footer-source .moments-preview img {
   object-fit: cover;
+  object-position: center top;
+}
+.rycode-footer-source .moments-preview .moments-preview-face {
   /* The face is centered at x = 753 in the 1558px-wide portrait. */
   object-position: 47.45% center;
   transform: scale(1.145);
   transform-origin: 50% 56%;
   filter: brightness(0.7);
+  /* Blend below the lips, keeping the original neckline and lettering. */
+  mask-image: radial-gradient(ellipse 75% 48% at 50% 17%, black 86%, transparent);
 }
-.rycode-footer-source .moments-preview-header,
-.rycode-footer-source .moments-preview-wordmark {
+.rycode-footer-source .moments-preview-header {
   position: absolute;
   inset-inline: 3%;
   display: flex;
@@ -269,8 +273,6 @@
   justify-content: space-between;
   --font-english: Arial, sans-serif;
   letter-spacing: 0.55cqw;
-}
-.rycode-footer-source .moments-preview-header {
   top: 4.5cqw;
   font-size: 8.5cqw;
 }
@@ -280,42 +282,6 @@
   padding: 2.8cqw;
   border: 1px solid #fffbef77;
   border-radius: 50%;
-}
-.rycode-footer-source .moments-preview-caption {
-  position: absolute;
-  top: 67%;
-  right: 3%;
-  font-size: 4cqw;
-}
-.rycode-footer-source .moments-preview-caption span {
-  display: flex;
-  align-items: center;
-  gap: 3cqw;
-  width: fit-content;
-  margin-top: 4cqw;
-  padding: 4cqw;
-  border-bottom: 1px solid #fffbef77;
-}
-.rycode-footer-source .moments-preview-caption svg {
-  width: 5cqw;
-  height: 5cqw;
-}
-.rycode-footer-source .moments-preview-wordmark {
-  bottom: 4%;
-  justify-content: center;
-  font-size: 28.5cqw;
-  font-weight: 600;
-}
-.rycode-footer-source .moments-preview-wordmark svg {
-  position: absolute;
-  right: 1%;
-  bottom: -2cqw;
-  width: 11cqw;
-  height: 11cqw;
-  padding: 2.5cqw;
-  border-radius: 50%;
-  color: #434b35;
-  background: #f3f4e3;
 }
 .rycode-footer-source .moments-home-indicator {
   position: absolute;

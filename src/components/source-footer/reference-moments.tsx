@@ -1,19 +1,12 @@
 "use client";
 
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowUpRight,
-  BatteryFull,
-  Menu,
-  Signal,
-  Wifi,
-} from "lucide-react";
+import { ArrowUpRight, BatteryFull, Menu, Signal, Wifi } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useReducedMotionPreference } from "@/components/useReducedMotionPreference";
 import Image from "next/image";
 import { useRef } from "react";
 
+import { projectCapture } from "@/lib/project-captures";
 import type { Locale } from "@/lib/i18n";
 import Link from "next/link";
 import { referenceCopy } from "./reference-copy";
@@ -112,6 +105,13 @@ export default function Moments({ locale }: { locale: Locale }) {
               lang="fa"
             >
               <Image
+                src={projectCapture("agnia", true)}
+                alt=""
+                fill
+                sizes="(max-width: 432px) 74vw, 320px"
+              />
+              <Image
+                className="moments-preview-face"
                 src="/brand/portfolio/hero-visuals/agnia.webp"
                 alt=""
                 fill
@@ -120,16 +120,6 @@ export default function Moments({ locale }: { locale: Locale }) {
               <span className="moments-preview-header" lang="en">
                 AGNIA
                 <Menu strokeWidth={1} />
-              </span>
-              <span className="moments-preview-caption">
-                فیشیال، میکاپ، ابرو و مانیکور
-                <span>
-                  رزرو نوبت <ArrowLeft />
-                </span>
-              </span>
-              <span className="moments-preview-wordmark" lang="en">
-                AGNIA
-                <ArrowDown />
               </span>
             </div>
             <span className="moments-home-indicator" />
