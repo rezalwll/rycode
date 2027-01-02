@@ -15,7 +15,7 @@ import { headers } from "next/headers";
 import { metadataForPath, siteUrl } from "@/lib/seo";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import { FontPreloads } from "@/components/FontPreloads";
-import { ProjectNavigationScroll } from "@/components/ProjectNavigationScroll";
+import { NavigationScrollReset } from "@/components/NavigationScrollReset";
 import { contentRoute } from "@/lib/content-route";
 import { initializeTheme } from "@/lib/theme-preference";
 
@@ -66,7 +66,7 @@ export default async function Layout({
       {/* Browser extensions such as ColorZilla may add attributes before hydration. */}
       <body suppressHydrationWarning>
         <LocaleProvider locale={locale}>{children}</LocaleProvider>
-        <ProjectNavigationScroll />
+        <NavigationScrollReset />
         <Script src="/dropdown.js" strategy="afterInteractive" />
       </body>
     </html>

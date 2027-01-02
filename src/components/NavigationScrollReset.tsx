@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { contentRoute } from "@/lib/content-route";
 
-export function ProjectNavigationScroll() {
+export function NavigationScrollReset() {
   const pathname = usePathname();
   const previousPathname = useRef(pathname);
   const historyPathname = useRef<string | null>(null);
@@ -27,11 +27,12 @@ export function ProjectNavigationScroll() {
     const restoringHistory = historyPathname.current === pathname;
     historyPathname.current = null;
 
-    const path = pathname.replace(/^\/(?:fa|en)(?=\/|$)/, "");
+    // Next can retain the previous offset while the destination is in view.
+    const path = pathname.replace(/^\/(?:fa|en)(?=\/|$)/, "") || "/";
     if (
       !restoringHistory &&
       !location.hash &&
-      contentRoute(path)?.kind === "PROJECT"
+      (path === "/" || contentRoute(path)?.kind === "PROJECT")
     ) {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
