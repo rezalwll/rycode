@@ -6,21 +6,27 @@ import Link from "next/link";
 import {
   ArrowUpLeft,
   ChartNoAxesColumnIncreasing,
-  Check,
+  ClipboardList,
+  Files,
+  FileSearch,
+  FlaskConical,
+  FunctionSquare,
+  History,
+  MessagesSquare,
+  PackageCheck,
+  SlidersHorizontal,
   FileSpreadsheet,
   Layers3,
   ShieldCheck,
 } from "lucide-react";
 import { FaqList, PublicFaq } from "@/components/content/PublicFaq";
 import { dataServiceId } from "@/lib/service-routes";
-import { DataReportDemo, SalesPreview, SampleTable } from "./DataReportDemo";
-import { ServicePhoto } from "./ServicePhoto";
-import photoStyles from "./ServicePhoto.module.css";
+import { DataReportDemo } from "./DataReportDemo";
+import { DataCatalog } from "./DataCatalog";
 import {
   dataCost,
   dataFaq,
   dataProcess,
-  dataServices,
   toolsComparison,
 } from "./data-tools-copy";
 import styles from "./DataToolsPage.module.css";
@@ -29,21 +35,32 @@ const inquiryHref = `/contact?service=${dataServiceId}`;
 const formatNumber = new Intl.NumberFormat("fa-IR", {
   minimumIntegerDigits: 2,
 });
-const toolIcons = [FileSpreadsheet, ChartNoAxesColumnIncreasing, Layers3];
+const samples = ["custom-excel", "dashboards", "business-tools"];
+const stepIcons = [
+  MessagesSquare,
+  FileSearch,
+  SlidersHorizontal,
+  ClipboardList,
+  FlaskConical,
+  PackageCheck,
+];
 const commonProblems = [
   [
+    History,
     "گزارش تکراری",
     "هر هفته چند فایل رو باز می‌کنی تا همون گزارش قبلی رو دوباره بسازی",
   ],
   [
+    Files,
     "اطلاعات پراکنده",
     "فروش، مشتری‌ها و هزینه‌ها هرکدوم توی یک فایل یا نرم‌افزار دیگه‌ان",
   ],
   [
+    FunctionSquare,
     "فایل سخت‌ویرایش",
-    "فرمول‌ها به هم وابسته‌ان و یک تغییر کوچک نتیجه شیت دیگه‌ای رو به هم می‌زنه",
+    "با تغییر یک فرمول، نتیجهٔ شیت دیگه‌ای هم به هم می‌ریزه",
   ],
-];
+] as const;
 
 export function DataToolsPage() {
   return (
@@ -52,7 +69,11 @@ export function DataToolsPage() {
         <div className={styles.heroGrid}>
           <div className={styles.heroCopy}>
             <ServiceHeroCopy
-              title={<>اکسل، داده و <span>ابزارهای کاری</span></>}
+              title={
+                <>
+                  اکسل، داده و <span>ابزارهای کاری</span>
+                </>
+              }
               lead="داده وقتی ارزش دارد که بتوانی با آن تصمیم بگیری"
               description="فایل‌هات رو مرتب می‌کنیم، گزارش‌های وقت‌گیر رو ساده‌تر می‌کنیم و ابزارهایی می‌سازیم که هر روز به کارت بیان"
             >
@@ -83,30 +104,44 @@ export function DataToolsPage() {
 
       <div className={styles.frame}>
         <section
-          className={styles.section}
+          className={`${styles.section} ${styles.problems}`}
+          id="data-problems"
           aria-labelledby="data-problems-title"
         >
           <div className={styles.heading}>
             <h2 id="data-problems-title">
-              هنوز همه‌چیز رو با چند فایل اکسل جلو می‌بری؟
+              هنوز همه‌چیز رو با <span>چند فایل اکسل</span> جلو می‌بری؟
             </h2>
             <p>
-              وقتی داده‌ها بین چند فایل و چند نفر پخش می‌شن، حتی جواب یک سوال
-              ساده وقت می‌گیره اصلاح فایل‌های فعلی می‌تونه نقطه شروع باشه
+              وقتی اطلاعات بین چند فایل و چند نفر پخش می‌شه، حتی جواب یک سؤال
+              ساده وقت می‌گیره. گاهی با اصلاح همین فایل‌ها می‌تونی کار رو
+              راحت‌تر کنی.
             </p>
           </div>
-          <div className={styles.problemGrid}>
-            {commonProblems.map(([title, summary]) => (
+          <Image
+            src="/brand/data-tools/file-review.webp"
+            className={styles.reviewArt}
+            alt=""
+            width={1402}
+            height={1122}
+            sizes="(max-width: 760px) 234px, (max-width: 1200px) 38vw, 410px"
+          />
+          <div className={styles.problemList}>
+            {commonProblems.map(([Icon, title, summary]) => (
               <article key={title}>
-                <h3>{title}</h3>
-                <p>{summary}</p>
+                <span className={styles.symbol}>
+                  <Icon size={22} aria-hidden />
+                </span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{summary}</p>
+                </div>
               </article>
             ))}
+            <Link href={inquiryHref} data-fill-button>
+              می‌خوام فایل‌هام بررسی بشن
+            </Link>
           </div>
-          <Link href={inquiryHref} className={styles.textLink}>
-            می‌خوام فایل‌هام بررسی بشن{" "}
-            <ArrowUpLeft size={16} aria-hidden="true" />
-          </Link>
         </section>
 
         <section
@@ -121,58 +156,7 @@ export function DataToolsPage() {
               رو کنار هم میاره
             </p>
           </div>
-          <nav
-            className={styles.serviceNav}
-            aria-label="پرش به خدمات اکسل و داده"
-          >
-            {dataServices.map(({ id, title }) => (
-              <a key={id} href={`#${id}`}>
-                {title}
-              </a>
-            ))}
-          </nav>
-          <div className={styles.serviceList}>
-            {dataServices.map((service, index) => (
-              <article
-                className={styles.service}
-                key={service.id}
-                id={service.id}
-              >
-                <div className={styles.serviceCopy}>
-                  <span className={styles.index}>
-                    {formatNumber.format(index + 1)}
-                  </span>
-                  <h3>{service.title}</h3>
-                  <p>{service.text}</p>
-                  <ul>
-                    {service.points.map((point) => (
-                      <li key={point}>
-                        <Check size={15} aria-hidden="true" /> {point}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <figure className={styles.sample}>
-                  <figcaption>
-                    <span>{service.output}</span>
-                  </figcaption>
-                  <div className={styles.sampleBody}>
-                    {"rows" in service ? (
-                      <SampleTable
-                        columns={service.columns}
-                        rows={service.rows}
-                        flagged={
-                          "flagged" in service ? service.flagged : undefined
-                        }
-                      />
-                    ) : (
-                      <SalesPreview />
-                    )}
-                  </div>
-                </figure>
-              </article>
-            ))}
-          </div>
+          <DataCatalog inquiryHref={inquiryHref} />
         </section>
 
         <section
@@ -180,35 +164,56 @@ export function DataToolsPage() {
           id="data-compare"
           aria-labelledby="data-compare-title"
         >
-          <div className={photoStyles.layout}>
-            <div className={`${styles.heading} ${photoStyles.copy}`}>
-              <h2 id="data-compare-title">اکسل، داشبورد یا ابزار اختصاصی؟</h2>
-              <p>
-                انتخاب به حجم و حساسیت اطلاعات، تعداد کاربران و نیاز به دسترسی
-                هم‌زمان بستگی داره
-              </p>
-            </div>
-            <ServicePhoto
-              src="/brand/capabilities/reporting-dashboard.webp"
-              alt="سایت پولیوا روی تبلت کنار گزارش‌های چاپی"
-            />
+          <div className={styles.heading}>
+            <h2 id="data-compare-title">اکسل، داشبورد یا ابزار اختصاصی؟</h2>
+            <p>
+              انتخاب به حجم و حساسیت اطلاعات، تعداد کاربران و نیاز به دسترسی
+              هم‌زمان بستگی داره.
+            </p>
           </div>
           <div className={styles.compareGrid}>
-            {toolsComparison.map(([title, text, example], index) => {
-              const Icon = toolIcons[index];
-              return (
-                <article key={title}>
-                  <Icon size={23} aria-hidden="true" />
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                  <p>{example}</p>
-                </article>
-              );
-            })}
+            {toolsComparison.map(([title, text, example], index) => (
+              <article key={title}>
+                <div className={styles.toolArt} aria-hidden>
+                  <div className={styles.window}>
+                    {index === 0 && (
+                      <div className={styles.sheet}>
+                        <span />
+                      </div>
+                    )}
+                    {index === 1 && (
+                      <div className={styles.graph}>
+                        <span />
+                        <span />
+                        <span />
+                        <span />
+                        <span />
+                      </div>
+                    )}
+                    {index === 2 && (
+                      <div className={styles.board}>
+                        <span />
+                        <span />
+                        <span />
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <p>{example}</p>
+                <a
+                  href={`#${samples[index]}`}
+                  data-secondary-action
+                  aria-label={`دیدن نمونهٔ ${title}`}
+                >
+                  دیدن نمونه
+                </a>
+              </article>
+            ))}
           </div>
-          <Link href={inquiryHref} className={styles.textLink}>
-            نمی‌دونم اکسل بهتره یا نرم‌افزار{" "}
-            <ArrowUpLeft size={16} aria-hidden="true" />
+          <Link href={inquiryHref} data-fill-button>
+            نمی‌دونم اکسل بهتره یا نرم‌افزار
           </Link>
         </section>
 
@@ -220,33 +225,37 @@ export function DataToolsPage() {
           <div className={styles.heading}>
             <h2 id="data-process-title">از کجا شروع می‌کنیم؟</h2>
             <p>
-              کافیه بگی کار الان چطور انجام می‌شه و دوست داری چه خروجی‌ای بگیری
+              کافیه بگی کار الان چطور انجام می‌شه و دوست داری چه خروجی‌ای بگیری.
             </p>
           </div>
-          <ol className={styles.process}>
-            {dataProcess.map(([title, text], index) => (
-              <li key={title}>
-                <span className={styles.index}>
-                  {formatNumber.format(index + 1)}
-                </span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
+          <ol className={styles.process} role="list">
+            {dataProcess.map(([title, text], index) => {
+              const Icon = stepIcons[index];
+              return (
+                <li key={title}>
+                  <span className={styles.marker} aria-hidden>
+                    <Icon size={24} />
+                    <span>{formatNumber.format(index + 1)}</span>
+                  </span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              );
+            })}
           </ol>
           <aside
             className={styles.privacy}
             aria-labelledby="data-privacy-title"
           >
-            <ShieldCheck size={26} aria-hidden="true" />
+            <ShieldCheck size={36} aria-hidden />
             <div>
               <h3 id="data-privacy-title">
                 برای بررسی اولیه، فایل بدون اطلاعات حساس کافیه
               </h3>
               <p>
-                دسترسی به داده‌ها، کار روی نسخه کپی و شیوه تحویل رو متناسب با
-                پروژه هماهنگ می‌کنیم شماره مشتری‌ها یا فایل مالی اصلی رو در
-                فرم عمومی نفرست
+                شمارهٔ مشتری‌ها یا فایل مالی اصلی رو در فرم عمومی نفرست. برای
+                دسترسی به داده‌ها، کار روی نسخهٔ کپی و تحویل فایل باهات هماهنگ
+                می‌کنیم.
               </p>
             </div>
           </aside>
