@@ -8,6 +8,7 @@ export const automationMeta = {
 export const automationServices = [
   {
     id: "telegram",
+    label: "ربات تلگرام",
     title: "طراحی و ساخت ربات تلگرام",
     intro:
       "درخواست‌ها رو از گفت‌وگوهای پراکنده به یک مسیر روشن برای ثبت و پیگیری منتقل می‌کنیم",
@@ -24,6 +25,7 @@ export const automationServices = [
   },
   {
     id: "notifications",
+    label: "اطلاع‌رسانی",
     title: "خودکارسازی پیامک و اطلاع‌رسانی",
     intro: "وقتی اتفاق مهمی می‌افته، پیام مرتبط به مشتری یا مسئول کار می‌رسه",
     items: [
@@ -39,6 +41,7 @@ export const automationServices = [
   },
   {
     id: "orders",
+    label: "سفارش‌ها",
     title: "خودکارسازی ثبت و پیگیری سفارش‌ها",
     intro:
       "اطلاعات سفارش یک بار ثبت می‌شه و به بخش‌هایی می‌رسه که برای ادامه کار بهش نیاز دارن",
@@ -55,6 +58,7 @@ export const automationServices = [
   },
   {
     id: "integrations",
+    label: "اتصال سرویس‌ها",
     title: "اتصال سایت، نرم‌افزار و سرویس‌ها",
     intro:
       "سیستم‌های فعلی رو به هم وصل می‌کنیم تا اطلاعات لازم بینشون رد و بدل بشه",
@@ -71,6 +75,7 @@ export const automationServices = [
   },
   {
     id: "spreadsheets",
+    label: "اکسل و فایل",
     title: "خودکارسازی کار با اکسل و فایل‌ها",
     intro:
       "مراحل تکراری بین چند فایل رو تبدیل می‌کنیم به یک خروجی که آماده استفاده‌ست",
@@ -87,6 +92,7 @@ export const automationServices = [
   },
   {
     id: "workflows",
+    label: "گردش کار",
     title: "طراحی گردش کار خودکار",
     intro: "درخواست از ثبت تا تأیید و اعلام نتیجه، طبق مسیر مشخصی جلو می‌ره",
     items: [
@@ -102,6 +108,7 @@ export const automationServices = [
   },
   {
     id: "scheduling",
+    label: "گزارش‌گیری",
     title: "گزارش‌گیری و کارهای زمان‌بندی‌شده",
     intro:
       "کارهایی مثل تهیه گزارش یا بررسی وضعیت، طبق برنامه مشخص انجام می‌شن",
@@ -118,6 +125,7 @@ export const automationServices = [
   },
   {
     id: "custom-tools",
+    label: "ابزار اختصاصی",
     title: "ربات‌ها و ابزارهای اختصاصی",
     intro:
       "برای کاری که ابزار آماده پوشش نمی‌ده، به‌اندازه نیاز واقعی کسب‌وکارت ابزار می‌سازیم",
@@ -137,48 +145,56 @@ export const automationServices = [
 export const automationScenarios = [
   {
     title: "سفارش فروشگاه",
+    art: "orders",
     input: "سفارش جدید",
     action: "بررسی و ثبت سفارش",
     outputs: ["ثبت در حسابداری", "به‌روزرسانی موجودی", "پیامک تأیید به مشتری"],
   },
   {
     title: "فرم سایت",
+    art: "form",
     input: "فرم تکمیل‌شده",
     action: "بررسی اطلاعات فرم",
     outputs: ["ثبت اطلاعات در CRM", "ایجاد وظیفه پیگیری", "اعلان به مسئول"],
   },
   {
     title: "موجودی کم",
+    art: "stock",
     input: "موجودی زیر حد تعیین‌شده",
     action: "بررسی موجودی محصول",
     outputs: ["ثبت وضعیت موجودی", "هشدار به مسئول انبار"],
   },
   {
     title: "درخواست تلگرام",
+    art: "telegram",
     input: "پیام کاربر",
     action: "دریافت مرحله‌ای اطلاعات",
     outputs: ["ذخیره درخواست", "صدور کد پیگیری", "اعلان به مدیر"],
   },
   {
     title: "گزارش هفتگی",
+    art: "scheduling",
     input: "زمان گزارش",
     action: "جمع‌آوری و پردازش داده‌ها",
     outputs: ["ساخت فایل گزارش", "ارسال برای فرد مجاز"],
   },
   {
     title: "تأیید درخواست",
+    art: "workflows",
     input: "درخواست خرید",
     action: "ارجاع برای تأیید مسئول",
     outputs: ["انتقال درخواست تأییدشده", "به‌روزرسانی وضعیت", "اعلام نتیجه"],
   },
   {
     title: "ترکیب فایل‌ها",
+    art: "spreadsheets",
     input: "چند فایل Excel یا CSV",
     action: "بررسی و ترکیب داده‌ها",
     outputs: ["حذف موارد تکراری", "ساخت فایل خروجی"],
   },
   {
     title: "اختلال سرویس",
+    art: "notifications",
     input: "خطای قابل‌تشخیص",
     action: "ثبت خطا و اطلاعات اجرا",
     outputs: ["اعلان به مسئول فنی", "پیگیری وضعیت"],
