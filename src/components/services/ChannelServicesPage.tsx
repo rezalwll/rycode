@@ -5,7 +5,7 @@ import { ActionBannerArt } from "@/components/content/ActionBannerArt";
 import { serviceCards } from "@/content/service-cards";
 import type { Service } from "@/content/services";
 import { localizedHref, type Locale } from "@/lib/i18n";
-import { canonicalServiceId } from "@/lib/service-routes";
+import { automationServiceId, canonicalServiceId } from "@/lib/service-routes";
 import { ServiceArtwork } from "./ServiceArtwork";
 import {
   ChannelCapabilities,
@@ -86,7 +86,10 @@ export function ChannelServicesPage({
       title: service.title[locale],
       summary: service.summary[locale],
       tags: service.tags.map((tag) => tag[locale]),
-      image: homeCard?.image || service.artwork || service.image,
+      image:
+        categoryId === automationServiceId
+          ? "/brand/channel-services/bot-workflow.webp"
+          : homeCard?.image || service.artwork || service.image,
       href: href("/services/" + service.id),
       number: format(index, 3),
     };
