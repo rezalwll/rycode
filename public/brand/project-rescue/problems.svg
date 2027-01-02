@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="ocean" x2=".28" y2="1">
+      <stop stop-color="#bdecff"/><stop offset=".39" stop-color="#75bcff"/><stop offset="1" stop-color="#386bdd"/>
+    </linearGradient>
+    <linearGradient id="violet" x2=".3" y2="1">
+      <stop stop-color="#eeeaff"/><stop offset=".38" stop-color="#bba8ff"/><stop offset="1" stop-color="#7551da"/>
+    </linearGradient>
+    <linearGradient id="orange" x2=".32" y2="1">
+      <stop stop-color="#fff5c3"/><stop offset=".38" stop-color="#ffc783"/><stop offset="1" stop-color="#f78146"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".3" y2="1">
+      <stop stop-color="#fff"/><stop offset=".62" stop-color="#f5f8ff"/><stop offset="1" stop-color="#dce4ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-60%" y="-70%" width="220%" height="250%">
+      <feDropShadow dy="4" stdDeviation="3" flood-color="#213676" flood-opacity=".23"/>
+    </filter>
+    <filter id="edge" x="-55%" y="-55%" width="210%" height="220%">
+      <feDropShadow dy="1.8" stdDeviation="1.2" flood-color="#3a448e" flood-opacity=".36"/>
+    </filter>
+    <path id="spark" d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10" fill="url(#orange)"/>
+    <rect id="block" width="35" height="34" rx="10" filter="url(#edge)"/>
+  </defs>
+
+  <symbol id="fix-bugs" viewBox="0 0 128 112">
+    <g filter="url(#shadow)">
+      <g transform="rotate(-43 83 77)">
+        <rect x="76" y="52" width="13" height="26" rx="5" fill="#516baf"/>
+        <rect x="72" y="68" width="21" height="38" rx="10" fill="url(#violet)" stroke="#b19afa"/>
+        <path d="M77 88V79Q77 73 83 73" stroke="#eeeaff" stroke-width="3"/>
+      </g>
+      <circle cx="53" cy="49" r="36" fill="#305cc3"/>
+      <circle cx="53" cy="46" r="36" fill="url(#ocean)"/>
+      <circle cx="53" cy="46" r="27" fill="url(#paper)" stroke="#91bdf8" stroke-width="2"/>
+      <path d="M23 41Q26 21 47 16" stroke="#fff" opacity=".72" stroke-width="3.5"/>
+      <g transform="rotate(-13 53 46)" filter="url(#edge)">
+        <path d="m49 35-5-6m13 6 5-6M44 44l-7-5m6 11h-8m10 5-6 7m23-18 7-5m-6 11h8m-10 5 6 7" stroke="#6b58c7" stroke-width="3.6"/>
+        <circle cx="53" cy="39" r="8" fill="url(#violet)"/>
+        <rect x="41" y="40" width="24" height="22" rx="10" fill="url(#orange)" stroke="#fff0d6"/>
+        <path d="M53 41v20" stroke="#fff4e8" stroke-width="2.5"/>
+      </g>
+    </g>
+    <use href="#spark" x="98" y="24"/>
+    <use href="#spark" transform="translate(108 37) scale(.5)"/>
+  </symbol>
+
+  <symbol id="finish-project" viewBox="0 0 128 112">
+    <g transform="rotate(-8 61 54)" filter="url(#shadow)">
+      <path d="M15 33q0-12 12-12h14q6 0 11 7l4 4h35q10 0 10 11v35q0 11-11 11H26q-11 0-11-11Z" fill="url(#violet)"/>
+      <rect x="29" y="23" width="65" height="54" rx="8" transform="rotate(13 64 50)" fill="#b9d7ff" stroke="white"/>
+      <rect x="24" y="30" width="69" height="53" rx="8" fill="url(#paper)" stroke="#e8eaff" filter="url(#edge)"/>
+      <path d="M35 39H62" stroke="#b1c9f8" stroke-width="4"/>
+      <path d="M16 79l-3-24q-1-10 10-10h73q10 0 8 10l-4 25q-1 10-11 10H27q-10 0-11-11Z" fill="url(#violet)" stroke="#c8b7ff" filter="url(#edge)"/>
+      <path d="M18 58q-1-8 7-8h32" stroke="#fff" opacity=".6" stroke-width="3"/>
+    </g>
+    <g filter="url(#shadow)">
+      <circle cx="91" cy="74" r="22" fill="url(#ocean)" stroke="#b9e4ff"/>
+      <path d="m81 74 7 7 13-15" stroke="#fff" stroke-width="5.5"/>
+    </g>
+    <use href="#spark" x="107" y="22"/>
+  </symbol>
+
+  <symbol id="add-features" viewBox="0 0 128 112">
+    <g filter="url(#shadow)" transform="rotate(-7 63 58)">
+      <use href="#block" x="21" y="17" fill="url(#ocean)"/>
+      <use href="#block" x="21" y="58" fill="url(#violet)"/>
+      <use href="#block" x="62" y="58" fill="url(#orange)"/>
+      <g transform="rotate(21 87 30)">
+        <use href="#block" x="70" y="10" fill="url(#paper)" stroke="#c7d7ff"/>
+        <path d="M78 27h19M87.5 18v18" stroke="url(#ocean)" stroke-width="6" filter="url(#edge)"/>
+      </g>
+      <path d="M26 30q0-8 8-8h5M26 71q0-8 8-8h5M67 71q0-8 8-8h5" stroke="white" opacity=".62" stroke-width="2.5"/>
+    </g>
+    <use href="#spark" x="111" y="58"/>
+  </symbol>
+
+  <symbol id="performance" viewBox="0 0 128 112">
+    <g filter="url(#shadow)">
+      <path d="M18 82A49 49 0 1 1 110 82Q107 91 96 91H32Q21 91 18 82" fill="#5269c9"/>
+      <path d="M18 78A49 49 0 1 1 110 78Q107 87 96 87H32Q21 87 18 78" fill="url(#ocean)"/>
+      <path d="M25 73A40 40 0 1 1 103 73Q101 79 95 79H33Q27 79 25 73" fill="url(#paper)" stroke="#c9dafe" stroke-width="1.5"/>
+      <g stroke-width="8" filter="url(#edge)">
+        <path d="M32 63Q32 51 39 42" stroke="url(#violet)"/>
+        <path d="M47 35Q63 25 79 34" stroke="url(#ocean)"/>
+        <path d="M88 42Q96 51 96 63" stroke="url(#orange)"/>
+      </g>
+      <path d="M58 56 90 35 69 67Z" fill="#6652ce" filter="url(#edge)"/>
+      <circle cx="63" cy="62" r="11" fill="url(#violet)" filter="url(#edge)"/>
+      <circle cx="63" cy="61" r="4" fill="white"/>
+      <path d="m98 57-23 23q-2 3 2 3h12l-4 15q0 3 3 1l24-25q2-3-2-3H97l4-13q0-4-3-1" fill="url(#orange)" stroke="#fff1d2" filter="url(#edge)"/>
+    </g>
+    <use href="#spark" x="21" y="21"/>
+  </symbol>
+</svg>

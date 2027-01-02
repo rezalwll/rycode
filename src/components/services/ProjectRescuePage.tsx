@@ -6,39 +6,57 @@ import Link from "next/link";
 import { ActionBannerArt } from "@/components/content/ActionBannerArt";
 import type { ReactNode } from "react";
 import {
+  ArrowLeft,
   ArrowUpLeft,
+  Blocks,
+  BriefcaseBusiness,
   Bug,
   Calculator,
   CalendarDays,
+  Check,
+  CircleHelp,
   ClipboardCheck,
+  CodeXml,
+  FolderOpen,
+  Globe2,
   Gauge,
   Laptop,
-  Layers2,
+  LayoutGrid,
   Layers3,
   PackageCheck,
-  Plus,
+  Route,
   RefreshCw,
   Search,
+  Server,
   ShieldCheck,
+  ShoppingBag,
   TriangleAlert,
   Users,
   Zap,
 } from "lucide-react";
 import { lookupContent } from "@/server/content";
 import { rescueCopy as copy } from "./rescue-copy";
+import { RescueServices } from "./RescueServices";
 import styles from "./ProjectRescuePage.module.css";
 
 const inquiryHref = "/contact?service=rescue";
 const processIcons = [Search, ShieldCheck, PackageCheck];
-const situationIcons = [Bug, Layers2, Plus, Gauge] as const;
+const services = {
+  diagnosis: { Icon: Search, label: "عیب‌یابی" },
+  "fix-bugs": { Icon: Bug, label: "رفع باگ" },
+  "finish-project": { Icon: FolderOpen, label: "تکمیل پروژه" },
+  "add-features": { Icon: Blocks, label: "توسعه امکانات" },
+  wordpress: { Icon: ShoppingBag, label: "وردپرس" },
+  performance: { Icon: Gauge, label: "بهبود سرعت" },
+  "legacy-code": { Icon: CodeXml, label: "اصلاح کد" },
+  deployment: { Icon: Server, label: "انتقال پروژه" },
+};
 const sectionLinks = [
-  { href: "#rescue-findings", label: "امکانات" },
-  { href: "#rescue-incident", label: "فرآیند کار" },
-  { href: "/work", label: "پروژه‌های انجام‌شده" },
-  { href: "#rescue-faq", label: "سوالات متداول" },
+  { href: "#rescue-findings", label: "امکانات", Icon: LayoutGrid },
+  { href: "#rescue-incident", label: "فرآیند کار", Icon: Route },
+  { href: "/work", label: "پروژه‌های انجام‌شده", Icon: BriefcaseBusiness },
+  { href: "#rescue-faq", label: "سوالات متداول", Icon: CircleHelp },
 ] as const;
-const serviceImageSizes =
-  "(max-width: 760px) 28vw, 160px";
 
 function InquiryLink({ children }: { children: ReactNode }) {
   return (
@@ -46,28 +64,6 @@ function InquiryLink({ children }: { children: ReactNode }) {
       {children}
       <ArrowUpLeft size={17} aria-hidden="true" />
     </Link>
-  );
-}
-
-function Section({
-  id,
-  title,
-  subtitle,
-  children,
-}: {
-  id: string;
-  title: string;
-  subtitle?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section className={styles.section} id={id} aria-labelledby={`${id}-title`}>
-      <header className={styles.sectionHeading}>
-        <h2 id={`${id}-title`}>{title}</h2>
-        {subtitle && <p>{subtitle}</p>}
-      </header>
-      <div className={styles.sectionBody}>{children}</div>
-    </section>
   );
 }
 
@@ -111,109 +107,133 @@ export async function ProjectRescuePage() {
             id="rescue-signs"
             aria-labelledby="rescue-situations-title"
           >
-            <div className={styles.situationHeader}>
-              <h2 id="rescue-situations-title">{copy.situations.title}</h2>
-              <nav
-                className={styles.heroNav}
-                aria-label="دسترسی سریع به بخش‌های رفع باگ"
-              >
-                {sectionLinks.map(({ href, label }) => (
-                  <Link href={href} key={href}>
-                    {label}
-                  </Link>
-                ))}
-              </nav>
-            </div>
+            <h2 id="rescue-situations-title">{copy.situations.title}</h2>
             <div className={styles.situationGrid}>
-              {copy.situations.items.map(
-                ({ title, description, target }, index) => {
-                  const Icon = situationIcons[index];
-                  return (
-                    <a
-                      className={styles.situation}
-                      key={target}
-                      href={`#${target}`}
-                    >
-                      <span className={styles.situationIcon}>
-                        <Icon aria-hidden="true" />
-                      </span>
-                      <h3>{title}</h3>
-                      <p>{description}</p>
-                    </a>
-                  );
-                },
-              )}
+              {copy.situations.items.map(({ title, description, target }) => (
+                <a
+                  className={styles.situation}
+                  key={target}
+                  href={`#${target}`}
+                >
+                  <svg viewBox="0 0 128 112" aria-hidden>
+                    <use
+                      href={`/brand/project-rescue/problems.svg#${target}`}
+                    />
+                  </svg>
+                  <h3>
+                    {title}
+                    <ArrowLeft size={17} aria-hidden />
+                  </h3>
+                  <p>{description}</p>
+                </a>
+              ))}
             </div>
+            <nav
+              className={styles.heroNav}
+              aria-label="دسترسی سریع به بخش‌های رفع باگ"
+            >
+              {sectionLinks.map(({ href, label, Icon }) => (
+                <Link href={href} key={href}>
+                  <Icon size={17} aria-hidden />
+                  {label}
+                </Link>
+              ))}
+            </nav>
           </section>
         </div>
       </div>
 
       <div className={styles.container}>
-        <Section id="rescue-findings" title={copy.services.title}>
-          <div className={styles.serviceGrid}>
-            {copy.services.items.map(
-              ({ id, title, summary, highlights, image }) => (
-                <article className={styles.service} key={id} id={id}>
-                  <div className={styles.cardImage}>
-                    <DeviceImage src={image} alt="" fill sizes={serviceImageSizes} />
-                  </div>
-                  <div className={styles.serviceBody}>
-                    <div className={styles.serviceCopy}>
-                      <h3>{title}</h3>
+        <section
+          className={`${styles.section} ${styles.findings}`}
+          id="rescue-findings"
+          aria-labelledby="rescue-findings-title"
+        >
+          <h2 id="rescue-findings-title">{copy.services.title}</h2>
+          <RescueServices
+            items={copy.services.items.map(
+              ({ id, title, summary, highlights, image }) => {
+                const { Icon, label } = services[id];
+                return {
+                  id,
+                  title,
+                  label,
+                  icon: <Icon size={20} aria-hidden />,
+                  panel: (
+                    <>
+                      <div className={styles.servicePhoto}>
+                        <DeviceImage
+                          src={image}
+                          alt=""
+                          fill
+                          sizes="(max-width: 860px) 90vw, (max-width: 1200px) 55vw, 660px"
+                        />
+                      </div>
+                      <h3 id={`rescue-title-${id}`}>{title}</h3>
                       <p>{summary}</p>
-                    </div>
-                    <ul className={styles.serviceHighlights} role="list">
-                      {highlights.map((highlight) => (
-                        <li key={highlight}>{highlight}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              ),
+                      <ul className={styles.highlights} role="list">
+                        {highlights.map((highlight) => (
+                          <li key={highlight}>
+                            <Check size={19} aria-hidden />
+                            <bdi>{highlight}</bdi>
+                          </li>
+                        ))}
+                      </ul>
+                      <Link
+                        data-secondary-action
+                        href={`${inquiryHref}#project-inquiry`}
+                      >
+                        درخواست بررسی پروژه
+                      </Link>
+                    </>
+                  ),
+                };
+              },
             )}
-          </div>
+          />
           {wordpress && (
             <div className={styles.specialty}>
+              <Globe2 size={22} aria-hidden />
               <h3 id="specialty-services-title">خدمات تخصصی این بخش</h3>
-              <Link
-                className={styles.textLink}
-                href={`/services/${wordpress.slug}`}
-              >
+              <Link data-secondary-action href={`/services/${wordpress.slug}`}>
                 {wordpress.title}
-                <ArrowUpLeft size={16} aria-hidden="true" />
               </Link>
             </div>
           )}
-        </Section>
+        </section>
 
-        <Section id="rescue-incident" title={copy.process.title}>
-          <div className={styles.processFeature}>
-            <div className={styles.photoBanner}>
-              <DeviceImage
-                src="/brand/project-rescue/process-workspace.webp"
-                alt="فضای کار روشن با میزهای مجهز به مانیتور کنار پنجره"
-                fill
-                sizes="(max-width: 760px) calc(100vw - 66px), (max-width: 1200px) 40vw, 440px"
-              />
-            </div>
-            <ol className={styles.timeline} role="list">
-              {copy.process.items.map(({ title, text }, index) => {
-                const Icon = processIcons[index];
-                return (
-                  <li key={title}>
-                    <span className={styles.situationIcon}>
-                      <Icon size={21} aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h3>{title}</h3>
-                      <p>{text}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
+        <section
+          className={`${styles.section} ${styles.processFeature}`}
+          id="rescue-incident"
+          aria-labelledby="rescue-incident-title"
+        >
+          <h2 id="rescue-incident-title">{copy.process.title}</h2>
+          <div className={styles.photoBanner}>
+            <DeviceImage
+              src="/brand/project-rescue/process-workspace.webp"
+              alt="فضای کار روشن با میزهای مجهز به مانیتور کنار پنجره"
+              fill
+              sizes="(max-width: 860px) 90vw, (max-width: 1200px) 42vw, 475px"
+            />
           </div>
-        </Section>
+          <ol className={styles.timeline} role="list">
+            {copy.process.items.map(({ title, text }, index) => {
+              const Icon = processIcons[index];
+              return (
+                <li key={title}>
+                  <span className={styles.stepIcon} aria-hidden>
+                    <Icon size={23} />
+                    <b>{(index + 1).toLocaleString("fa-IR")}</b>
+                  </span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
 
         <section
           className={`${styles.section} ${styles.estimate}`}
