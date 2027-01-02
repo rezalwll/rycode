@@ -11,13 +11,12 @@ type Capability = {
   id: string;
   title: string;
   summary: string;
+  scope: string;
   tags: string[];
   image: string;
   href: string;
   number: string;
 };
-
-const tabDuration = 5000;
 
 export function ChannelCapabilities({
   services,
@@ -26,103 +25,105 @@ export function ChannelCapabilities({
   services: Capability[];
   detailLabel: string;
 }) {
-  const [active, setActive] = useState(0);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [manual, setManual] = useState(0);
-  const paused = hovered || focused;
+  const [{ active, open }, setPanel] = useState({ active: 0, open: true });
 
   useEffect(() => {
-    if (
-      services.length < 2 ||
-      paused ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const timer = window.setTimeout(
-      () => setActive((value) => (value + 1) % services.length),
-      tabDuration,
-    );
-    return () => window.clearTimeout(timer);
-  }, [active, manual, paused, services.length]);
+    const openFromHash = () => {
+      const index = services.findIndex(
+        ({ id }) => location.hash === `#service-${id}`,
+      );
+      if (index < 0) return;
+      setPanel({ active: index, open: true });
+      // The previously expanded row may have changed the anchor position.
+      requestAnimationFrame(() => {
+        const row = document.getElementById(location.hash.slice(1));
+        row?.scrollIntoView({
+          block: window.matchMedia("(max-width: 809px)").matches
+            ? "start"
+            : "center",
+          behavior: "instant",
+        });
+      });
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [services]);
 
   return (
-    <div
-      className={styles.capabilities}
-      style={{ "--collapsed-card-count": services.length - 1 } as CSSProperties}
-      onPointerEnter={(event) => {
-        if (event.pointerType !== "touch") setHovered(true);
-      }}
-      onPointerLeave={() => setHovered(false)}
-      onFocusCapture={(event) =>
-        setFocused(event.target.matches(":focus-visible"))
-      }
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget))
-          setFocused(false);
-      }}
-    >
+    <div className={styles.capabilities}>
       {services.map((service, index) => {
-        const selected = index === active;
-        const number = service.number;
+        const selected = index === active && open;
         const id = `channel-capability-${index}`;
         return (
-          <div
+          <article
             key={service.id}
+            id={`service-${service.id}`}
             className={styles.capability}
-            data-active={selected}
           >
-            {selected && !paused && services.length > 1 && (
-              <span
-                key={manual}
-                className={styles.progress}
-                aria-hidden="true"
-              />
-            )}
-            <button
-              className={styles.capabilityControl}
-              type="button"
-              aria-label={`${number} ${service.title}`}
-              aria-expanded={selected}
-              aria-controls={id}
-              onClick={() => {
-                setActive(index);
-                setManual((value) => value + 1);
-              }}
-            />
-            <div className={styles.capabilityNumber} aria-hidden="true">
-              <span>{number}</span>
-              <span className={styles.phoneName}>{service.title}</span>
-            </div>
-            {!selected && (
-              <span className={styles.verticalName} aria-hidden="true">
+            <h3>
+              <button
+                className={styles.capabilityControl}
+                type="button"
+                aria-expanded={selected}
+                aria-controls={id}
+                onClick={(event) => {
+                  const row = event.currentTarget.closest("article");
+                  setPanel({ active: index, open: !selected });
+                  if (!selected && row) {
+                    requestAnimationFrame(() => {
+                      const style = getComputedStyle(row);
+                      const height =
+                        row.offsetHeight +
+                        parseFloat(style.scrollMarginTop) +
+                        parseFloat(style.scrollMarginBottom);
+                      row.scrollIntoView({
+                        block: height > window.innerHeight ? "start" : "nearest",
+                        behavior: "instant",
+                      });
+                    });
+                  }
+                }}
+              >
+                <span className={styles.number} aria-hidden="true">
+                  {service.number}
+                </span>
                 {service.title}
-              </span>
+                <span className={styles.indicator} aria-hidden="true" />
+              </button>
+            </h3>
+            {index === active && (
+              <div className={styles.preview} data-collapsed={!open}>
+                <div className={styles.previewInner}>
+                  <ServiceArtwork
+                    src={service.image}
+                    className={styles.capabilityImage}
+                    sizes="(max-width: 809px) 94vw, (max-width: 1200px) 42vw, 500px"
+                    framing="card"
+                  />
+                  <p>{service.summary}</p>
+                </div>
+              </div>
             )}
             <div id={id} className={styles.capabilityBody} hidden={!selected}>
-              <div>
-                <h3>{service.title}</h3>
-                <p>{service.summary}</p>
-                <ul>
+              <p>{service.scope}</p>
+              {service.tags.length > 0 && (
+                <ul className={styles.tags}>
                   {service.tags.map((tag) => (
                     <li key={tag}>{tag}</li>
                   ))}
                 </ul>
-                <Link
-                  data-fill-button
-                  href={service.href}
-                  aria-label={`${detailLabel}: ${service.title}`}
-                >
-                  {detailLabel}
-                </Link>
-              </div>
-              <ServiceArtwork
-                src={service.image}
-                className={styles.capabilityImage}
-                sizes="(max-width: 809px) 85vw, (max-width: 979px) 40vw, 355px"
-              />
+              )}
+              <Link
+                data-fill-button
+                data-service-card={service.id}
+                href={service.href}
+                aria-label={`${detailLabel}: ${service.title}`}
+              >
+                {detailLabel}
+              </Link>
             </div>
-          </div>
+          </article>
         );
       })}
     </div>

@@ -1,12 +1,11 @@
 import Image from "next/image";
-import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import { ActionBannerArt } from "@/components/content/ActionBannerArt";
 import { serviceCards } from "@/content/service-cards";
 import type { Service } from "@/content/services";
 import { localizedHref, type Locale } from "@/lib/i18n";
+import { projectCapture } from "@/lib/project-captures";
 import { automationServiceId, canonicalServiceId } from "@/lib/service-routes";
-import { ServiceArtwork } from "./ServiceArtwork";
 import {
   ChannelCapabilities,
   ChannelProcess,
@@ -14,31 +13,33 @@ import {
 } from "./ChannelServicesMotion";
 import styles from "./ChannelServicesPage.module.css";
 
-// The outer columns frame the service rail. The center row peeks out above it.
-const projectBackdrop = [
-  ["parnian/01.webp", "hero-visuals/mist.avif", "pooliva/01.webp"],
-  ["notava/01.webp", "didman/01.webp", "veloura/01.webp"],
-  ["zarvad/01.webp", "desktop-views/tabara.webp", "chidar/01.webp"],
-];
-
-function ProjectBackdrop() {
+function ProjectPanorama() {
+  const screens = [
+    { slug: "mist", frame: styles.leftScreen },
+    { slug: "didman", frame: styles.rightScreen },
+    { slug: "rokhnama", frame: styles.centerScreen },
+    { slug: "chidar", frame: styles.leftPhone, mobile: true },
+    { slug: "agnia", frame: styles.rightPhone, mobile: true },
+  ];
   return (
-    <div className={styles.projectBackdrop} aria-hidden="true" dir="ltr">
-      {projectBackdrop.map((group) => (
-        <div key={group[0]}>
-          {group.map((file) => (
-            <div key={file} className={styles.projectFrame}>
-              <Image
-                src={`/brand/portfolio/${file}`}
-                className={file.endsWith("/01.webp") ? styles.spread : undefined}
-                alt=""
-                fill
-                sizes="(max-width: 700px) 55vw, (max-width: 1200px) 384px, (max-width: 1920px) 32vw, 640px"
-              />
-            </div>
-          ))}
-        </div>
-      ))}
+    <div className={styles.panorama} aria-hidden="true" dir="ltr">
+      <div className={styles.screens}>
+        {screens.map(({ slug, frame, mobile }) => (
+          <div className={frame} key={slug}>
+            <Image
+              src={projectCapture(slug, mobile)}
+              alt=""
+              fill
+              sizes={
+                mobile
+                  ? "(max-width: 809px) 20vw, 10vw"
+                  : "(max-width: 809px) 76vw, 41vw"
+              }
+              fetchPriority={slug === "rokhnama" ? "high" : "auto"}
+            />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -73,31 +74,28 @@ export function ChannelServicesPage({
 }) {
   const fa = locale === "fa";
   const href = (path: string) => localizedHref(path, locale);
-  const format = (index: number, digits: number) =>
-    new Intl.NumberFormat(locale, {
-      minimumIntegerDigits: digits,
-      useGrouping: false,
-    }).format(index + 1);
+  const numbering = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2 });
   const items = services.map((service, index) => {
     const categoryId = canonicalServiceId(service.id);
-    const homeCard = serviceCards.find((card) => card.categoryId === categoryId);
+    const homeCard = serviceCards.find(
+      (card) => card.categoryId === categoryId,
+    );
     return {
       id: service.id,
       title: service.title[locale],
       summary: service.summary[locale],
+      scope: service.scope[locale],
       tags: service.tags.map((tag) => tag[locale]),
       image:
         categoryId === automationServiceId
           ? "/brand/channel-services/bot-workflow.webp"
           : homeCard?.image || service.artwork || service.image,
       href: href("/services/" + service.id),
-      number: format(index, 3),
+      number: numbering.format(index + 1),
     };
   });
   const detailLabel = fa ? "جزئیات خدمت" : "Service details";
-  const contactLabel = fa
-    ? "درباره پروژه‌ات بگو"
-    : "Tell us about your project";
+  const contactLabel = fa ? "درباره پروژه‌ات بگو" : "Discuss a project";
 
   return (
     <main
@@ -106,18 +104,24 @@ export function ChannelServicesPage({
       lang={locale}
       dir={fa ? "rtl" : "ltr"}
     >
-      <section className={styles.hero} aria-labelledby="channel-title">
+      <section aria-labelledby="channel-title">
         <div className={`${styles.inner} ${styles.heroInner}`}>
-          <div className={styles.heroCopy}>
+          <div>
+            <p className={styles.eyebrow}>
+              {fa ? "خدمات رایکد" : "RYCODE services"}
+            </p>
             <h1 className={styles.heroTitle} id="channel-title">
-              <span>{fa ? "از ایده،" : "Good ideas"}</span>
+              {fa ? "از ایده،" : "Good ideas."}
               <br />
-              {fa ? "تا یک قدم جلوتر" : "Built to go further"}
+              {fa ? "تا " : "Built to "}
+              <span>{fa ? "یک قدم جلوتر" : "go further."}</span>
             </h1>
+          </div>
+          <div>
             <p className={styles.heroNote}>
               {fa
-                ? "برای هر مسئله، یک راه‌حل درست از طراحی و توسعه تا خودکارسازی و رشد، کنارت هستیم تا ایده‌ات به چیزی تبدیل شود که کار می‌کند"
-                : "The right solution for the challenge ahead From design and development to automation and growth, we turn your idea into something that works"}
+                ? "از طراحی سایت و ساخت نرم‌افزار تا خودکارسازی کارهای روزمره، کنارتیم تا قدم بعدی کسب‌وکارت رو برداری."
+                : "From designing your website to building custom software and automating daily tasks, we help you take the next step."}
             </p>
             <div className={styles.heroActions}>
               <Link data-fill-button href={href("/contact")}>
@@ -125,105 +129,33 @@ export function ChannelServicesPage({
               </Link>
               {items.length > 0 && (
                 <a data-secondary-action href="#services-list">
-                  {fa ? "کشف خدمات" : "Explore services"}
+                  {fa ? "کشف خدمات" : "Our services"}
                 </a>
               )}
             </div>
           </div>
-          <div className={styles.heroArt}>
-            <DeviceImage
-              src="/brand/channel-services/hero-workspace.webp"
-              screenProject="agnia"
-              alt=""
-              fill
-              sizes="(max-width: 700px) min(82vw, 288px), (max-width: 760px) 288px, 416px"
-              fetchPriority="high"
-            />
-          </div>
         </div>
+        <ProjectPanorama />
       </section>
       {items.length > 0 && (
-        <>
-          <section
-            className={styles.capabilitySection}
-            aria-labelledby="channel-capability-title"
-          >
-            <div className={styles.capabilityPanel}>
-              <ProjectBackdrop />
-              <div className={styles.inner}>
-                <SectionHeading
-                  title={fa ? "از کجا شروع کنیم؟" : "Where do we start?"}
-                  note={
-                    fa
-                      ? "هر خدمت را انتخاب کن تا بیشتر درباره‌اش ببینی"
-                      : "Choose a service to see what it includes"
-                  }
-                  id="channel-capability-title"
-                />
-                <ChannelCapabilities
-                  services={items}
-                  detailLabel={detailLabel}
-                />
-              </div>
-            </div>
-          </section>
-          <section
-            className={styles.details}
-            id="services-list"
-            aria-labelledby="channel-details-title"
-          >
-            <div className={styles.inner}>
-              <SectionHeading
-                title={
-                  fa
-                    ? "هر خدمت چه چیزهایی را پوشش می‌دهد؟"
-                    : "What each service includes"
-                }
-                id="channel-details-title"
-              />
-              <div className={styles.detailRows}>
-                {services.map((service, index) => {
-                  const item = items[index]!;
-                  return (
-                    <article
-                      key={item.id}
-                      id={`service-${item.id}`}
-                      className={styles.detailRow}
-                      data-channel-reveal="rise"
-                    >
-                      <span className={styles.detailIndex} aria-hidden="true">
-                        {format(index, 2)}
-                      </span>
-                      <div className={styles.detailCopy}>
-                        <h3 className={styles.detailTitle}>{item.title}</h3>
-                        <p>{service.scope[locale]}</p>
-                        {item.tags.length > 0 && (
-                          <span className={styles.detailTags}>
-                            {item.tags.join(" · ")}
-                          </span>
-                        )}
-                        <Link
-                          data-fill-button
-                          data-service-card={item.id}
-                          href={item.href}
-                          aria-label={`${detailLabel}: ${item.title}`}
-                        >
-                          {detailLabel}
-                        </Link>
-                      </div>
-                      <ServiceArtwork
-                        src={item.image}
-                        className={styles.detailMedia}
-                        sizes="(max-width: 979px) calc(100vw - 76px), 350px"
-                        framing="card"
-                      />
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-        </>
+        <section
+          className={styles.capabilitySection}
+          id="services-list"
+          aria-labelledby="channel-capability-title"
+        >
+          <div className={styles.inner}>
+            <SectionHeading
+              title={fa ? "از کجا شروع کنیم؟" : "Where do we start?"}
+              note={
+                fa
+                  ? "یک خدمت رو انتخاب کن تا جزئیاتش رو ببینی."
+                  : "Select a service to see what’s included."
+              }
+              id="channel-capability-title"
+            />
+            <ChannelCapabilities services={items} detailLabel={detailLabel} />
+          </div>
+        </section>
       )}
       <section
         className={styles.process}
