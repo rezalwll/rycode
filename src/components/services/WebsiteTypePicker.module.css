@@ -3,21 +3,11 @@
   --sky: light-dark(#eaf4fe, #263c53);
   --purple: light-dark(#674c9a, #cfb9fa);
   --lilac: light-dark(#f2edfc, #332d48);
-  --rule: light-dark(#dce5ee, #405064);
   --space: clamp(12px, 1.6vw, 18px);
   display: grid;
   gap: var(--space);
   padding: clamp(22px, 2.4vw, 32px) var(--service-section-inset)
     var(--public-section-space);
-  border-block: 1px solid var(--rule);
-  border-radius: 24px 24px 0 0;
-  background:
-    radial-gradient(
-      ellipse at 17% 12%,
-      light-dark(#f6f3ff, #29263c),
-      transparent 56%
-    ),
-    var(--ui-surface, white);
 }
 
 .header {
@@ -49,6 +39,7 @@
   display: grid;
   grid-template-columns: minmax(236px, 0.92fr) minmax(0, 2.2fr);
   gap: var(--space);
+  column-gap: clamp(24px, 3.2vw, 42px);
 }
 
 .typeChoices {
@@ -70,7 +61,7 @@
   gap: 10px;
   align-items: center;
   padding: 7px 12px;
-  border: 1px solid var(--rule);
+  border: 0;
   border-radius: 13px;
   background: var(--ui-surface, white);
   color: var(--ink);
@@ -120,12 +111,10 @@
 
 .typeChoice:hover {
   background: color-mix(in srgb, var(--tint) 55%, var(--ui-surface, white));
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--rule));
 }
 
 .typeChoice:has(:checked) {
   background: var(--sky);
-  border-color: light-dark(#87bfea, #6ea2cf);
   color: var(--blue);
 }
 
@@ -168,9 +157,7 @@
   display: grid;
   align-content: center;
   gap: 6px;
-  padding: clamp(15px, 1.5vw, 19px);
-  background: var(--tint);
-  border-radius: 16px;
+  padding-block: 6px;
   text-wrap: pretty;
 }
 
@@ -192,11 +179,6 @@
   align-items: center;
   gap: 10px;
   font-weight: 800;
-}
-
-.badge {
-  background: color-mix(in srgb, var(--ui-surface, white) 70%, var(--tint));
-  border: 1px solid var(--rule);
 }
 
 .summary p {
@@ -308,7 +290,6 @@
   .choiceIcon {
     transition:
       background-color 180ms ease,
-      border-color 180ms ease,
       color 180ms ease;
   }
   .typePanel[data-active="true"] {

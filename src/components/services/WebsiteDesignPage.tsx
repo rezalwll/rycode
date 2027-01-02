@@ -2,26 +2,26 @@ import { ServiceCost } from "./ServiceCost";
 import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
 import Image from "next/image";
+import { projectCapture } from "@/lib/project-captures";
 import picker from "./WebsiteTypePicker.module.css";
 import {
   ArrowLeft,
-  Blocks,
+  BriefcaseBusiness,
   Building2,
   CalendarDays,
-  BriefcaseBusiness,
   Check,
   CodeXml,
   Globe2,
+  HeartHandshake,
   Layers3,
+  MessagesSquare,
   PanelsTopLeft,
   RefreshCcw,
-  Target,
-  Gauge,
-  MousePointer2,
-  Search,
-  Settings2,
+  Rocket,
+  Route,
   ShoppingBag,
-  Smartphone,
+  Sparkles,
+  Target,
 } from "lucide-react";
 import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import { Fragment, type ReactNode } from "react";
@@ -32,7 +32,9 @@ import { websiteDesignCopy as copy } from "./website-design-copy";
 import styles from "./WebsiteDesignPage.module.css";
 
 const inquiryHref = "/contact?service=build";
-const formatNumber = new Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2 });
+const formatNumber = new Intl.NumberFormat("fa-IR", {
+  minimumIntegerDigits: 2,
+});
 const typeIcons = {
   corporate: Building2,
   ecommerce: ShoppingBag,
@@ -44,29 +46,7 @@ const typeIcons = {
   redesign: RefreshCcw,
 };
 
-const qualityIcons = [
-  Smartphone,
-  Gauge,
-  MousePointer2,
-  Search,
-  Settings2,
-  Blocks,
-];
-type Artwork = {
-  src: string;
-  alt: string;
-};
-
-const websiteArtwork = {
-  shop: {
-    src: "/brand/home-service-cards/online-store.webp",
-    alt: "نمای فروشگاه پوشاک سابینا",
-  },
-  customSite: {
-    src: "/brand/portfolio/desktop-views/chidar.webp",
-    alt: "صفحه اصلی فروشگاه مبلمان چیدار با نمای چیدمان اتاق نشیمن",
-  },
-} satisfies Record<string, Artwork>;
+const processIcons = [MessagesSquare, Route, CodeXml, Rocket, HeartHandshake];
 
 function InlineCopy({ text }: { text: string }) {
   return text
@@ -95,10 +75,12 @@ function Paragraphs({ items }: { items: readonly string[] }) {
 function DesignSection({
   id,
   title,
+  subtitle,
   children,
 }: {
   id: string;
   title: string;
+  subtitle: string;
   children: ReactNode;
 }) {
   return (
@@ -107,28 +89,31 @@ function DesignSection({
       id={id}
       aria-labelledby={`${id}-title`}
     >
-      <h2 id={`${id}-title`}>{title}</h2>
-      <div className={styles.sectionBody}>{children}</div>
+      <header>
+        <h2 id={`${id}-title`}>{title}</h2>
+        <p>{subtitle}</p>
+      </header>
+      {children}
     </section>
   );
 }
 
-function ArtworkPreview({
-  artwork,
-  frame,
-  sizes,
-}: {
-  artwork: Artwork;
-  frame: string;
-  sizes: string;
-}) {
+function ProjectPreview({ slug, alt }: { slug: string; alt: string }) {
   return (
-    <figure className={`${styles.artwork} ${frame}`}>
-      <DeviceImage
-        src={artwork.src}
-        alt={artwork.alt}
-        fill
-        sizes={sizes}
+    <figure className={styles.preview}>
+      <Image
+        src={projectCapture(slug)}
+        width={1440}
+        height={875}
+        sizes="(max-width: 700px) 85vw, (max-width: 1200px) 40vw, 460px"
+        alt={alt}
+      />
+      <Image
+        src={projectCapture(slug, true)}
+        width={1080}
+        height={1920}
+        sizes="(max-width: 700px) 23vw, 120px"
+        alt=""
       />
     </figure>
   );
@@ -213,70 +198,94 @@ export function WebsiteDesignPage() {
       </div>
       <HomeWorkSection placement="website" />
       <div className={styles.container}>
-        <DesignSection id="website-quality" title={copy.quality.title}>
-          <p>{copy.quality.subtitle}</p>
+        <DesignSection
+          id="website-quality"
+          title={copy.quality.title}
+          subtitle={copy.quality.subtitle}
+        >
           <div className={styles.qualityGrid}>
-            {copy.quality.items.map((item, index) => {
-              const Icon = qualityIcons[index];
-              return (
-                <article key={item.number}>
-                  <span className={styles.qualityIcon}>
-                    <Icon size={18} aria-hidden="true" />
-                  </span>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </article>
-              );
-            })}
+            {copy.quality.items.map((item) => (
+              <article key={item.icon}>
+                <svg
+                  className={styles.qualityIcon}
+                  aria-hidden="true"
+                  viewBox="0 0 120 104"
+                >
+                  <use
+                    href={`/brand/website-design/qualities.svg#${item.icon}`}
+                  />
+                </svg>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
           </div>
         </DesignSection>
 
-        <DesignSection id="website-platform" title={copy.comparison.title}>
-          <p>{copy.comparison.subtitle}</p>
+        <DesignSection
+          id="website-platform"
+          title={copy.comparison.title}
+          subtitle={copy.comparison.subtitle}
+        >
           <div className={styles.comparisonGrid}>
-            <article className={styles.recommended}>
-              <ArtworkPreview
-                artwork={websiteArtwork.customSite}
-                frame={`${styles.comparisonArtwork} ${styles.customSiteArtwork}`}
-                sizes="(max-width: 620px) 90vw, 520px"
+            <article>
+              <ProjectPreview
+                slug="chidar"
+                alt="نمای دسکتاپ و موبایل فروشگاه مبلمان چیدار"
               />
-              <div className={styles.recommendedHeading}>
-                <h3>{copy.comparison.customTitle}</h3>
-                <span>{copy.comparison.recommendation}</span>
+              <div className={styles.platformHeading}>
+                <h3>
+                  <CodeXml size={21} aria-hidden />
+                  {copy.comparison.customTitle}
+                </h3>
+                <span>
+                  <Sparkles size={14} aria-hidden />
+                  {copy.comparison.recommendation}
+                </span>
               </div>
               <p>{copy.comparison.custom}</p>
-              <Link href={inquiryHref} data-fill-button>
+              <Link href={inquiryHref} data-secondary-action>
                 {copy.comparison.action}
               </Link>
             </article>
             <article>
-              <ArtworkPreview
-                artwork={websiteArtwork.shop}
-                frame={styles.comparisonArtwork}
-                sizes="(max-width: 620px) 90vw, 520px"
+              <ProjectPreview
+                slug="sabina"
+                alt="نمای دسکتاپ و موبایل فروشگاه پوشاک سابینا"
               />
-              <h3>{copy.comparison.wordpressTitle}</h3>
+              <div className={styles.platformHeading}>
+                <h3>
+                  <PanelsTopLeft size={21} aria-hidden />
+                  {copy.comparison.wordpressTitle}
+                </h3>
+              </div>
               <p>{copy.comparison.wordpress}</p>
+              <a href="#website-cost" data-secondary-action>
+                {copy.cost.title}
+              </a>
             </article>
           </div>
         </DesignSection>
 
-        <DesignSection id="website-process" title={copy.process.title}>
-          <Paragraphs
-            items={[copy.process.subtitle, ...copy.process.paragraphs]}
-          />
-          <ol className={styles.steps}>
-            {copy.process.items.map((step) => (
-              <li key={step.number}>
-                <span className={styles.number} aria-hidden="true">
-                  {formatNumber.format(Number(step.number))}
-                </span>
-                <div>
-                  <h4>{step.title}</h4>
+        <DesignSection
+          id="website-process"
+          title={copy.process.title}
+          subtitle={copy.process.subtitle}
+        >
+          <ol className={styles.steps} role="list">
+            {copy.process.items.map((step, index) => {
+              const Icon = processIcons[index];
+              return (
+                <li key={step.number}>
+                  <span className={styles.marker} aria-hidden="true">
+                    <Icon size={25} />
+                    <span>{formatNumber.format(Number(step.number))}</span>
+                  </span>
+                  <h3>{step.title}</h3>
                   <p>{step.body}</p>
-                </div>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ol>
         </DesignSection>
 

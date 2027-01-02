@@ -4,6 +4,11 @@
   --hero-blue: light-dark(#206d9f, #94d0fb);
   --hero-rule: light-dark(#cbddec, #344a68);
   padding-block: var(--service-hero-padding);
+  background: var(--ui-surface, white);
+  color: var(--hero-ink);
+}
+
+.hero:lang(en) {
   border-block-end: 1px solid var(--hero-rule);
   background:
     radial-gradient(
@@ -12,7 +17,6 @@
       transparent 74%
     ),
     light-dark(#edf4fa, #152338);
-  color: var(--hero-ink);
 }
 
 .layout {
