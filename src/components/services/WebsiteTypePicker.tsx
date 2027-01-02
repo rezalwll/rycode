@@ -1,14 +1,17 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
-import styles from "./WebsiteDesignPage.module.css";
+import styles from "./WebsiteTypePicker.module.css";
 
 type SiteType = {
   id: string;
-  number: string;
+  label: string;
+  shortLabel: string;
+  icon: ReactNode;
   title: string;
-  content: ReactNode;
+  summary: ReactNode;
+  details: ReactNode;
 };
 
 export function WebsiteTypePicker({ items }: { items: SiteType[] }) {
@@ -19,24 +22,21 @@ export function WebsiteTypePicker({ items }: { items: SiteType[] }) {
     <div className={styles.typePicker}>
       <fieldset className={styles.typeChoices}>
         <legend className="sr-only">نوع سایت</legend>
-        {items.map(({ id, number, title }) => (
+        {items.map(({ id, label, shortLabel, title, icon }) => (
           <label key={id} className={styles.typeChoice}>
             <input
               type="radio"
+              aria-label={title}
               name={groupId}
               value={id}
               checked={id === selected}
               onChange={() => setSelected(id)}
               aria-controls={`${groupId}-${id}`}
             />
-            <span
-              className={`${styles.number} ${styles.choiceNumber}`}
-              aria-hidden="true"
-            >
-              {number}
-            </span>
-            <span>{title}</span>
-            <ArrowLeft
+            <span className={styles.choiceIcon}>{icon}</span>
+            <span className={styles.fullLabel}>{label}</span>
+            <span className={styles.shortLabel}>{shortLabel}</span>
+            <ChevronLeft
               size={16}
               className={styles.choiceArrow}
               aria-hidden="true"
@@ -45,7 +45,7 @@ export function WebsiteTypePicker({ items }: { items: SiteType[] }) {
         ))}
       </fieldset>
       <div className={styles.typeStage}>
-        {items.map(({ id, title, content }) => (
+        {items.map(({ id, icon, title, summary, details }) => (
           <section
             key={id}
             id={`${groupId}-${id}`}
@@ -54,8 +54,14 @@ export function WebsiteTypePicker({ items }: { items: SiteType[] }) {
             inert={id !== selected}
             className={styles.typePanel}
           >
-            <h3 id={`${groupId}-${id}-title`}>{title}</h3>
-            {content}
+            <div className={styles.summary}>
+              <h3 id={`${groupId}-${id}-title`}>
+                <span className={styles.badge}>{icon}</span>
+                {title}
+              </h3>
+              {summary}
+            </div>
+            <div className={styles.details}>{details}</div>
           </section>
         ))}
       </div>

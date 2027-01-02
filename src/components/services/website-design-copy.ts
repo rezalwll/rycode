@@ -24,11 +24,12 @@ export const websiteDesignHeroCopy = {
 export const websiteDesignCopy = {
   types: {
     title: "چه سایتی توی ذهنته؟",
-    subtitle: "هر کسب‌وکاری یه نیاز متفاوت داره",
+    subtitle: "نوع سایتت رو انتخاب کن تا ببینی چه امکاناتی می‌تونه داشته باشه.",
     items: [
       {
         id: "corporate",
-        number: "01",
+        label: "سایت شرکتی",
+        shortLabel: "شرکتی",
         title: "طراحی سایت شرکتی",
         lead: "یه معرفی درست‌وحسابی از کسب‌وکارت",
         paragraphs: [
@@ -50,7 +51,8 @@ export const websiteDesignCopy = {
       },
       {
         id: "ecommerce",
-        number: "02",
+        label: "فروشگاه اینترنتی",
+        shortLabel: "فروشگاهی",
         title: "طراحی فروشگاه اینترنتی",
         lead: "فروش آنلاین، بدون دردسرهای اضافه",
         paragraphs: [
@@ -74,7 +76,8 @@ export const websiteDesignCopy = {
       },
       {
         id: "wordpress",
-        number: "03",
+        label: "وردپرس و ووکامرس",
+        shortLabel: "وردپرس",
         title: "طراحی سایت با وردپرس و ووکامرس",
         lead: "برای وقتی که یه راه‌حل آماده‌تر و قابل مدیریت می‌خوای",
         paragraphs: [
@@ -96,7 +99,8 @@ export const websiteDesignCopy = {
       },
       {
         id: "custom",
-        number: "04",
+        label: "سایت اختصاصی",
+        shortLabel: "اختصاصی",
         title: "طراحی وب‌سایت اختصاصی",
         lead: "وقتی نمی‌خوای سایتت محدود به امکانات یک قالب آماده باشه",
         paragraphs: [
@@ -117,14 +121,15 @@ export const websiteDesignCopy = {
       },
       {
         id: "industry",
-        number: "05",
+        label: "سایت خدماتی",
+        shortLabel: "خدماتی",
         title: "طراحی سایت خدماتی و تخصصی",
         lead: "هر حوزه‌ای داستان خودش رو داره",
         paragraphs: [
           "یک کلینیک، یک شرکت صنعتی، یک مجموعه آموزشی و یک آژانس املاک، همگی به سایت نیاز دارن؛ اما قطعاً نه به یک شکل",
           "بسته به نوع کسب‌وکار، می‌تونیم سایت رو برای معرفی خدمات، نمایش محصولات، ثبت درخواست، رزرو یا مدیریت محتوا طراحی کنیم",
         ],
-        listTitle: "از جمله",
+        listTitle: "نمونه سایت‌های تخصصی",
         features: [
           "سایت پزشکی و کلینیک",
           "سایت املاک",
@@ -140,7 +145,8 @@ export const websiteDesignCopy = {
       },
       {
         id: "landing",
-        number: "06",
+        label: "لندینگ‌پیج",
+        shortLabel: "لندینگ‌پیج",
         title: "طراحی لندینگ‌پیج",
         lead: "یه صفحه برای یه هدف مشخص",
         paragraphs: [
@@ -160,7 +166,8 @@ export const websiteDesignCopy = {
       },
       {
         id: "multilingual",
-        number: "07",
+        label: "چندزبانه و B2B",
+        shortLabel: "چندزبانه",
         title: "سایت چندزبانه و B2B",
         lead: "وقتی مخاطبت فقط یک گروه یا یک بازار نیست",
         paragraphs: [
@@ -180,7 +187,8 @@ export const websiteDesignCopy = {
       },
       {
         id: "redesign",
-        number: "08",
+        label: "بازطراحی سایت",
+        shortLabel: "بازطراحی",
         title: "بازطراحی سایت قدیمی",
         lead: "سایت داری، ولی دیگه اون چیزی نیست که می‌خوای؟",
         paragraphs: [
@@ -201,7 +209,7 @@ export const websiteDesignCopy = {
         ],
         link: "بازطراحی سایت",
       },
-    ],
+    ] as const,
   },
   quality: {
     title: "سایت خوب از نظر ما چه ویژگی‌هایی داره؟",

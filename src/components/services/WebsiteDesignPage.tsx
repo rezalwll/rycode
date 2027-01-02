@@ -1,11 +1,21 @@
 import { ServiceCost } from "./ServiceCost";
 import { DeviceImage } from "@/components/DeviceImage";
 import Link from "next/link";
+import Image from "next/image";
+import picker from "./WebsiteTypePicker.module.css";
 import {
   ArrowLeft,
   Blocks,
   Building2,
   CalendarDays,
+  BriefcaseBusiness,
+  Check,
+  CodeXml,
+  Globe2,
+  Layers3,
+  PanelsTopLeft,
+  RefreshCcw,
+  Target,
   Gauge,
   MousePointer2,
   Search,
@@ -23,6 +33,17 @@ import styles from "./WebsiteDesignPage.module.css";
 
 const inquiryHref = "/contact?service=build";
 const formatNumber = new Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2 });
+const typeIcons = {
+  corporate: Building2,
+  ecommerce: ShoppingBag,
+  wordpress: PanelsTopLeft,
+  custom: CodeXml,
+  industry: BriefcaseBusiness,
+  landing: Target,
+  multilingual: Globe2,
+  redesign: RefreshCcw,
+};
+
 const qualityIcons = [
   Smartphone,
   Gauge,
@@ -122,38 +143,73 @@ export function WebsiteDesignPage() {
         secondaryHref="#website-types"
       />
       <div className={styles.container}>
-        <DesignSection id="website-types" title={copy.types.title}>
-          <p>{copy.types.subtitle}</p>
+        <section
+          className={picker.section}
+          id="website-types"
+          aria-labelledby="website-types-title"
+        >
+          <header className={picker.header}>
+            <div>
+              <h2 id="website-types-title">{copy.types.title}</h2>
+              <p>{copy.types.subtitle}</p>
+            </div>
+            <Image
+              src="/brand/website-design/site-picker.svg"
+              width={360}
+              height={280}
+              alt=""
+              className={picker.art}
+            />
+          </header>
           <WebsiteTypePicker
-            items={copy.types.items.map((item) => ({
-              id: item.id,
-              number: formatNumber.format(Number(item.number)),
-              title: item.title,
-              content: (
-                <>
-                  <p className={styles.detailLead}>{item.lead}</p>
-                  <Paragraphs items={item.paragraphs} />
-                  <h4>{item.listTitle}</h4>
-                  <ul className={styles.featureList}>
-                    {item.features.map((feature) => (
-                      <li key={feature}>{feature}</li>
-                    ))}
-                  </ul>
-                  <Link
-                    href={
-                      item.id === "corporate"
-                        ? "/services/corporate-website-design"
-                        : inquiryHref
-                    }
-                    data-secondary-action
-                  >
-                    {item.link}
-                  </Link>
-                </>
-              ),
-            }))}
+            items={copy.types.items.map((item) => {
+              const Icon = typeIcons[item.id];
+              return {
+                id: item.id,
+                label: item.label,
+                shortLabel: item.shortLabel,
+                icon: <Icon size={20} aria-hidden />,
+                title: item.title,
+                summary: (
+                  <>
+                    <p className={picker.lead}>{item.lead}</p>
+                    <Paragraphs items={item.paragraphs} />
+                  </>
+                ),
+                details: (
+                  <>
+                    <h4>
+                      <span className={picker.badge}>
+                        <Layers3 size={20} aria-hidden />
+                      </span>
+                      {item.listTitle}
+                    </h4>
+                    <ul className={picker.features}>
+                      {item.features.map((feature) => (
+                        <li key={feature}>
+                          <span>
+                            <Check size={15} strokeWidth={2.5} aria-hidden />
+                          </span>
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      href={
+                        item.id === "corporate"
+                          ? "/services/corporate-website-design"
+                          : inquiryHref
+                      }
+                      data-secondary-action
+                    >
+                      {item.link}
+                    </Link>
+                  </>
+                ),
+              };
+            })}
           />
-        </DesignSection>
+        </section>
       </div>
       <HomeWorkSection placement="website" />
       <div className={styles.container}>

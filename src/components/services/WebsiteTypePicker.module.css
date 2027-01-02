@@ -1,0 +1,323 @@
+.section {
+  --blue: light-dark(#176da7, #9ed5ff);
+  --sky: light-dark(#eaf4fe, #263c53);
+  --purple: light-dark(#674c9a, #cfb9fa);
+  --lilac: light-dark(#f2edfc, #332d48);
+  --rule: light-dark(#dce5ee, #405064);
+  --space: clamp(12px, 1.6vw, 18px);
+  display: grid;
+  gap: var(--space);
+  padding: clamp(22px, 2.4vw, 32px) var(--service-section-inset)
+    var(--public-section-space);
+  border-block: 1px solid var(--rule);
+  border-radius: 24px 24px 0 0;
+  background:
+    radial-gradient(
+      ellipse at 17% 12%,
+      light-dark(#f6f3ff, #29263c),
+      transparent 56%
+    ),
+    var(--ui-surface, white);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  align-items: center;
+  gap: 14px;
+}
+
+.section .header h2 {
+  font-weight: 800;
+}
+
+.section .header p {
+  margin-block-start: 10px;
+  font-size: var(--public-section-copy-size);
+  text-wrap: pretty;
+}
+
+.art {
+  justify-self: center;
+  width: auto;
+  max-width: 100%;
+  height: clamp(106px, 11vw, 138px);
+  object-fit: contain;
+}
+
+.typePicker {
+  display: grid;
+  grid-template-columns: minmax(236px, 0.92fr) minmax(0, 2.2fr);
+  gap: var(--space);
+}
+
+.typeChoices {
+  display: grid;
+  grid-auto-rows: minmax(50px, 1fr);
+  gap: 7px;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.typeChoice {
+  --accent: var(--blue);
+  --tint: var(--sky);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 13px;
+  background: var(--ui-surface, white);
+  color: var(--ink);
+  font-size: var(--public-secondary-action-size);
+  font-weight: 700;
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.typeChoice:nth-of-type(3n + 2) {
+  --accent: var(--purple);
+  --tint: var(--lilac);
+}
+
+.typeChoice:nth-of-type(3n) {
+  --accent: light-dark(#af551e, #ffc393);
+  --tint: light-dark(#fdf2e9, #3d302d);
+}
+
+.typeChoice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choiceIcon,
+.badge,
+.features span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  color: var(--accent);
+  background: var(--tint);
+}
+
+.choiceArrow {
+  color: var(--muted);
+  opacity: 0.56;
+}
+
+.typeChoice:hover {
+  background: color-mix(in srgb, var(--tint) 55%, var(--ui-surface, white));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--rule));
+}
+
+.typeChoice:has(:checked) {
+  background: var(--sky);
+  border-color: light-dark(#87bfea, #6ea2cf);
+  color: var(--blue);
+}
+
+.typeChoice:has(:checked) .choiceIcon {
+  background: light-dark(#207ab9, #306da0);
+  color: white;
+}
+
+.typeChoice:has(:checked) .choiceArrow {
+  opacity: 1;
+  color: currentColor;
+}
+
+.typeChoice:has(:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.typeStage,
+.typePanel {
+  display: grid;
+  min-width: 0;
+}
+
+.typePanel {
+  grid-area: 1 / 1;
+  grid-template-rows: auto auto;
+  gap: var(--space);
+  font-size: var(--public-card-copy-size);
+  line-height: 1.8;
+}
+
+/* The longest panel reserves the desktop height so the next section stays put. */
+.typePanel[data-active="false"] {
+  visibility: hidden;
+}
+
+.summary,
+.details {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: clamp(15px, 1.5vw, 19px);
+  background: var(--tint);
+  border-radius: 16px;
+  text-wrap: pretty;
+}
+
+.summary {
+  --tint: var(--sky);
+  --accent: var(--blue);
+}
+
+.details {
+  --tint: var(--lilac);
+  --accent: var(--purple);
+  --secondary-label-color: var(--public-link-color);
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+}
+
+.typePanel :is(h3, h4) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.badge {
+  background: color-mix(in srgb, var(--ui-surface, white) 70%, var(--tint));
+  border: 1px solid var(--rule);
+}
+
+.summary p {
+  font-size: inherit;
+}
+
+.section .lead {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: var(--public-lead-size);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: space-between;
+  gap: 6px 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.features span {
+  width: 24px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--tint));
+}
+
+.shortLabel {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .typePicker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .typeChoices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .typeChoice {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 8px;
+    gap: 7px;
+  }
+  .choiceIcon {
+    width: 30px;
+  }
+  .choiceArrow,
+  .typePanel[data-active="false"] {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .typeChoices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .header {
+    grid-template-columns: minmax(0, 1fr) 26%;
+  }
+}
+
+@media (max-width: 560px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .art {
+    height: 98px;
+  }
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .typeChoice {
+    font-size: var(--public-card-copy-size);
+  }
+}
+
+@media (max-width: 450px), (min-width: 761px) and (max-width: 900px) {
+  .shortLabel {
+    display: block;
+  }
+  .fullLabel {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .typeChoice {
+    padding: 6px;
+    gap: 5px;
+  }
+  .choiceIcon {
+    width: 25px;
+    border-radius: 7px;
+  }
+  .choiceIcon svg {
+    width: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .typeChoice,
+  .choiceIcon {
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+  .typePanel[data-active="true"] {
+    animation: reveal 220ms ease-out;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0.45;
+      transform: translateY(4px);
+    }
+  }
+}

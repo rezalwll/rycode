@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" fill="none">
+  <defs>
+    <linearGradient id="case" x1="0" y1="0" x2=".28" y2="1">
+      <stop stop-color="#f2edff"/><stop offset=".34" stop-color="#c1b4f5"/><stop offset=".8" stop-color="#b6c8ff"/><stop offset="1" stop-color="#7785d1"/>
+    </linearGradient>
+    <linearGradient id="bar" x2=".12" y2="1">
+      <stop stop-color="#dcd8ff"/><stop offset=".24" stop-color="#b3a5f2"/><stop offset=".72" stop-color="#a292ed"/><stop offset="1" stop-color="#8d7eda"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#fff"/><stop offset=".75" stop-color="#edf0ff"/><stop offset="1" stop-color="#d0d5f3"/>
+    </linearGradient>
+    <linearGradient id="tile" x2=".3" y2="1">
+      <stop stop-color="#cbe6ff"/><stop offset=".55" stop-color="#93b9ff"/><stop offset="1" stop-color="#7e8eea"/>
+    </linearGradient>
+    <linearGradient id="cursor" x2=".9" y2=".6">
+      <stop stop-color="#f0ebff"/><stop offset=".2" stop-color="#cbbefa"/><stop offset=".76" stop-color="#ad99ef"/><stop offset="1" stop-color="#8973db"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".38" y2=".98">
+      <stop stop-color="#fff"/><stop offset=".4" stop-color="#cab8ff"/><stop offset="1" stop-color="#876dcf"/>
+    </linearGradient>
+    <filter id="blur" x="-60%" y="-200%" width="220%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="lift" x="-30%" y="-30%" width="170%" height="180%">
+      <feDropShadow dx="1" dy="6" stdDeviation="5" flood-color="#443682" flood-opacity=".28"/>
+    </filter>
+    <filter id="relief" x="-60%" y="-60%" width="220%" height="230%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#564795" flood-opacity=".32"/>
+    </filter>
+    <path id="pointer" d="M198 136Q193 119 210 125L298 163Q313 171 296 178L267 185L289 209Q294 215 288 221L278 230Q272 235 266 229L244 204L234 231Q227 247 220 230Z"/>
+  </defs>
+  <ellipse cx="176" cy="236" rx="114" ry="9" filter="url(#blur)" fill="#58479e" opacity=".22"/>
+  <g transform="rotate(-5 164 138)" filter="url(#lift)">
+    <rect x="51" y="46" width="228" height="177" rx="29" fill="url(#case)" stroke="#a3a8e7" stroke-width="2"/>
+    <rect x="56" y="44" width="220" height="170" rx="25" fill="url(#paper)" stroke="#e0e1fc" stroke-width="4"/>
+    <path d="M55 85V69Q55 43 82 43H250Q277 43 277 69V85Z" fill="url(#bar)"/>
+    <g fill="#fff" filter="url(#relief)">
+      <circle cx="80" cy="65" r="6"/><circle cx="100" cy="65" r="6"/><circle cx="120" cy="65" r="6"/>
+      <rect x="168" y="60" width="87" height="10" rx="5" opacity=".8"/>
+    </g>
+    <g filter="url(#relief)">
+      <rect x="76" y="104" width="77" height="85" rx="12" fill="url(#tile)" stroke="#bcd7ff" stroke-width="3"/>
+      <circle cx="101" cy="127" r="9" fill="#ecf6ff"/>
+      <path d="m81 168 17-17q5-5 10 0l6 6 13-16q6-7 11 0l11 15v20q0 9-9 9H90q-9 0-9-9Z" fill="url(#paper)"/>
+      <rect x="170" y="106" width="83" height="11" rx="5.5" fill="#afa4f2"/>
+      <rect x="170" y="130" width="65" height="8" rx="4" fill="#c8c9ec"/>
+      <rect x="170" y="148" width="71" height="8" rx="4" fill="#c8c9ec"/>
+      <rect x="170" y="171" width="48" height="18" rx="9" fill="url(#bar)"/>
+    </g>
+  </g>
+  <g transform="translate(7 5)" filter="url(#lift)" stroke-linejoin="round">
+    <use href="#pointer" transform="translate(-4 7)" fill="#7666c0" stroke="#7666c0" stroke-width="5"/>
+    <use href="#pointer" fill="url(#cursor)" stroke="url(#edge)" stroke-width="5"/>
+  </g>
+</svg>

@@ -140,125 +140,8 @@
 }
 
 .sectionBody
-  > :is(a, .typePicker, .qualityGrid, .comparisonGrid, .steps) {
+  > :is(a, .qualityGrid, .comparisonGrid, .steps) {
   margin-block-start: 6px;
-}
-
-.typePicker {
-  display: grid;
-  grid-template-columns: minmax(265px, 1fr) minmax(0, 2.25fr);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--ui-surface, #fff);
-}
-
-.typeChoices {
-  display: grid;
-  grid-auto-rows: minmax(48px, 1fr);
-  gap: 5px;
-  min-inline-size: 0;
-  margin: 0;
-  padding: 10px;
-  border: 0;
-  border-inline-end: 1px solid var(--line);
-  background: light-dark(#f3f7fc, #222e3f);
-}
-
-.typeChoice {
-  position: relative;
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 9px;
-  padding: 8px 10px;
-  border: 1px solid transparent;
-  border-radius: 9px;
-  color: var(--ink);
-  font-size: var(--public-secondary-action-size);
-  font-weight: 650;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-  cursor: pointer;
-  transition: background-color 180ms ease, border-color 180ms ease;
-}
-
-.typeChoice input {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  inline-size: 1px;
-  block-size: 1px;
-  opacity: 0;
-}
-
-.typeChoice:hover {
-  background: light-dark(#ecf2fa, #29394e);
-}
-
-.typeChoice:has(input:checked) {
-  border-color: light-dark(#bcd7eb, #607fa2);
-  background: light-dark(#e7f2fc, #2b405a);
-  color: var(--primary);
-}
-
-.typeChoice:has(input:focus-visible) {
-  outline: 2px solid var(--primary);
-  outline-offset: 1px;
-}
-
-.typeChoice .choiceNumber {
-  display: grid;
-  place-items: center;
-  min-block-size: 27px;
-  border-radius: 7px;
-  background: light-dark(#e2edf8, #304763);
-  color: var(--primary);
-}
-
-.typeChoice:has(input:checked) .choiceNumber {
-  background: light-dark(#286995, #4078a7);
-  color: #fff;
-}
-
-.choiceArrow {
-  color: var(--primary);
-  opacity: 0.38;
-}
-
-.typeChoice:has(input:checked) .choiceArrow {
-  opacity: 1;
-}
-
-.typeStage {
-  display: grid;
-  min-inline-size: 0;
-  background: linear-gradient(
-    155deg,
-    light-dark(#f4f8fd, #26354a),
-    var(--ui-surface, #fff) 43%
-  );
-}
-
-.typePanel {
-  grid-area: 1 / 1;
-  display: grid;
-  align-content: start;
-  gap: 10px;
-  min-inline-size: 0;
-  padding: var(--public-card-padding);
-  font-size: var(--public-body-size);
-}
-
-/* Inactive panels size the shared desktop row without painting or taking focus. */
-.typePanel[data-active="false"] {
-  visibility: hidden;
-}
-
-.page .typePanel h3 {
-  padding-block-end: 12px;
-  border-block-end: 1px solid var(--line);
-  font-size: var(--public-card-title-size);
 }
 
 .faqGrid summary {
@@ -295,40 +178,6 @@
   font-size: var(--public-meta-size);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-}
-
-.page .detailLead {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.typePanel h4 {
-  margin-block-start: 5px;
-}
-
-.featureList {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 22px;
-  padding: 0;
-  list-style: none;
-  color: var(--muted);
-}
-
-.featureList li {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 9px;
-}
-
-.featureList li::before {
-  content: "";
-  inline-size: 5px;
-  block-size: 5px;
-  margin-block-start: 0.75em;
-  border-radius: 1px;
-  background: var(--brand-blue);
-  rotate: 45deg;
 }
 
 .qualityGrid,
@@ -536,45 +385,16 @@
   }
 }
 
-@media (max-width: 740px) {
-  .typePicker {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .typeChoices {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-inline-end: 0;
-    border-block-end: 1px solid var(--line);
-  }
-
-  .typeChoice {
-    grid-template-columns: 22px minmax(0, 1fr);
-    gap: 6px;
-    padding-inline: 6px;
-  }
-
-  .typeChoice .choiceNumber {
-    min-block-size: 24px;
-    font-size: var(--public-meta-size);
-  }
-
-  .choiceArrow,
-  .typePanel[data-active="false"] {
-    display: none;
-  }
-}
-
 @media (max-width: 620px) {
   .comparisonGrid,
   .qualityGrid,
-  .steps,
-  .featureList {
+  .steps {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page :is(a, svg, img, .typeChoice) {
+  .page :is(a, svg, img) {
     transition: none;
   }
 }
