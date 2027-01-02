@@ -14,6 +14,9 @@
   color: var(--ink);
   overflow: clip;
 }
+.page > section[id] {
+  scroll-margin-block-start: 100px;
+}
 :global(body:has(.serviceDetailPage) header .framer-ATxvc) {
   color: var(--ui-ink, #303b48) !important;
 }

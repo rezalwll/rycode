@@ -3,6 +3,22 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 
+// Lenis replaces native fragment navigation, including its keyboard focus move.
+function focusFragment(target: HTMLElement) {
+  const destination =
+    target.id === "main" ? target.querySelector<HTMLElement>("main h1") : target;
+  if (!destination) return;
+  if (destination.tabIndex < 0 && !destination.hasAttribute("tabindex")) {
+    destination.tabIndex = -1;
+    destination.addEventListener(
+      "blur",
+      () => destination.removeAttribute("tabindex"),
+      { once: true },
+    );
+  }
+  destination.focus({ preventScroll: true });
+}
+
 /** Native React lifecycle for the reference's 1.5-second wheel easing and hero parallax. */
 export function ScrollEffects() {
   const pathname = usePathname();
@@ -10,7 +26,12 @@ export function ScrollEffects() {
   useEffect(() => {
     const scroll = matchMedia("(prefers-reduced-motion: reduce)").matches
       ? null
-      : new Lenis({ duration: 1.5, syncTouch: false });
+      : new Lenis({
+          duration: 1.5,
+          syncTouch: false,
+          prevent: (node) =>
+            node instanceof HTMLTextAreaElement && node.scrollHeight > node.clientHeight,
+        });
     const stopInertia = () => {
       if (scroll?.isScrolling === "smooth") {
         scroll.stop();
@@ -59,7 +80,7 @@ export function ScrollEffects() {
         return;
       }
 
-      if (!scroll) return;
+      if (!scroll && url.hash !== "#main") return;
       let fragment = url.hash.slice(1);
       try {
         fragment = decodeURIComponent(fragment);
@@ -69,10 +90,15 @@ export function ScrollEffects() {
       const target = document.getElementById(fragment);
       if (!target) return;
       event.preventDefault();
+      if (location.hash !== url.hash) history.pushState(null, "", url.hash);
+      focusFragment(target);
+      if (!scroll) {
+        target.scrollIntoView({ behavior: "instant" });
+        return;
+      }
       const margin =
         Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
       scroll.scrollTo(target, { offset: -margin });
-      history.pushState(null, "", url.hash);
     };
     document.addEventListener("click", handlePageLink, true);
     const removeClickListener = () =>

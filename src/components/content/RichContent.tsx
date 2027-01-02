@@ -132,15 +132,17 @@ export function RichContent({
   technical = false,
   locale = "fa",
   headingOffset = 0,
+  pathPrefix = [],
 }: {
   document: RichNode;
   technical?: boolean;
   locale?: "fa" | "en";
   headingOffset?: 0 | 1;
+  pathPrefix?: number[];
 }) {
   return (
     <div className={styles.rich}>
-      {render(document, 0, [], technical, locale === "fa", headingOffset)}
+      {render(document, 0, pathPrefix, technical, locale === "fa", headingOffset)}
     </div>
   );
 }

@@ -288,13 +288,13 @@
   :is(a, button) {
   color: var(--foreground);
 }
-.rycode-source-header header button[aria-controls="site-mobile-menu"] {
+.rycode-source-header header button[aria-haspopup="dialog"] {
   color: var(--foreground);
   border-color: var(--border);
 }
 .rycode-source-header
   header.reference-overlay-header
-  button[aria-controls="site-mobile-menu"] {
+  button[aria-haspopup="dialog"] {
   color: #fff;
   border-color: #ffffff40;
 }

@@ -102,6 +102,7 @@ export function TelegramBotDemo() {
       <div className={styles.conversation} id="telegram-demo-conversation">
         <div
           ref={history}
+          data-lenis-prevent
           className={styles.history}
           role="region"
           aria-label="مکالمه سفارش و پیگیری"

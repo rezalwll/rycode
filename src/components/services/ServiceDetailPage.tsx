@@ -818,7 +818,11 @@ export async function ServiceDetailPage({
         <div className={styles.contentCards}>
           {contentSections.map((section, index) => (
             <article className={styles.contentCard} key={index}>
-              <RichContent document={{ type: "doc", content: section }} />
+              <RichContent
+                document={{ type: "doc", content: section }}
+                locale={locale}
+                pathPrefix={[index]}
+              />
             </article>
           ))}
         </div>

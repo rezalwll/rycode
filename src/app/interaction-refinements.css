@@ -81,7 +81,7 @@
     .rycode-primary-link,
     .rycode-header-tools,
     .rycode-header-tools a,
-    button[aria-controls="site-mobile-menu"]
+    button[aria-haspopup="dialog"]
   ) {
   background: transparent;
   color: #fff;

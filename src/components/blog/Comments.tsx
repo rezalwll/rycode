@@ -5,6 +5,7 @@ import { MessageSquare, Send } from "lucide-react";
 import type { CommentPage } from "@/lib/comments";
 import { articleDate } from "@/lib/article";
 import { BrandLoading, BrandLoadingMark } from "@/components/BrandLoading";
+import { FormFeedback } from "@/components/FormFeedback";
 import styles from "./Comments.module.css";
 
 export function Comments({
@@ -87,17 +88,20 @@ export function Comments({
           ...submission.current,
         }),
       });
-      const responseBody = await response.json();
-      if (!response.ok)
+      const responseBody = await response.json().catch(() => null);
+      if (!response.ok || responseBody?.accepted !== true)
         throw new Error(
-          responseBody.error ||
-            (fa ? "ثبت دیدگاه انجام نشد" : "Could not submit comment"),
+          typeof responseBody?.error === "string" && responseBody.error
+            ? responseBody.error
+            : fa
+              ? "دیدگاه ثبت نشد. دوباره تلاش کن."
+              : "Could not submit your comment. Please try again.",
         );
       setResult({
         ok: true,
         text: fa
           ? "دیدگاهت ثبت شد؛ پس از تأیید رایکد همین‌جا نمایش داده می‌شود"
-          : "Your comment was received It will appear here after RYCODE approves it",
+          : "Your comment was received. It will appear here after RYCODE approves it.",
       });
       form.reset();
       submission.current = {
@@ -108,11 +112,11 @@ export function Comments({
       setResult({
         ok: false,
         text:
-          error instanceof Error
+          error instanceof Error && !(error instanceof TypeError)
             ? error.message
             : fa
               ? "ارتباط برقرار نشد؛ دوباره تلاش کن"
-              : "Connection failed Please retry",
+              : "Connection failed. Please try again.",
       });
       // Refresh expired timing while keeping the idempotency key for safe retries.
       submission.current.startedAt = Date.now();
@@ -289,12 +293,11 @@ export function Comments({
             </button>
           </fieldset>
           {result && (
-            <p
-              className={result.ok ? styles.success : styles.error}
+            <FormFeedback
+              message={result.text}
               role={result.ok ? "status" : "alert"}
-            >
-              {result.text}
-            </p>
+              className={result.ok ? styles.success : styles.error}
+            />
           )}
         </form>
       </div>

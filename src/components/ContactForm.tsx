@@ -13,6 +13,7 @@ import {
 } from "react";
 import { inquiryMessageMinimum } from "@/lib/inquiry";
 import { BrandLoading } from "./BrandLoading";
+import { FormFeedback } from "./FormFeedback";
 import { currentVisit, trackInsight } from "@/lib/insights-client";
 import { useLocale } from "./LocaleProvider";
 const SubmissionState = createContext({ busy: false, complete: false });
@@ -136,7 +137,15 @@ export function ContactForm({
                 : `Your request was saved. Reference: ${result.receipt}`,
             );
           } catch (error) {
-            if (error instanceof TypeError) trackInsight("form_invalid", "network");
+            if (error instanceof TypeError) {
+              trackInsight("form_invalid", "network");
+              setStatus(
+                locale === "fa"
+                  ? "ارتباط برقرار نشد. اینترنت رو بررسی کن و دوباره تلاش کن."
+                  : "Connection failed. Check your connection and try again.",
+              );
+              return;
+            }
             setStatus(
               (error as Error).message ||
                 (locale === "fa"
@@ -167,12 +176,10 @@ export function ContactForm({
           <BrandLoading label={locale === "fa" ? "در حال ثبت درخواست…" : "Saving your request…"} />
         )}
         {status && (
-          <p
-            role="status"
+          <FormFeedback
+            message={status}
             className="rounded-xl border border-white/20 p-4 text-sm text-white"
-          >
-            {status}
-          </p>
+          />
         )}
       </form>
     </SubmissionState.Provider>

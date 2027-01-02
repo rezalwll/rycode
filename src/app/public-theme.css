@@ -252,7 +252,7 @@ html.dark:has(.rycode-public) {
     .rycode-header-tools,
     .rycode-primary-link,
     .rycode-header-tools a,
-    button[aria-controls="site-mobile-menu"]
+    button[aria-haspopup="dialog"]
   ) {
   color: var(--ui-ink);
   border-color: var(--ui-line);

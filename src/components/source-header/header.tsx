@@ -192,7 +192,8 @@ export function SiteHeader({
                 setDesktopOpen(null);
                 setMobilePath(menuPath);
               }}
-              aria-controls="site-mobile-menu"
+              aria-controls={mobileOpen ? "site-mobile-menu" : undefined}
+              aria-haspopup="dialog"
               aria-label={isFa ? "باز کردن منو" : "Open menu"}
               aria-expanded={mobileOpen}
               className={cn(
@@ -277,12 +278,21 @@ function DesktopNavItem({
             onClose();
             triggerRef.current?.focus();
           }
-          if (event.key === "ArrowDown" && item.menu) {
+          if (item.menu && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
             event.preventDefault();
+            const step = event.key === "ArrowDown" ? 1 : -1;
             onOpen();
-            requestAnimationFrame(() =>
-              panelRef.current?.querySelector<HTMLAnchorElement>("a")?.focus(),
-            );
+            requestAnimationFrame(() => {
+              const links = Array.from(
+                panelRef.current?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? [],
+              );
+              if (!links.length) return;
+              const current = links.findIndex((link) => link === document.activeElement);
+              const next = current === -1
+                ? (step === 1 ? 0 : links.length - 1)
+                : (current + step + links.length) % links.length;
+              links[next].focus();
+            });
           }
         }}
       >
@@ -468,6 +478,7 @@ function ServicesMenu({
   const currentPath = localizedHref(sourceHref(pathname), locale);
   return (
     <div
+      data-lenis-prevent
       className={cn(
         "rycode-submenu-surface rycode-services-menu",
         mobile && "rycode-services-menu-mobile",
@@ -637,6 +648,7 @@ function MobileMenu({
   return (
     <BrandText>
       <motion.div
+        data-lenis-prevent
         className="fixed inset-0 z-[60] xl:hidden"
         dir="ltr"
         aria-hidden={!present}

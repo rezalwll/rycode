@@ -64,7 +64,7 @@ export function ArticleReader({
     </ol>
   );
   return (
-    <aside className={styles.reader}>
+    <aside className={styles.reader} data-lenis-prevent>
       <div
         className={styles.progress}
         role="progressbar"

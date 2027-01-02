@@ -36,7 +36,15 @@ const results = [],
   errors = [],
   assets = new Set(),
   links = new Set(),
-  documents = new Map();
+  idsByRoute = new Map();
+function fragmentId(hash) {
+  const fragment = hash.slice(1);
+  try {
+    return decodeURIComponent(fragment);
+  } catch {
+    return fragment;
+  }
+}
 for (const asset of JSON.parse(
   await readFile(".reference/assets.json", "utf8"),
 ))
@@ -56,6 +64,19 @@ for (const route of routes) {
   if (response.status !== expected)
     errors.push(`${route}: HTTP ${response.status}`);
   if (!$("body").text().trim()) errors.push(`${route}: empty page`);
+  const ids = new Set();
+  $("[id]").each((_, element) => {
+    const id = $(element).attr("id");
+    if (!id) return;
+    if (ids.has(id)) errors.push(`${route}: duplicate id #${id}`);
+    ids.add(id);
+  });
+  $("[aria-controls]").each((_, element) => {
+    for (const id of $(element).attr("aria-controls").trim().split(/\s+/)) {
+      if (!ids.has(id))
+        errors.push(`${route}: missing controlled element #${id}`);
+    }
+  });
   if (
     $("img,video,source")
       .toArray()
@@ -70,6 +91,8 @@ for (const route of routes) {
     errors.push(`${route}: non-local runtime`);
   $("a[href]").each((_, e) => {
     const href = $(e).attr("href");
+    if (href.startsWith("#") && href.length > 1 && !ids.has(fragmentId(href)))
+      errors.push(`${route}: missing local anchor ${href}`);
     if (/^\/(assets|brand|fonts)\//.test(href)) assets.add(href);
     else if (href.startsWith("/")) links.add(href);
   });
@@ -77,7 +100,7 @@ for (const route of routes) {
     /\/(?:assets|brand|fonts)\/[\w./-]+\.(?:avif|png|jpe?g|webp|svg|mp4|woff2|ttf)/g,
   ))
     assets.add(match[0]);
-  documents.set(route, $);
+  idsByRoute.set(route, ids);
   results.push({
     route,
     status: response.status,
@@ -88,17 +111,8 @@ for (const route of routes) {
 for (const href of links) {
   const u = new URL(href, base);
   if (!routes.has(u.pathname)) errors.push(`Unimplemented link: ${href}`);
-  if (u.hash) {
-    const $ = documents.get(u.pathname);
-    const id = decodeURIComponent(u.hash.slice(1));
-    if (
-      $ &&
-      !$("[id]")
-        .toArray()
-        .some((e) => $(e).attr("id") === id)
-    )
-      errors.push(`Missing anchor: ${href}`);
-  }
+  else if (u.hash && !idsByRoute.get(u.pathname).has(fragmentId(u.hash)))
+    errors.push(`Missing anchor: ${href}`);
 }
 for (const asset of assets) {
   const response = await fetch(base + asset, { method: "HEAD" });
