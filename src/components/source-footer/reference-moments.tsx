@@ -1,12 +1,19 @@
 "use client";
 
-import { ArrowUpRight, BatteryFull, Signal, Wifi } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowUpRight,
+  BatteryFull,
+  Menu,
+  Signal,
+  Wifi,
+} from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useReducedMotionPreference } from "@/components/useReducedMotionPreference";
 import Image from "next/image";
 import { useRef } from "react";
 
-import { projectCapture } from "@/lib/project-captures";
 import type { Locale } from "@/lib/i18n";
 import Link from "next/link";
 import { referenceCopy } from "./reference-copy";
@@ -98,13 +105,32 @@ export default function Moments({ locale }: { locale: Locale }) {
             <div className="moments-island">
               <span />
             </div>
-            <div className="moments-preview">
+            <div
+              className="moments-preview"
+              aria-hidden="true"
+              dir="rtl"
+              lang="fa"
+            >
               <Image
-                src={projectCapture("agnia", true)}
+                src="/brand/portfolio/hero-visuals/agnia.webp"
                 alt=""
                 fill
-                sizes="(max-width: 432px) 74vw, 320px"
+                sizes="800px"
               />
+              <span className="moments-preview-header" lang="en">
+                AGNIA
+                <Menu strokeWidth={1} />
+              </span>
+              <span className="moments-preview-caption">
+                فیشیال، میکاپ، ابرو و مانیکور
+                <span>
+                  رزرو نوبت <ArrowLeft />
+                </span>
+              </span>
+              <span className="moments-preview-wordmark" lang="en">
+                AGNIA
+                <ArrowDown />
+              </span>
             </div>
             <span className="moments-home-indicator" />
           </div>
