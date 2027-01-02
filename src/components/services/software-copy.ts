@@ -90,7 +90,7 @@ export const softwareServices = [
       "اتصال ابزارهای داخلی به سیستم‌های دیگر",
     ],
   },
-];
+] as const;
 
 export const softwareProcess = [
   {
