@@ -1,9 +1,9 @@
 /* Transparent over the video, solid after scrolling. */
 .rycode-public {
+  --header-rest-height: 74px;
   --header-scrolled-height: 60px;
 }
 .rycode-public .rycode-source-header .rycode-header {
-  --header-rest-height: 74px;
   --header-row-height: var(--header-rest-height);
   background: var(--ui-canvas);
   padding-top: 0;
@@ -184,15 +184,13 @@
 
 @media (max-width: 639px) {
   .rycode-public {
+    --header-rest-height: 64px;
     --header-scrolled-height: 56px;
   }
   .rycode-public
     .rycode-source-header
     .rycode-header[data-header-page="home"][data-header-surface="overlay"] {
     padding-top: 12px;
-  }
-  .rycode-public .rycode-source-header .rycode-header {
-    --header-rest-height: 64px;
   }
   .rycode-public .rycode-header .rycode-logo {
     font-size: 24px;
